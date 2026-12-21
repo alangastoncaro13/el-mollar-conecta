@@ -1,0 +1,490 @@
+/* Directorio de emprendimientos: listado, ficha y formulario. */
+
+.pagina {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 1.75rem var(--margen) 0;
+}
+
+.pagina--angosta {
+  max-width: 48rem;
+}
+
+.pagina h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botones */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--color-principal);
+  border-radius: 2rem;
+  background: var(--color-principal);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.boton:hover {
+  background: var(--color-principal-oscuro);
+}
+
+.boton .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.boton--secundario {
+  background: none;
+  color: var(--color-principal-oscuro);
+}
+
+.boton--secundario:hover {
+  background: var(--color-arena);
+}
+
+.boton--grande {
+  min-height: 3.25rem;
+  margin-top: 1.25rem;
+  padding: 0.625rem 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.boton:disabled {
+  border-color: var(--color-arena);
+  background: var(--color-arena);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+/* Presentación */
+
+.presentacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.presentacion p {
+  max-width: 34rem;
+  margin-top: 0.5rem;
+  color: var(--color-texto-suave);
+  font-size: 1.0625rem;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-principal-oscuro);
+  font-weight: 500;
+}
+
+.volver .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Buscador y filtros */
+
+.busqueda {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--color-arena);
+  border-radius: 2rem;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.busqueda:focus-within {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.busqueda input {
+  flex: 1;
+  min-width: 0;
+  height: 3.25rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.busqueda input::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 1;
+}
+
+.filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem calc(-1 * var(--margen)) 0;
+  padding: 0.375rem var(--margen);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtros::-webkit-scrollbar {
+  display: none;
+}
+
+.filtros li {
+  flex: none;
+}
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-arena);
+  border-radius: 2rem;
+  background: var(--color-superficie);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.filtro .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.filtro:hover {
+  border-color: var(--color-principal);
+}
+
+.filtro[aria-pressed="true"] {
+  border-color: var(--color-principal);
+  background: var(--color-principal);
+  color: #fff;
+}
+
+.cantidad {
+  margin: 1rem 0 0.75rem;
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+/* Portada */
+
+.portada {
+  position: relative;
+  height: 9rem;
+  background: var(--tono);
+}
+
+.portada__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portada__logo {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border: 3px solid var(--color-superficie);
+  border-radius: 50%;
+  background: var(--color-principal-oscuro);
+  color: #fff;
+}
+
+.portada__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portada__estado {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.portada__aclaracion {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 1rem;
+  background: rgb(48 39 31 / 78%);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+/* Tarjetas */
+
+.directorio {
+  display: grid;
+  gap: 1rem;
+}
+
+.tarjeta,
+.ficha {
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta__contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 2.25rem 1.25rem 1.25rem;
+}
+
+.tarjeta__categoria {
+  color: var(--color-principal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.tarjeta__nombre {
+  margin-top: 0.125rem;
+  font-size: 1.5rem;
+}
+
+.tarjeta__resumen {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--color-texto-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: auto;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+  padding: 2.5rem 1.25rem;
+  border: 1px dashed var(--color-acento);
+  border-radius: var(--radio);
+  text-align: center;
+}
+
+.sin-resultados p {
+  max-width: 30rem;
+  margin: 0.5rem auto 1.25rem;
+  color: var(--color-texto-suave);
+}
+
+/* Ficha */
+
+.ficha .portada {
+  height: clamp(10rem, 28vw, 17rem);
+}
+
+.ficha__contenido {
+  padding: 2.5rem 1.25rem 1.75rem;
+}
+
+.ficha__resumen {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.ficha__bloque {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-arena);
+}
+
+.ficha__bloque h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+}
+
+.ofrece {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.ofrece li,
+.contacto {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.contacto {
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+.ofrece .icono,
+.contacto .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-principal);
+}
+
+.nota {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-principal) 18%, var(--color-superficie));
+}
+
+/* Formulario */
+
+.principios {
+  margin-top: 1.25rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.principios li + li {
+  margin-top: 0.25rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.375rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+#campos {
+  display: contents;
+}
+
+.campo label,
+.formulario legend {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+}
+
+.campo__opcional,
+.campo__ayuda {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.375rem;
+  padding: 0.6875rem 0.875rem;
+  border: 1px solid var(--color-texto-suave);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.formulario fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  cursor: pointer;
+}
+
+.casilla input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.0625rem 0 0;
+  accent-color: var(--color-principal);
+}
+
+@media (min-width: 45rem) {
+  .directorio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtros {
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .ficha__contenido,
+  .formulario {
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .ficha .portada__logo {
+    left: 2rem;
+  }
+
+  .ofrece {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .pagina {
+    padding-top: 2.75rem;
+  }
+
+  .directorio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
