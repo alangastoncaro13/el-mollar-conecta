@@ -9,6 +9,8 @@ mostrar("navegacion", NAVEGACION.map((item) => ItemNavegacion(item, "Inicio")).j
 mostrar("herramientas", HERRAMIENTAS.map(TarjetaHerramienta).join(""));
 mostrar("emprendimientos", EMPRENDIMIENTOS.map(TarjetaEmprendimiento).join(""));
 mostrar("buscador-icono", Icono("search"));
+mostrar("emprendimientos-icono", Icono("leaf"));
+mostrar("ver-todos-icono", Icono("chevron-right"));
 
 // Todo lo que todavía no funciona muestra el mismo aviso.
 const aviso = document.getElementById("aviso");

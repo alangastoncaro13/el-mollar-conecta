@@ -19,10 +19,12 @@ function Accion({ nombre, enlace, clase, contenido, atributos = "" }) {
   return `<button class="${clase}" type="button" data-pendiente="${texto(nombre)}" ${atributos}>${contenido}</button>`;
 }
 
-function BotonIcono({ nombre, icono }) {
+const ESTADO_PENDIENTE = '<span class="estado">Pronto</span>';
+
+function BotonIcono({ nombre, icono, destacado }) {
   return Accion({
     nombre,
-    clase: "boton-icono",
+    clase: `boton-icono${destacado ? " boton-icono--destacado" : ""}`,
     contenido: Icono(icono),
     atributos: `aria-label="${texto(nombre)} (próximamente)"`,
   });
@@ -31,15 +33,13 @@ function BotonIcono({ nombre, icono }) {
 function Encabezado() {
   return `
     <a class="marca" href="./">
-      <img src="assets/logo.svg" alt="" width="40" height="40">
-      <span>
-        <strong class="marca__nombre">El Mollar <span>Conecta</span></strong>
-        <span class="marca__lugar">Cerrillos, Salta</span>
-      </span>
+      <img src="assets/logo.svg" alt="" width="64" height="32">
+      <span class="marca__nombre">El Mollar <span>Conecta</span></span>
     </a>
+    <p class="ubicacion">${Icono("map-pin")}<span>El Mollar, Cerrillos<br>Salta, Argentina</span></p>
     <div class="encabezado__acciones">
       ${BotonIcono({ nombre: "Notificaciones", icono: "bell" })}
-      ${BotonIcono({ nombre: "Perfil", icono: "user" })}
+      ${BotonIcono({ nombre: "Perfil", icono: "user", destacado: true })}
     </div>`;
 }
 
@@ -51,46 +51,42 @@ function ItemNavegacion({ nombre, icono, enlace, destacado }, actual) {
     contenido: `
       <span class="navegacion__icono">${Icono(icono)}</span>
       <span>${texto(nombre)}</span>
-      ${enlace ? "" : '<span class="navegacion__estado">Pronto</span>'}`,
+      ${enlace ? "" : ESTADO_PENDIENTE}`,
     atributos: nombre === actual ? 'aria-current="page"' : "",
   })}</li>`;
 }
 
-function TarjetaHerramienta({ nombre, icono, color, enlace }) {
+function TarjetaHerramienta({ nombre, detalle, icono, color, enlace }) {
   return `<li>${Accion({
     nombre,
     enlace,
-    clase: `tarjeta herramienta tono-${color}`,
+    clase: `herramienta tono-${color}`,
     contenido: `
       <span class="herramienta__icono">${Icono(icono)}</span>
       <span class="herramienta__texto">
         <span class="herramienta__nombre">${texto(nombre)}</span>
-        ${enlace ? "" : '<span class="estado">Próximamente</span>'}
-      </span>`,
+        <span class="herramienta__detalle">${texto(detalle)}</span>
+      </span>
+      ${enlace ? Icono("chevron-right") : ESTADO_PENDIENTE}`,
   })}</li>`;
 }
 
-function TarjetaEmprendimiento({ nombre, icono, color, rubros, enlace }) {
-  const lista = rubros.length
-    ? `<ul class="rubros">${rubros.map((rubro) => `<li>${texto(rubro)}</li>`).join("")}</ul>`
+function TarjetaEmprendimiento({ nombre, detalle, icono, color, foto, enlace }) {
+  const imagen = foto
+    ? `<img class="emprendimiento__foto" src="${texto(foto)}" alt="" loading="lazy">`
     : "";
-  const accion = enlace
-    ? Accion({
-        nombre,
-        enlace,
-        clase: "boton boton--principal",
-        contenido: `Visitar página ${Icono("arrow-up-right")}`,
-        atributos: `aria-label="Visitar la página de ${texto(nombre)} (se abre en otra pestaña)"`,
-      })
-    : '<span class="boton boton--pendiente">Página próximamente</span>';
 
-  return `
-    <li class="tarjeta emprendimiento tono-${color}">
-      <div class="emprendimiento__portada">${Icono(icono)}</div>
-      <div class="emprendimiento__cuerpo">
-        <h3>${texto(nombre)}</h3>
-        ${lista}
-        ${accion}
-      </div>
-    </li>`;
+  return `<li>${Accion({
+    nombre,
+    enlace,
+    clase: `emprendimiento tono-${color}${foto ? " emprendimiento--con-foto" : ""}`,
+    contenido: `
+      ${imagen}
+      <span class="emprendimiento__icono">${Icono(icono)}</span>
+      <span class="emprendimiento__texto">
+        <span class="emprendimiento__nombre">${texto(nombre)}</span>
+        <span class="emprendimiento__detalle">${texto(detalle)}</span>
+      </span>
+      ${enlace ? `<span class="emprendimiento__flecha">${Icono("chevron-right")}</span>` : ESTADO_PENDIENTE}`,
+  })}</li>`;
 }
