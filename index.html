@@ -17,9 +17,12 @@
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-pagina="Inicio">
   <header class="encabezado" id="encabezado"></header>
 
   <nav class="navegacion" aria-label="Principal">
@@ -57,9 +60,9 @@
       <div class="titulo-seccion">
         <span id="emprendimientos-icono"></span>
         <h2 id="titulo-emprendimientos">Emprendimientos locales</h2>
-        <button class="ver-todos" type="button" data-pendiente="Ver todos los emprendimientos">
+        <a class="ver-todos" href="emprendimientos.html">
           Ver todos <span id="ver-todos-icono"></span>
-        </button>
+        </a>
       </div>
       <ul class="cuadricula-emprendimientos" id="emprendimientos"></ul>
     </section>
