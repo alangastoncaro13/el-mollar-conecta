@@ -4,7 +4,7 @@
 // pegalo en la lista y cambiá sus datos. El diseño se acomoda solo.
 //
 // icono:  un nombre que exista en js/icons.js
-// color:  oliva, arena, salvia, caramelo, rosa o pizarra (css/variables.css)
+// color:  oliva, verde, salvia, arena, terracota o marron (css/variables.css)
 // enlace: la dirección de la página. Con null se muestra como "Pronto".
 // foto:   una imagen del sitio, por ejemplo "assets/fotos/drugstore.jpg".
 //         Con null la tarjeta usa solo el color.
@@ -28,28 +28,28 @@ const HERRAMIENTAS = [
     nombre: "Ayuda vecinal",
     detalle: "Ofrecé o solicitá colaboración",
     icono: "handshake",
-    color: "salvia",
+    color: "verde",
     enlace: null,
   },
   {
     nombre: "Comercios",
     detalle: "Emprendimientos del barrio",
     icono: "store",
-    color: "caramelo",
+    color: "terracota",
     enlace: null,
   },
   {
     nombre: "Clasificados",
     detalle: "Compra, venta e intercambios",
     icono: "tag",
-    color: "rosa",
+    color: "salvia",
     enlace: null,
   },
   {
     nombre: "Actividades",
     detalle: "Eventos, talleres y novedades",
     icono: "calendar",
-    color: "pizarra",
+    color: "marron",
     enlace: null,
   },
 ];
@@ -67,7 +67,7 @@ const EMPRENDIMIENTOS = [
     nombre: "Soluciones tecnológicas",
     detalle: "Domótica · Hidroponía · Riego automatizado · Capacitaciones",
     icono: "leaf",
-    color: "pizarra",
+    color: "marron",
     foto: null,
     enlace: null,
   },
