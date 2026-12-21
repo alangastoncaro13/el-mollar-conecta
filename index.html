@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>El Mollar Conecta</title>
   <meta name="description" content="Encontrá soluciones y conectá con tus vecinos. El Mollar, Cerrillos, Salta.">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
@@ -25,25 +26,41 @@
     <ul id="navegacion"></ul>
   </nav>
 
-  <main class="contenido">
+  <main>
     <section class="bienvenida">
-      <h1>Tu barrio, más conectado.</h1>
-      <p>Encontrá soluciones y conectá con tus vecinos.</p>
-      <!-- Buscador solo visual: la búsqueda se incorpora en otra etapa. -->
-      <button class="buscador" type="button" data-pendiente="Buscador">
-        <span id="buscador-icono"></span>
-        <span class="buscador__texto">¿Qué necesitás hoy?</span>
-        <span class="estado">Pronto</span>
-      </button>
+      <!-- Foto ilustrativa. Para usar una propia: guardala en assets/fotos, poné su
+           ruta en src, borrá srcset y sizes, y actualizá el crédito de abajo. -->
+      <img class="bienvenida__foto" alt="" width="1600" height="1067" fetchpriority="high"
+        src="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=1600"
+        srcset="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=900 900w,
+                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=1600 1600w,
+                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=2200 2200w"
+        sizes="max(100vw, 40rem)">
+      <p class="bienvenida__credito">Foto ilustrativa: <a href="https://unsplash.com/photos/-ZDjf8Dg1po">thomas henke, Unsplash</a></p>
+      <div class="bienvenida__contenido">
+        <h1>Tu barrio,<br>más conectado.</h1>
+        <p>Encontrá soluciones, compartí recursos y conectá con tus vecinos.</p>
+        <!-- Buscador solo visual: la búsqueda se incorpora en otra etapa. -->
+        <button class="buscador" type="button" data-pendiente="Buscador">
+          <span id="buscador-icono"></span>
+          <span class="buscador__texto">¿Qué necesitás hoy?</span>
+          <span class="estado">Pronto</span>
+        </button>
+      </div>
     </section>
 
-    <section aria-labelledby="titulo-herramientas">
-      <h2 id="titulo-herramientas">Herramientas comunitarias</h2>
+    <section class="seccion" aria-label="Herramientas comunitarias">
       <ul class="cuadricula-herramientas" id="herramientas"></ul>
     </section>
 
-    <section aria-labelledby="titulo-emprendimientos">
-      <h2 id="titulo-emprendimientos">Emprendimientos locales</h2>
+    <section class="seccion" aria-labelledby="titulo-emprendimientos">
+      <div class="titulo-seccion">
+        <span id="emprendimientos-icono"></span>
+        <h2 id="titulo-emprendimientos">Emprendimientos locales</h2>
+        <button class="ver-todos" type="button" data-pendiente="Ver todos los emprendimientos">
+          Ver todos <span id="ver-todos-icono"></span>
+        </button>
+      </div>
       <ul class="cuadricula-emprendimientos" id="emprendimientos"></ul>
     </section>
 
