@@ -44,7 +44,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-acento);
+  outline: 3px solid var(--color-principal-oscuro);
   outline-offset: 3px;
 }
 
@@ -61,7 +61,7 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.1875rem, 2.6vw, 2rem);
+  font-size: clamp(1.125rem, 2.6vw, 2rem);
   line-height: 1.2;
 }
 

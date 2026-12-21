@@ -2,20 +2,16 @@
 
 :root {
   /* Marca */
-  --color-principal: #56693a;
-  --color-principal-oscuro: #43532c;
-  --color-principal-suave: #dfdec3;
-  --color-acento: #8a5a2b;
-
-  /* Foto de la bienvenida. Para usar una: url("../assets/fotos/barrio.jpg") */
-  --foto-bienvenida: none;
+  --color-principal: #606b42;
+  --color-principal-oscuro: #34452e;
+  --color-arena: #d8c5a9;
+  --color-acento: #b58c79;
 
   /* Neutros */
-  --color-fondo: #f3eadc;
-  --color-superficie: #fbf6ee;
-  --color-borde: #e6dac7;
-  --color-texto: #241a12;
-  --color-texto-suave: #5f5346;
+  --color-fondo: #f5efe5;
+  --color-superficie: #fdfaf5;
+  --color-texto: #30271f;
+  --color-texto-suave: #655a4e;
 
   /* Tipografía */
   --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -23,8 +19,8 @@
 
   /* Formas */
   --radio: 1.25rem;
-  --sombra: 0 2px 10px rgb(90 62 30 / 9%);
-  --sombra-elevada: 0 4px 18px rgb(90 62 30 / 18%);
+  --sombra: 0 2px 10px rgb(48 39 31 / 8%);
+  --sombra-elevada: 0 4px 18px rgb(48 39 31 / 18%);
 
   /* Medidas */
   --margen: 1rem;
@@ -33,10 +29,10 @@
   --alto-navegacion: 4.75rem;
 }
 
-/* Tonos para diferenciar categorías. */
-.tono-oliva    { --tono: #5b7040; }
-.tono-arena    { --tono: #a97f48; }
-.tono-salvia   { --tono: #83905c; }
-.tono-caramelo { --tono: #b5803f; }
-.tono-rosa     { --tono: #a97468; }
-.tono-pizarra  { --tono: #74859c; }
+/* Tonos para diferenciar categorías: fondo y color del icono. */
+.tono-oliva     { --tono: #606b42; --tono-icono: #ffffff; }
+.tono-verde     { --tono: #34452e; --tono-icono: #ffffff; }
+.tono-salvia    { --tono: #c3c8a9; --tono-icono: #34452e; }
+.tono-arena     { --tono: #d8c5a9; --tono-icono: #30271f; }
+.tono-terracota { --tono: #b58c79; --tono-icono: #30271f; }
+.tono-marron    { --tono: #6e5746; --tono-icono: #ffffff; }
