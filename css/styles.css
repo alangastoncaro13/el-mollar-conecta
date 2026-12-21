@@ -1,45 +1,138 @@
-/* Estilos provisionales: la identidad visual se define en otra etapa. */
+/* Base y estructura de la página. Los componentes están en components.css. */
 
-:root {
-  --color-fondo: #ffffff;
-  --color-texto: #222222;
-  --color-secundario: #595959;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  padding-bottom: calc(var(--alto-navegacion) + env(safe-area-inset-bottom));
   background: var(--color-fondo);
   color: var(--color-texto);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--fuente);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-.inicio {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 40rem;
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-principal);
+  outline-offset: 3px;
 }
 
 h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 8vw, 3.25rem);
-  line-height: 1.1;
+  font-size: clamp(1.875rem, 8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.subtitulo {
-  margin: 0 0 1.5rem;
-  font-size: 1.25rem;
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
 
-.ubicacion {
-  margin: 0;
-  color: var(--color-secundario);
+.contenido {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem var(--margen) 2.5rem;
+}
+
+/* Permite que las cuadrículas se achiquen en pantallas angostas. */
+.contenido > * {
+  min-width: 0;
+}
+
+.bienvenida p {
+  margin-top: 0.5rem;
+  color: var(--color-texto-suave);
+  font-size: 1.0625rem;
+}
+
+.cuadricula-herramientas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.cuadricula-emprendimientos {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 21rem) {
+  .cuadricula-herramientas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 40rem) {
+  .cuadricula-herramientas {
+    gap: 1rem;
+  }
+
+  .cuadricula-emprendimientos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Computadora: la navegación inferior pasa a ser una barra lateral. */
+@media (min-width: 60rem) {
+  :root {
+    --margen: 2.5rem;
+    --ancho-lateral: 15.5rem;
+  }
+
+  body {
+    padding-bottom: 0;
+    padding-left: var(--ancho-lateral);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .contenido {
+    gap: 3rem;
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
