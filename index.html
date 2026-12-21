@@ -2,18 +2,54 @@
 <html lang="es-AR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>El Mollar Conecta</title>
-  <meta name="description" content="Un espacio para conectar, colaborar y crecer entre vecinos. El Mollar, Cerrillos, Salta.">
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Encontrá soluciones y conectá con tus vecinos. El Mollar, Cerrillos, Salta.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <main class="inicio">
-    <h1>El Mollar Conecta</h1>
-    <p class="subtitulo">Un espacio para conectar, colaborar y crecer entre vecinos.</p>
-    <p class="ubicacion">El Mollar, Cerrillos, Salta.</p>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="contenido">
+    <section class="bienvenida">
+      <h1>Tu barrio, más conectado.</h1>
+      <p>Encontrá soluciones y conectá con tus vecinos.</p>
+      <!-- Buscador solo visual: la búsqueda se incorpora en otra etapa. -->
+      <button class="buscador" type="button" data-pendiente="Buscador">
+        <span id="buscador-icono"></span>
+        <span class="buscador__texto">¿Qué necesitás hoy?</span>
+        <span class="estado">Pronto</span>
+      </button>
+    </section>
+
+    <section aria-labelledby="titulo-herramientas">
+      <h2 id="titulo-herramientas">Herramientas comunitarias</h2>
+      <ul class="cuadricula-herramientas" id="herramientas"></ul>
+    </section>
+
+    <section aria-labelledby="titulo-emprendimientos">
+      <h2 id="titulo-emprendimientos">Emprendimientos locales</h2>
+      <ul class="cuadricula-emprendimientos" id="emprendimientos"></ul>
+    </section>
+
+    <noscript>Para ver las herramientas y los emprendimientos, activá JavaScript en tu navegador.</noscript>
   </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
 </body>
 </html>
