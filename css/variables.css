@@ -2,36 +2,41 @@
 
 :root {
   /* Marca */
-  --color-principal: #176b50;
-  --color-principal-oscuro: #10503b;
-  --color-principal-suave: #e6f1ec;
+  --color-principal: #56693a;
+  --color-principal-oscuro: #43532c;
+  --color-principal-suave: #dfdec3;
+  --color-acento: #8a5a2b;
+
+  /* Foto de la bienvenida. Para usar una: url("../assets/fotos/barrio.jpg") */
+  --foto-bienvenida: none;
 
   /* Neutros */
-  --color-fondo: #f6f8f7;
-  --color-superficie: #ffffff;
-  --color-borde: #e3e8e5;
-  --color-texto: #17211d;
-  --color-texto-suave: #5a6761;
+  --color-fondo: #f3eadc;
+  --color-superficie: #fbf6ee;
+  --color-borde: #e6dac7;
+  --color-texto: #241a12;
+  --color-texto-suave: #5f5346;
 
   /* Tipografía */
   --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulos: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Formas */
   --radio: 1.25rem;
-  --radio-chico: 0.875rem;
-  --sombra: 0 1px 2px rgb(23 33 29 / 4%), 0 4px 16px rgb(23 33 29 / 5%);
-  --sombra-elevada: 0 2px 4px rgb(23 33 29 / 5%), 0 8px 24px rgb(23 33 29 / 9%);
+  --sombra: 0 2px 10px rgb(90 62 30 / 9%);
+  --sombra-elevada: 0 4px 18px rgb(90 62 30 / 18%);
 
   /* Medidas */
-  --margen: 1.25rem;
+  --margen: 1rem;
+  --ancho-maximo: 76rem;
   --alto-encabezado: 4.25rem;
-  --alto-navegacion: 4.5rem;
+  --alto-navegacion: 4.75rem;
 }
 
-/* Tonos para diferenciar categorías: fondo suave y color del icono. */
-.tono-verde    { --tono-fondo: #e1f0e9; --tono: #176b50; }
-.tono-azul     { --tono-fondo: #e3edf9; --tono: #2a5d9c; }
-.tono-coral    { --tono-fondo: #fce8e3; --tono: #ae4630; }
-.tono-ambar    { --tono-fondo: #fbeed2; --tono: #875a0b; }
-.tono-violeta  { --tono-fondo: #ece8f8; --tono: #6247a3; }
-.tono-turquesa { --tono-fondo: #dcf1f3; --tono: #176874; }
+/* Tonos para diferenciar categorías. */
+.tono-oliva    { --tono: #5b7040; }
+.tono-arena    { --tono: #a97f48; }
+.tono-salvia   { --tono: #83905c; }
+.tono-caramelo { --tono: #b5803f; }
+.tono-rosa     { --tono: #a97468; }
+.tono-pizarra  { --tono: #74859c; }
