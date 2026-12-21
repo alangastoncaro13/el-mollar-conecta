@@ -1,0 +1,110 @@
+// Componentes del directorio: filtros, tarjetas, ficha y campos del formulario.
+// Usan texto(), Icono() y ESTADO_PENDIENTE de components.js.
+
+const CONTACTOS = {
+  whatsapp: { nombre: "WhatsApp", icono: "message-circle", enlace: (valor) => `https://wa.me/${valor.replace(/\D/g, "")}` },
+  telefono: { nombre: "Teléfono", icono: "phone", enlace: (valor) => `tel:${valor.replace(/[^\d+]/g, "")}` },
+  correo: { nombre: "Correo", icono: "mail", enlace: (valor) => `mailto:${valor}` },
+  instagram: { nombre: "Instagram", icono: "globe", enlace: (valor) => `https://www.instagram.com/${valor.replace(/^@/, "")}/` },
+};
+
+function FiltroCategoria({ id, nombre, icono }, activa) {
+  return `<li><button class="filtro" type="button" data-categoria="${texto(id)}" aria-pressed="${id === activa}">
+    ${icono ? Icono(icono) : ""}<span>${texto(nombre)}</span>
+  </button></li>`;
+}
+
+// Imagen de portada. Sin imagen usa el color y el icono de la categoría.
+function Portada(emprendimiento) {
+  const categoria = buscarCategoria(emprendimiento.categoria);
+  const { portada, portadaIlustrativa, logo, proximaApertura } = emprendimiento;
+  return `
+    <div class="portada tono-${categoria.color}">
+      ${portada ? `<img class="portada__foto" src="${texto(portada)}" alt="" loading="lazy">` : ""}
+      ${portada && portadaIlustrativa ? '<span class="portada__aclaracion">Imagen ilustrativa</span>' : ""}
+      <span class="portada__logo">
+        ${logo ? `<img src="${texto(logo)}" alt="">` : Icono(emprendimiento.icono || categoria.icono)}
+      </span>
+      ${proximaApertura ? '<span class="estado portada__estado">Próxima apertura</span>' : ""}
+    </div>`;
+}
+
+function BotonWeb({ nombre, web }, clase = "") {
+  if (!web) return "";
+  return `<a class="boton ${clase}" href="${texto(web)}" target="_blank" rel="noopener">
+    Visitar página<span class="solo-lector"> de ${texto(nombre)} (se abre en otra pestaña)</span>${Icono("external-link")}
+  </a>`;
+}
+
+function TarjetaDirectorio(emprendimiento) {
+  const { nombre, categoria, resumen } = emprendimiento;
+  return `<li class="tarjeta">
+    ${Portada(emprendimiento)}
+    <div class="tarjeta__contenido">
+      <p class="tarjeta__categoria">${texto(buscarCategoria(categoria).nombre)}</p>
+      <h2 class="tarjeta__nombre">${texto(nombre)}</h2>
+      <p class="tarjeta__resumen">${texto(resumen)}</p>
+      <div class="acciones">
+        ${BotonWeb(emprendimiento)}
+        <a class="boton boton--secundario" href="${enlaceFicha(emprendimiento)}">Ver ficha<span class="solo-lector"> de ${texto(nombre)}</span></a>
+      </div>
+    </div>
+  </li>`;
+}
+
+function SinResultados() {
+  return `<li class="sin-resultados">
+    <h2>No encontramos emprendimientos</h2>
+    <p>Probá con otra palabra o categoría. También podés ver el directorio completo.</p>
+    <button class="boton boton--secundario" type="button" data-limpiar>Ver todos</button>
+  </li>`;
+}
+
+function BloqueFicha(titulo, contenido) {
+  return contenido ? `<section class="ficha__bloque"><h2>${titulo}</h2>${contenido}</section>` : "";
+}
+
+function Contacto({ tipo, valor }) {
+  const contacto = CONTACTOS[tipo];
+  if (!contacto) return "";
+  return `<li><a class="contacto" href="${texto(contacto.enlace(valor))}">
+    ${Icono(contacto.icono)}<span>${contacto.nombre}: ${texto(valor)}</span>
+  </a></li>`;
+}
+
+// Cada bloque aparece solo si el emprendimiento tiene ese dato.
+function Ficha(emprendimiento) {
+  const { nombre, categoria, resumen, descripcion, ofrece = [], horarios, zona, contactos = [], proximaApertura } = emprendimiento;
+  return `
+    <article class="ficha">
+      ${Portada(emprendimiento)}
+      <div class="ficha__contenido">
+        <p class="tarjeta__categoria">${texto(buscarCategoria(categoria).nombre)}</p>
+        <h1>${texto(nombre)}</h1>
+        <p class="ficha__resumen">${texto(resumen)}</p>
+        ${BotonWeb(emprendimiento, "boton--grande")}
+        ${proximaApertura ? `<p class="nota">${Icono("clock")}<span>Próxima apertura: su página propia todavía está en preparación.</span></p>` : ""}
+        ${BloqueFicha("Sobre el emprendimiento", descripcion && `<p>${texto(descripcion)}</p>`)}
+        ${BloqueFicha("Productos y servicios", ofrece.length && `<ul class="ofrece">${ofrece.map((item) => `<li>${Icono("check")}${texto(item)}</li>`).join("")}</ul>`)}
+        ${BloqueFicha("Horarios", horarios && `<p>${texto(horarios)}</p>`)}
+        ${BloqueFicha("Zona de atención", zona && `<p>${texto(zona)}</p>`)}
+        ${BloqueFicha("Contacto", contactos.length && `<ul class="contactos">${contactos.map(Contacto).join("")}</ul>`)}
+      </div>
+    </article>`;
+}
+
+// control: el HTML del input, select o textarea, con el mismo id.
+function Campo({ id, etiqueta, ayuda, opcional, control }) {
+  return `<div class="campo">
+    <label for="${id}">${etiqueta}${opcional ? ' <span class="campo__opcional">(opcional)</span>' : ""}</label>
+    ${ayuda ? `<p class="campo__ayuda" id="${id}-ayuda">${ayuda}</p>` : ""}
+    ${control}
+  </div>`;
+}
+
+function Casilla({ nombre, valor = "si", etiqueta, requerida }) {
+  return `<label class="casilla">
+    <input type="checkbox" name="${nombre}" value="${valor}"${requerida ? " required" : ""}>
+    <span>${etiqueta}</span>
+  </label>`;
+}

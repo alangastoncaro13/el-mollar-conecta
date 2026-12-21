@@ -1,0 +1,63 @@
+// Datos del directorio de emprendimientos. Acá no hay nada de diseño.
+//
+// Cada bloque equivale a un registro de una futura base de datos: "id" es su
+// clave y "categoria" apunta al id de una categoría.
+//
+// Para sumar una categoría, agregá un bloque a CATEGORIAS. El filtro y el
+// formulario la toman solos.
+
+const CATEGORIAS = [
+  { id: "gastronomia", nombre: "Gastronomía y alimentos", icono: "utensils", color: "terracota" },
+  { id: "comercios", nombre: "Comercios", icono: "store", color: "oliva" },
+  { id: "hogar-jardin", nombre: "Hogar y jardín", icono: "flower", color: "salvia" },
+  { id: "tecnologia", nombre: "Tecnología y automatización", icono: "cpu", color: "marron" },
+  { id: "profesionales", nombre: "Servicios profesionales", icono: "briefcase", color: "arena" },
+  { id: "salud", nombre: "Salud y bienestar", icono: "heart-pulse", color: "terracota" },
+  { id: "construccion", nombre: "Construcción y mantenimiento", icono: "hammer", color: "marron" },
+  { id: "educacion", nombre: "Educación y capacitaciones", icono: "graduation-cap", color: "verde" },
+  { id: "otros", nombre: "Otros", icono: "shapes", color: "arena" },
+];
+
+// Obligatorios: id, nombre, categoria y resumen.
+// Opcionales (si faltan, la ficha no los muestra):
+//   lema         frase corta para la pantalla de inicio (si falta, usa el resumen)
+//   descripcion  texto ampliado
+//   ofrece       lista de productos o servicios
+//   horarios     texto, por ejemplo "Lunes a viernes de 9 a 13"
+//   zona         zona de atención
+//   web          dirección completa de su página, con https://
+//   contactos    solo los autorizados por su responsable, por ejemplo
+//                [{ tipo: "whatsapp", valor: "+54 9 ..." }]
+//                tipo puede ser: whatsapp, telefono, correo o instagram
+//   portada      imagen, por ejemplo "assets/fotos/nombre.jpg"
+//   portadaIlustrativa  true si la imagen no es una foto real del emprendimiento
+//   logo         imagen cuadrada
+//   icono        reemplaza al icono de la categoría
+//   proximaApertura     true si todavía no abrió su página
+const EMPRENDIMIENTOS = [
+  {
+    id: "drugstore-el-mollar",
+    nombre: "Drugstore El Mollar",
+    categoria: "comercios",
+    resumen: "Productos de consumo cotidiano, promociones y encargos.",
+    lema: "Compras, encargos y más",
+    icono: "shopping-cart",
+    web: "https://drugstoremollar1.github.io/",
+  },
+  {
+    id: "soluciones-tecnologicas",
+    nombre: "Soluciones Tecnológicas",
+    categoria: "tecnologia",
+    resumen: "Diseño e instalación de soluciones personalizadas para hogares, jardines y espacios productivos.",
+    lema: "Domótica · Hidroponía · Riego automatizado · Capacitaciones",
+    ofrece: [
+      "Domótica residencial",
+      "Hidroponía",
+      "Riego automatizado",
+      "Gestión inteligente del agua",
+      "Capacitaciones",
+    ],
+    icono: "leaf",
+    proximaApertura: true,
+  },
+];

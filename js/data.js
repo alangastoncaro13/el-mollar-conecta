@@ -1,13 +1,13 @@
 // Contenido editable de la pantalla principal.
 //
-// Para sumar una herramienta o un emprendimiento, copiá un bloque { ... },
+// Los emprendimientos están en js/emprendimientos.js.
+//
+// Para sumar una herramienta, copiá un bloque { ... },
 // pegalo en la lista y cambiá sus datos. El diseño se acomoda solo.
 //
 // icono:  un nombre que exista en js/icons.js
 // color:  oliva, verde, salvia, arena, terracota o marron (css/variables.css)
 // enlace: la dirección de la página. Con null se muestra como "Pronto".
-// foto:   una imagen del sitio, por ejemplo "assets/fotos/drugstore.jpg".
-//         Con null la tarjeta usa solo el color.
 
 const HERRAMIENTAS = [
   {
@@ -36,7 +36,7 @@ const HERRAMIENTAS = [
     detalle: "Emprendimientos del barrio",
     icono: "store",
     color: "terracota",
-    enlace: null,
+    enlace: "emprendimientos.html",
   },
   {
     nombre: "Clasificados",
@@ -50,25 +50,6 @@ const HERRAMIENTAS = [
     detalle: "Eventos, talleres y novedades",
     icono: "calendar",
     color: "marron",
-    enlace: null,
-  },
-];
-
-const EMPRENDIMIENTOS = [
-  {
-    nombre: "Drugstore El Mollar",
-    detalle: "Compras, encargos y más",
-    icono: "shopping-cart",
-    color: "oliva",
-    foto: null,
-    enlace: "https://drugstoremollar1.github.io/",
-  },
-  {
-    nombre: "Soluciones tecnológicas",
-    detalle: "Domótica · Hidroponía · Riego automatizado · Capacitaciones",
-    icono: "leaf",
-    color: "marron",
-    foto: null,
     enlace: null,
   },
 ];
