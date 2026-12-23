@@ -39,11 +39,11 @@ const HERRAMIENTAS = [
     enlace: "clasificados.html",
   },
   {
-    nombre: "Actividades",
-    detalle: "Eventos, talleres y novedades",
+    nombre: "Actividades y experiencias",
+    detalle: "Encuentros, talleres y grupos",
     icono: "calendar",
     color: "marron",
-    enlace: null,
+    enlace: "actividades.html",
   },
 ];
 

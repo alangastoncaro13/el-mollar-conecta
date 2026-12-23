@@ -1,5 +1,5 @@
-// Lo que comparten Viajes compartidos, Ayuda vecinal y Clasificados: fechas,
-// textos permitidos, imágenes y piezas de las publicaciones y sus formularios.
+// Lo que comparten Viajes compartidos, Ayuda vecinal, Clasificados y Actividades:
+// fechas, textos permitidos, imágenes y piezas de las publicaciones y sus formularios.
 
 // Fecha y hora de Salta (UTC-3, sin horario de verano): "2026-01-31T08:30".
 function ahoraEnSalta() {
@@ -45,6 +45,17 @@ function errorDeImagen(archivo) {
   if (!archivo) return "";
   if (!TIPOS_IMAGEN.includes(archivo.type)) return "Elegí una imagen JPG, PNG o WebP.";
   return archivo.size > PESO_MAXIMO_IMAGEN ? "La imagen pesa más de 5 MB." : "";
+}
+
+// Las fotos propias son direcciones locales y no se pueden recortar.
+function direccionFoto({ src }, ancho, alto) {
+  return src.startsWith("https://images.unsplash.com/") ? `${src}?auto=format&fit=crop&q=65&w=${ancho}&h=${alto}` : src;
+}
+
+function CreditoFoto({ pagina, autor }) {
+  return pagina
+    ? `Foto ilustrativa: <a href="${texto(pagina)}" target="_blank" rel="noopener">${texto(autor)}, Unsplash</a>`
+    : "Tu foto, solo visible en esta pestaña";
 }
 
 function plural(cantidad, uno, varios) {

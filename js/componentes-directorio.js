@@ -76,7 +76,7 @@ function Contacto({ tipo, valor }) {
 
 // Cada bloque aparece solo si el emprendimiento tiene ese dato.
 function Ficha(emprendimiento) {
-  const { nombre, categoria, resumen, descripcion, modalidad, ofrece = [], horarios, zona, contactos = [], proximaApertura } = emprendimiento;
+  const { id, nombre, categoria, resumen, descripcion, modalidad, ofrece = [], horarios, zona, contactos = [], proximaApertura } = emprendimiento;
   return `
     <article class="ficha">
       ${Portada(emprendimiento)}
@@ -91,6 +91,7 @@ function Ficha(emprendimiento) {
         ${BloqueFicha("Modalidad", modalidad && `<p>${texto(modalidad)}</p>`)}
         ${BloqueFicha("Horarios", horarios && `<p>${texto(horarios)}</p>`)}
         ${BloqueFicha("Zona de atención", zona && `<p>${texto(zona)}</p>`)}
+        ${BloqueFicha("Actividades", `<a class="contacto" href="actividades.html?emprendimiento=${encodeURIComponent(id)}">${Icono("calendar")}<span>Talleres, clases y encuentros (demostración)</span></a>`)}
         ${BloqueFicha("Contacto", contactos.length && `<ul class="contactos">${contactos.map(Contacto).join("")}</ul>`)}
       </div>
     </article>`;

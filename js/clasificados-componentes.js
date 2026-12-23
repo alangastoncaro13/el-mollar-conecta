@@ -24,11 +24,6 @@ function fechaBreve(fecha) {
   return new Date(`${fecha}T12:00:00Z`).toLocaleDateString("es-AR", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
-// Las fotos propias son direcciones locales y no se pueden recortar.
-function direccionFoto({ src }, ancho, alto) {
-  return src.startsWith("https://images.unsplash.com/") ? `${src}?auto=format&fit=crop&q=65&w=${ancho}&h=${alto}` : src;
-}
-
 // Sin foto se usa el color y el icono de la categoría.
 function SinFoto({ categoria }) {
   const { color, icono } = categoriaClasificado(categoria);
@@ -92,12 +87,6 @@ function FilaPropia(clasificado) {
 }
 
 // Detalle
-
-function CreditoFoto({ pagina, autor }) {
-  return pagina
-    ? `Foto ilustrativa: <a href="${texto(pagina)}" target="_blank" rel="noopener">${texto(autor)}, Unsplash</a>`
-    : "Tu foto, solo visible en esta pestaña";
-}
 
 function Galeria(clasificado) {
   const { fotos, titulo } = clasificado;
