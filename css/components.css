@@ -219,6 +219,11 @@
   color: var(--color-principal);
 }
 
+.titulo-seccion p {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
 .ver-todos {
   display: flex;
   flex: none;

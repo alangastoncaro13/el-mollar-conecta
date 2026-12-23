@@ -96,10 +96,41 @@ h2 {
   }
 }
 
+/* Hasta dos columnas: si queda una tarjeta sola al final, ocupa todo el ancho. */
+@media (max-width: 59.99rem) {
+  .cuadricula-herramientas > :last-child:nth-child(odd),
+  .cuadricula-emprendimientos > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .cuadricula-herramientas > :last-child:nth-child(odd) .herramienta {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Filas de tres. Si en la última quedan dos o una, se reparten el ancho. */
 @media (min-width: 60rem) {
   .cuadricula-herramientas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  .cuadricula-emprendimientos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cuadricula-herramientas > :nth-child(n) {
+    grid-column: span 2;
+  }
+
+  .cuadricula-herramientas > :nth-last-child(2):nth-child(3n + 1),
+  .cuadricula-herramientas > :last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+
+  .cuadricula-herramientas > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
   }
 }
 

@@ -1,4 +1,5 @@
-/* Viajes compartidos. Usa también los botones, notas y formularios de directorio.css. */
+/* Viajes compartidos. Ayuda vecinal reutiliza estas tarjetas, filtros y formularios.
+   Usa también los botones, notas y formularios de directorio.css. */
 
 [hidden] {
   display: none !important;
@@ -310,6 +311,7 @@ html {
   color: var(--tono-icono);
   font-size: 0.8125rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .viaje__datos {
