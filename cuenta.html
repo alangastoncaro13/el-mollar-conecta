@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Tu cuenta | El Mollar Conecta</title>
+  <meta name="description" content="Ingresá o creá tu cuenta gratuita en El Mollar Conecta.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/cuenta-servicio.js" defer></script>
+  <script src="js/cuenta-formularios.js" defer></script>
+  <script src="js/cuenta-pagina.js" defer></script>
+</head>
+<body data-pagina="Perfil">
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina pagina--cuenta">
+    <p class="cargando" id="cargando" role="status">Un momento…</p>
+
+    <section data-vista="ingresar" hidden>
+      <h1>Qué bueno verte</h1>
+      <p class="cuenta__bajada">Ingresá para participar en la comunidad de El Mollar.</p>
+      <form class="formulario" id="form-ingresar">
+        <div class="campos-cuenta" id="campos-ingresar"></div>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" type="submit">Ingresar</button>
+        <p class="cuenta__pie"><a class="enlace" href="#recuperar">Olvidé mi contraseña</a></p>
+      </form>
+      <p class="cuenta__pie">¿Todavía no tenés cuenta? <a class="enlace" href="#crear">Creá una gratis</a></p>
+    </section>
+
+    <section data-vista="crear" hidden>
+      <h1>Sumate a tu barrio</h1>
+      <p class="cuenta__bajada">Es gratis. Tu apellido completo y tu correo no se publican.</p>
+      <p class="nota" id="nota-prueba" hidden>
+        <span data-icono="info"></span>
+        <span><strong>Registro en prueba.</strong> Todavía no podemos enviar el correo de confirmación a todas las direcciones.</span>
+      </p>
+      <form class="formulario" id="form-crear">
+        <div class="campos-cuenta" id="campos-crear"></div>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" type="submit">Crear mi cuenta</button>
+      </form>
+      <p class="cuenta__pie">¿Ya tenés cuenta? <a class="enlace" href="#ingresar">Ingresá</a></p>
+    </section>
+
+    <section data-vista="correo" hidden>
+      <span class="cuenta__icono" data-icono="mail"></span>
+      <h1>Revisá tu correo</h1>
+      <p class="cuenta__bajada" id="texto-correo"></p>
+      <p>Si no lo ves en unos minutos, mirá en correo no deseado.</p>
+      <p class="error-formulario" role="alert" hidden></p>
+      <button class="boton boton--secundario" type="button" id="reenviar">Enviar otra vez</button>
+      <p class="cuenta__pie"><a class="enlace" href="#ingresar">Volver a ingresar</a></p>
+    </section>
+
+    <section data-vista="recuperar" hidden>
+      <h1>Recuperar contraseña</h1>
+      <p class="cuenta__bajada">Te enviamos un enlace para elegir una nueva.</p>
+      <form class="formulario" id="form-recuperar">
+        <div class="campos-cuenta" id="campos-recuperar"></div>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" type="submit">Enviar enlace</button>
+      </form>
+      <p class="cuenta__pie"><a class="enlace" href="#ingresar">Volver a ingresar</a></p>
+    </section>
+
+    <section data-vista="nueva-contrasena" hidden>
+      <h1>Elegí una contraseña nueva</h1>
+      <p class="cuenta__bajada">Se va a cerrar tu sesión en los demás dispositivos.</p>
+      <form class="formulario" id="form-nueva">
+        <div class="campos-cuenta" id="campos-nueva"></div>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" type="submit">Guardar contraseña</button>
+      </form>
+    </section>
+
+    <div class="sin-resultados" data-vista="no-disponible" hidden>
+      <h1>Las cuentas no están disponibles</h1>
+      <p id="motivo-no-disponible"></p>
+      <a class="boton" href="./">Ir al inicio</a>
+    </div>
+
+    <noscript>Para ingresar o crear una cuenta, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

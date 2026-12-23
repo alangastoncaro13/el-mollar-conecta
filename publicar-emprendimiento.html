@@ -14,12 +14,16 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/cuenta.css">
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
   <script src="js/components.js" defer></script>
   <script src="js/emprendimientos.js" defer></script>
   <script src="js/directorio.js" defer></script>
   <script src="js/comun.js" defer></script>
+  <script src="js/acceso.js" defer></script>
   <script src="js/componentes-directorio.js" defer></script>
   <script src="js/pagina-publicar.js" defer></script>
 </head>
@@ -44,7 +48,7 @@
       <span><strong>El envío todavía no está habilitado.</strong> Podés ver qué datos vamos a pedir, pero lo que escribas no se envía ni se guarda.</span>
     </p>
 
-    <form class="formulario" id="solicitud">
+    <form class="formulario" id="solicitud" data-con-cuenta="registrar un emprendimiento">
       <div id="campos"></div>
       <fieldset>
         <legend>¿Qué datos querés que se publiquen?</legend>
