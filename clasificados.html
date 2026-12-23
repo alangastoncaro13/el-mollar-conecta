@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clasificados | El Mollar Conecta</title>
+  <meta name="description" content="Comprá, vendé, intercambiá, regalá y buscá productos entre vecinos de El Mollar, Cerrillos, Salta. Gratis y sin comisiones.">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/ayuda.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/clasificados-datos.js" defer></script>
+  <script src="js/clasificados-logica.js" defer></script>
+  <script src="js/clasificados-repositorio.js" defer></script>
+  <script src="js/clasificados-componentes.js" defer></script>
+  <script src="js/clasificados-formulario.js" defer></script>
+  <script src="js/clasificados-pagina.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina">
+    <div data-vista="lista">
+      <a class="volver" href="./"><span data-icono="arrow-left"></span>Inicio</a>
+      <div class="portada-clasificados">
+        <div>
+          <h1>Clasificados</h1>
+          <p>Encontrá algo cerca de casa.</p>
+        </div>
+        <a class="boton boton--grande" href="#publicar"><span data-icono="plus"></span>Publicar un clasificado</a>
+      </div>
+      <nav class="accesos-clasificados" aria-label="Tus clasificados">
+        <a href="#guardados"><span data-icono="heart"></span><span>Guardados<span id="cantidad-guardados"></span></span></a>
+        <a href="#mis-clasificados"><span data-icono="tag"></span><span>Mis clasificados<span id="cantidad-propios"></span></span></a>
+      </nav>
+
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Demostración.</strong> Publicaciones y fotos de ejemplo: no son ofertas reales.</span>
+      </p>
+
+      <form class="filtros-clasificados" id="filtros-clasificados" role="search" aria-label="Clasificados">
+        <div class="buscar-clasificados">
+          <span data-icono="search"></span>
+          <label class="solo-lector" for="buscar-clasificados">Buscar productos</label>
+          <input id="buscar-clasificados" name="busqueda" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" enterkeyhint="search">
+        </div>
+        <fieldset class="categorias-rapidas">
+          <legend class="solo-lector">Categoría</legend>
+          <div id="categorias-clasificados"></div>
+        </fieldset>
+        <div class="filtros-clasificados__barra">
+          <details class="mas-filtros">
+            <summary><span data-icono="sliders-horizontal"></span><span>Filtros<span id="cantidad-filtros"></span></span></summary>
+            <div class="mas-filtros__campos">
+              <div class="campo">
+                <label for="filtro-tipo">Publicación</label>
+                <select id="filtro-tipo" name="tipo"></select>
+              </div>
+              <div class="campo">
+                <label for="filtro-condicion">Estado</label>
+                <select id="filtro-condicion" name="condicion"></select>
+              </div>
+              <div class="campo">
+                <label for="filtro-dias">Fecha</label>
+                <select id="filtro-dias" name="dias"></select>
+              </div>
+              <div class="campo">
+                <label for="filtro-moneda">Moneda</label>
+                <select id="filtro-moneda" name="moneda"></select>
+              </div>
+              <div class="campo">
+                <label for="filtro-minimo">Precio desde</label>
+                <input id="filtro-minimo" name="minimo" type="number" inputmode="numeric" min="0">
+              </div>
+              <div class="campo">
+                <label for="filtro-maximo">Precio hasta</label>
+                <input id="filtro-maximo" name="maximo" type="number" inputmode="numeric" min="0">
+              </div>
+            </div>
+          </details>
+          <div class="orden-clasificados">
+            <label class="solo-lector" for="orden-clasificados">Ordenar</label>
+            <select id="orden-clasificados" name="orden">
+              <option value="recientes">Más recientes</option>
+              <option value="menor">Menor precio</option>
+              <option value="mayor">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <section aria-labelledby="titulo-listado">
+        <div class="titulo-listado">
+          <h2 id="titulo-listado">Publicaciones recientes</h2>
+          <p id="cantidad-clasificados" role="status"></p>
+          <button class="enlace" id="limpiar-clasificados" type="button" data-limpiar-clasificados hidden>Quitar filtros</button>
+        </div>
+        <p class="campo__ayuda" id="nota-precios" role="status" hidden></p>
+        <ul class="lista-clasificados" id="lista-clasificados"></ul>
+      </section>
+
+      <a class="acceso-condiciones" href="#condiciones">
+        <span data-icono="shield"></span>
+        <span><strong>Comprá y vendé con cuidado</strong>Consejos, productos no permitidos y condiciones de uso</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+      <a class="acceso-condiciones acceso-comercios" href="ayuda.html?categoria=donaciones">
+        <span data-icono="gift"></span>
+        <span><strong>Donaciones en Ayuda vecinal</strong>Lo que otros vecinos donan o necesitan</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+      <a class="acceso-condiciones acceso-comercios" href="emprendimientos.html">
+        <span data-icono="store"></span>
+        <span><strong>¿Vendés seguido u ofrecés un servicio?</strong>Tu lugar es el directorio de emprendimientos</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+    </div>
+
+    <div class="vista-angosta" data-vista="publicar" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Clasificados</a>
+      <h1 id="titulo-formulario">Publicar un clasificado</h1>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Es una prueba.</strong> Los datos y las fotos quedan solo en esta pestaña y se borran al recargar. Más adelante vas a tener que identificarte antes de publicar.</span>
+      </p>
+      <form class="formulario" id="formulario-clasificado">
+        <div class="campos-viaje" id="campos-clasificado"></div>
+        <p class="error-clasificado" id="error-clasificado" role="alert" hidden></p>
+        <button class="boton boton--grande" id="enviar-clasificado" type="submit">Probar publicación</button>
+      </form>
+    </div>
+
+    <div data-vista="publicacion" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Clasificados</a>
+      <div id="detalle-clasificado"></div>
+    </div>
+
+    <div data-vista="guardados" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Clasificados</a>
+      <h1 tabindex="-1">Guardados</h1>
+      <p class="campo__ayuda">Por ahora se conservan hasta que recargues la página.</p>
+      <ul class="lista-clasificados" id="lista-guardados"></ul>
+    </div>
+
+    <div class="vista-angosta" data-vista="mis-clasificados" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Clasificados</a>
+      <h1>Mis clasificados</h1>
+      <p class="campo__ayuda">Incluye ejemplos para que pruebes cómo se administran.</p>
+      <ul class="lista-propias" id="lista-propios"></ul>
+      <a class="boton boton--grande" href="#publicar"><span data-icono="plus"></span>Publicar un clasificado</a>
+    </div>
+
+    <div class="vista-angosta condiciones" data-vista="condiciones" hidden>
+      <a class="volver" id="volver-condiciones" href="#lista"><span data-icono="arrow-left"></span>Volver</a>
+      <h1>Comprá y vendé con cuidado</h1>
+      <p>Los clasificados son gratuitos y entre vecinos. El Mollar Conecta no cobra comisiones, no procesa pagos y no interviene en las operaciones.</p>
+
+      <h2>Importante</h2>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span>El Mollar Conecta <strong>no garantiza</strong> los productos, los pagos ni las entregas, y <strong>no verifica</strong> la identidad de quienes publican.</span>
+      </p>
+
+      <h2>Para evitar estafas</h2>
+      <ul class="principios">
+        <li>Mirá y probá el producto antes de pagar.</li>
+        <li>No envíes señas ni adelantos a alguien que no conocés.</li>
+        <li>Desconfiá de los precios demasiado bajos y de quien te apura.</li>
+        <li>No compartas claves, códigos que te lleguen por mensaje ni fotos de tus tarjetas o documentos.</li>
+        <li>Si te transfieren, comprobá que el dinero esté en tu cuenta. Un comprobante no alcanza.</li>
+        <li>Encontrate de día, en un lugar conocido y, si podés, con alguien más.</li>
+        <li>En vehículos e inmuebles, revisá la documentación con un profesional antes de pagar.</li>
+      </ul>
+
+      <h2>Qué no se puede publicar</h2>
+      <ul class="principios">
+        <li>Productos ilegales, robados, falsificados o peligrosos.</li>
+        <li>Armas, municiones y explosivos.</li>
+        <li>Medicamentos de venta restringida.</li>
+        <li>Animales. Para pedir u ofrecer ayuda con mascotas está <a class="enlace" href="ayuda.html">Ayuda vecinal</a>.</li>
+        <li>Servicios y ventas habituales: van en el <a class="enlace" href="emprendimientos.html">directorio de emprendimientos</a>.</li>
+      </ul>
+
+      <h2>Tus datos</h2>
+      <ul class="principios">
+        <li>Se muestran solo tu nombre de pila y una zona aproximada.</li>
+        <li>No publiques teléfonos, domicilios exactos ni documentos. Tapá las patentes en las fotos.</li>
+        <li>En esta demostración, lo que escribís y tus fotos no salen de tu navegador.</li>
+      </ul>
+
+      <h2>Publicaciones</h2>
+      <ul class="principios">
+        <li>Se muestran durante 30 días y se pueden renovar.</li>
+        <li>No repitas la misma publicación. Podés tener hasta 10 activas.</li>
+        <li>Se van a poder reportar. La administración va a poder ocultar las que no cumplan estas condiciones. El envío de reportes todavía no está habilitado.</li>
+      </ul>
+    </div>
+
+    <noscript>Para ver los clasificados, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>
