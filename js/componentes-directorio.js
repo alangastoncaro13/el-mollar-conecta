@@ -76,7 +76,7 @@ function Contacto({ tipo, valor }) {
 
 // Cada bloque aparece solo si el emprendimiento tiene ese dato.
 function Ficha(emprendimiento) {
-  const { nombre, categoria, resumen, descripcion, ofrece = [], horarios, zona, contactos = [], proximaApertura } = emprendimiento;
+  const { nombre, categoria, resumen, descripcion, modalidad, ofrece = [], horarios, zona, contactos = [], proximaApertura } = emprendimiento;
   return `
     <article class="ficha">
       ${Portada(emprendimiento)}
@@ -87,7 +87,8 @@ function Ficha(emprendimiento) {
         ${BotonWeb(emprendimiento, "boton--grande")}
         ${proximaApertura ? `<p class="nota">${Icono("clock")}<span>Próxima apertura: su página propia todavía está en preparación.</span></p>` : ""}
         ${BloqueFicha("Sobre el emprendimiento", descripcion && `<p>${texto(descripcion)}</p>`)}
-        ${BloqueFicha("Productos y servicios", ofrece.length && `<ul class="ofrece">${ofrece.map((item) => `<li>${Icono("check")}${texto(item)}</li>`).join("")}</ul>`)}
+        ${BloqueFicha(proximaApertura ? "Servicios previstos" : "Productos y servicios", ofrece.length && `<ul class="ofrece">${ofrece.map((item) => `<li>${Icono("check")}${texto(item)}</li>`).join("")}</ul>`)}
+        ${BloqueFicha("Modalidad", modalidad && `<p>${texto(modalidad)}</p>`)}
         ${BloqueFicha("Horarios", horarios && `<p>${texto(horarios)}</p>`)}
         ${BloqueFicha("Zona de atención", zona && `<p>${texto(zona)}</p>`)}
         ${BloqueFicha("Contacto", contactos.length && `<ul class="contactos">${contactos.map(Contacto).join("")}</ul>`)}

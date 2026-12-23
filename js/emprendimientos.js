@@ -15,6 +15,7 @@ const CATEGORIAS = [
   { id: "salud", nombre: "Salud y bienestar", icono: "heart-pulse", color: "terracota" },
   { id: "construccion", nombre: "Construcción y mantenimiento", icono: "hammer", color: "marron" },
   { id: "educacion", nombre: "Educación y capacitaciones", icono: "graduation-cap", color: "verde" },
+  { id: "logistica", nombre: "Logística y envíos", icono: "package", color: "verde" },
   { id: "otros", nombre: "Otros", icono: "shapes", color: "arena" },
 ];
 
@@ -22,6 +23,7 @@ const CATEGORIAS = [
 // Opcionales (si faltan, la ficha no los muestra):
 //   lema         frase corta para la pantalla de inicio (si falta, usa el resumen)
 //   descripcion  texto ampliado
+//   modalidad    cómo trabaja, por ejemplo "Con turno previo"
 //   ofrece       lista de productos o servicios
 //   horarios     texto, por ejemplo "Lunes a viernes de 9 a 13"
 //   zona         zona de atención
@@ -34,13 +36,16 @@ const CATEGORIAS = [
 //   logo         imagen cuadrada
 //   icono        reemplaza al icono de la categoría
 //   proximaApertura     true si todavía no abrió su página
+//
+// El orden de esta lista no importa: el sitio los muestra siempre por orden
+// alfabético, sin prioridad para ninguno.
 const EMPRENDIMIENTOS = [
   {
     id: "drugstore-el-mollar",
     nombre: "Drugstore El Mollar",
     categoria: "comercios",
     resumen: "Productos de consumo cotidiano, promociones y encargos.",
-    lema: "Compras, encargos y más",
+    lema: "Productos, promociones y encargos",
     icono: "shopping-cart",
     web: "https://drugstoremollar1.github.io/",
   },
@@ -49,7 +54,7 @@ const EMPRENDIMIENTOS = [
     nombre: "Soluciones Tecnológicas",
     categoria: "tecnologia",
     resumen: "Diseño e instalación de soluciones personalizadas para hogares, jardines y espacios productivos.",
-    lema: "Domótica · Hidroponía · Riego automatizado · Capacitaciones",
+    lema: "Domótica, hidroponía, riego automatizado y capacitaciones",
     ofrece: [
       "Domótica residencial",
       "Hidroponía",
@@ -58,6 +63,26 @@ const EMPRENDIMIENTOS = [
       "Capacitaciones",
     ],
     icono: "leaf",
+    proximaApertura: true,
+  },
+  {
+    id: "envios-el-mollar",
+    nombre: "Envíos El Mollar",
+    categoria: "logistica",
+    resumen: "Compras, encargos, retiros y entregas programadas.",
+    lema: "Compras, retiros y entregas programadas",
+    descripcion: "Servicio de logística local pensado para facilitar las compras, los retiros y las entregas de los vecinos de El Mollar, conectando el barrio con Cerrillos y Salta capital.",
+    modalidad: "Al comienzo va a trabajar con solicitudes y recorridos programados, sujetos a disponibilidad y a la evaluación de cada pedido.",
+    ofrece: [
+      "Compras y mandados personalizados",
+      "Retiro de compras previamente abonadas",
+      "Retiro de encomiendas",
+      "Entrega de paquetes",
+      "Envíos entre vecinos",
+      "Delivery gastronómico",
+      "Distribución para comercios y emprendimientos",
+      "Recorridos programados hacia Salta capital y Cerrillos",
+    ],
     proximaApertura: true,
   },
 ];

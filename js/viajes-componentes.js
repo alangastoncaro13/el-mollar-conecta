@@ -1,22 +1,13 @@
 // Componentes de Viajes compartidos. Reciben datos y devuelven HTML.
-// Usan texto() e Icono() de components.js.
+// Usan texto() e Icono() de components.js y las piezas de comunidad.js.
 
-function EstadoViaje({ nombre, tono }) {
-  return `<span class="estado-viaje tono-${tono}">${nombre}</span>`;
-}
-
-function plural(cantidad, uno, varios) {
-  return `${cantidad} ${cantidad === 1 ? uno : varios}`;
-}
-
-function fechaLegible(fecha) {
-  const hoy = ahoraEnSalta().slice(0, 10);
-  const dia = new Date(`${fecha}T12:00:00Z`)
-    .toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  if (fecha === hoy) return `Hoy, ${dia}`;
-  if (fecha === sumarDias(hoy, 1)) return `Mañana, ${dia}`;
-  return dia.charAt(0).toUpperCase() + dia.slice(1);
-}
+const MOTIVOS_REPORTE_VIAJE = [
+  "Transporte comercial o cobro de tarifa",
+  "Datos personales a la vista",
+  "Trato irrespetuoso o conducta insegura",
+  "Información falsa",
+  "Otro",
+];
 
 // La semana se muestra de lunes a domingo.
 function diasLegibles(dias) {
@@ -26,14 +17,6 @@ function diasLegibles(dias) {
   return orden.map((dia) => DIAS_SEMANA[dia]).join(", ");
 }
 
-function DatoViaje(icono, contenido) {
-  return contenido ? `<li>${Icono(icono)}<span>${contenido}</span></li>` : "";
-}
-
-function EtiquetaDemo({ propia }) {
-  return `<p class="viaje__demo">${propia ? "Tu publicación de prueba" : "Ejemplo de publicación"}</p>`;
-}
-
 function EncabezadoViaje(viaje, etiqueta = "h3") {
   const ofrece = viaje.tipo === "ofrece";
   const accion = viaje.propia
@@ -41,7 +24,7 @@ function EncabezadoViaje(viaje, etiqueta = "h3") {
     : (ofrece ? "ofrece viaje" : "necesita traslado");
   return `<div class="viaje__encabezado">
       ${EtiquetaDemo(viaje)}
-      ${EstadoViaje(ESTADOS_VIAJE[estadoDelViaje(viaje)])}
+      ${Estado(ESTADOS_VIAJE[estadoDelViaje(viaje)])}
     </div>
     <div class="viaje__recorrido">
       ${Icono(ofrece ? "car-front" : "user")}
@@ -61,14 +44,15 @@ function DatosViaje(viaje) {
     : "Solo ida";
 
   return `<ul class="viaje__datos">
-    ${DatoViaje("calendar", fechaLegible(salida))}
-    ${DatoViaje("clock", `${texto(viaje.hora)} h aprox.${ofrece ? "" : ` · ${FLEXIBILIDAD[viaje.flexibilidad]}`}`)}
-    ${DatoViaje("users", ofrece
+    ${Dato("calendar", fechaLegible(salida))}
+    ${Dato("clock", `${texto(viaje.hora)} h aprox.${ofrece ? "" : ` · ${FLEXIBILIDAD[viaje.flexibilidad]}`}`)}
+    ${Dato("users", ofrece
       ? (libres > 0 ? `${plural(libres, "lugar libre", "lugares libres")} de ${viaje.lugares}` : "Sin lugares libres")
       : plural(viaje.pasajeros, "pasajero", "pasajeros"))}
-    ${DatoViaje("arrow-left-right", regreso)}
-    ${DatoViaje("repeat", ofrece && (esRecurrente(viaje) ? `Recurrente: ${diasLegibles(viaje.dias)}` : "Ocasional"))}
-    ${DatoViaje("luggage", ofrece && EQUIPAJE[viaje.equipaje])}
+    ${Dato("arrow-left-right", regreso)}
+    ${Dato("repeat", ofrece && (esRecurrente(viaje) ? `Recurrente: ${diasLegibles(viaje.dias)}` : "Ocasional"))}
+    ${Dato("luggage", ofrece && EQUIPAJE[viaje.equipaje])}
+    ${Dato("shopping-basket", ofrece && viaje.aceptaMandados && "Puede hacer algún mandado, si le queda cómodo")}
   </ul>`;
 }
 
@@ -92,11 +76,6 @@ function SinViajes(mensaje, conFiltros) {
   </li>`;
 }
 
-function BotonFlujo(accion, nombre, { solicitud = "", secundario = false, deshabilitado = false } = {}) {
-  return `<button class="boton${secundario ? " boton--secundario" : ""}" type="button" data-flujo="${accion}"
-    ${solicitud ? `data-solicitud="${texto(solicitud)}"` : ""}${deshabilitado ? " disabled" : ""}>${nombre}</button>`;
-}
-
 // parte: "publica" (acepta o rechaza) o "responde" (puede cancelar la suya).
 function SolicitudViaje(solicitud, viaje, parte) {
   const abierta = !viaje.cierre;
@@ -115,7 +94,7 @@ function SolicitudViaje(solicitud, viaje, parte) {
 
   return `<li class="solicitud">
     <p><strong>${texto(solicitud.nombre)}</strong>${viaje.tipo === "ofrece" ? ` · ${plural(solicitud.lugares, "lugar", "lugares")}` : " · ofrece traslado"}</p>
-    ${EstadoViaje(ESTADOS_SOLICITUD[solicitud.estado])}
+    ${Estado(ESTADOS_SOLICITUD[solicitud.estado])}
     ${botones ? `<div class="botones-viaje">${botones}</div>` : ""}
     ${parte === "publica" && pendiente && sinLugar ? '<p class="campo__ayuda">No quedan lugares suficientes para aceptarla.</p>' : ""}
   </li>`;
@@ -125,16 +104,6 @@ function ListaSolicitudes(solicitudes, viaje, parte, vacio) {
   return solicitudes.length
     ? `<ul class="solicitudes">${solicitudes.map((solicitud) => SolicitudViaje(solicitud, viaje, parte)).join("")}</ul>`
     : `<p class="campo__ayuda">${vacio}</p>`;
-}
-
-// Mensajes que recibirá cada parte cuando existan las notificaciones.
-function AvisosFuturos(avisos) {
-  if (!avisos.length) return "";
-  return `<section class="ficha__bloque">
-    <h2>Avisos</h2>
-    <p class="campo__ayuda">Así se va a enterar cada parte. Hoy no se envía ninguno.</p>
-    <ul class="avisos">${avisos.map(({ para, mensaje }) => `<li>${Icono("bell")}<span><strong>${para === "publica" ? "A quien publicó" : "A quien respondió"}:</strong> ${texto(mensaje)}</span></li>`).join("")}</ul>
-  </section>`;
 }
 
 function FormularioRespuesta(viaje) {
@@ -149,29 +118,6 @@ function FormularioRespuesta(viaje) {
       : `<input type="hidden" name="lugares" value="${viaje.pasajeros}">`}
     <button class="boton" type="submit">${boton}</button>
   </form>`;
-}
-
-function ReporteViaje() {
-  return `<details class="reporte">
-    <summary>${Icono("flag")}Reportar</summary>
-    <form class="reporte__formulario">
-      <div class="campo">
-        <label for="reporte-sobre">¿Qué querés reportar?</label>
-        <select id="reporte-sobre"><option>Esta publicación</option><option>A esta persona</option></select>
-      </div>
-      <div class="campo">
-        <label for="reporte-motivo">Motivo</label>
-        <select id="reporte-motivo">
-          <option>Transporte comercial o cobro de tarifa</option>
-          <option>Datos personales a la vista</option>
-          <option>Trato irrespetuoso o conducta insegura</option>
-          <option>Información falsa</option>
-          <option>Otro</option>
-        </select>
-      </div>
-      <button class="boton" type="submit" disabled>Envío todavía no habilitado</button>
-    </form>
-  </details>`;
 }
 
 function DetalleViaje(viaje) {
@@ -218,5 +164,5 @@ function DetalleViaje(viaje) {
       ${abierta && aceptadas.length ? `<p class="nota">${Icono("lock")}<span><strong>Coordinación privada.</strong> Con la solicitud aceptada, las dos partes van a poder acordar acá el punto de encuentro. Todavía no está habilitada.</span></p>` : ""}
       ${AvisosFuturos(viaje.avisos)}
     </section>
-    ${ReporteViaje()}`;
+    ${Reporte(MOTIVOS_REPORTE_VIAJE)}`;
 }

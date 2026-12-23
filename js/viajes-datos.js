@@ -60,6 +60,7 @@ const EJEMPLOS_VIAJES = [
   {
     id: "ejemplo-2", tipo: "ofrece", nombre: "Diego", origen: "El Mollar", destino: "Cerrillos",
     enDias: 1, hora: "10:00", lugares: 2, idaVuelta: false, equipaje: "valija", dias: [],
+    aceptaMandados: true,
     observaciones: "", solicitudes: [],
   },
   {

@@ -1,23 +1,7 @@
 // Formularios para ofrecer y solicitar un viaje: campos, validación y lectura.
-// Usan Campo() y Casilla() de componentes-directorio.js.
+// Usan Campo() y Casilla() de componentes-directorio.js y las piezas de comunidad.js.
 
 const OTRA_LOCALIDAD = "otra";
-
-function opciones(lista, elegida) {
-  return lista.map(([valor, nombre]) => `<option value="${texto(valor)}"${valor === elegida ? " selected" : ""}>${texto(nombre)}</option>`).join("");
-}
-
-function Opcion({ nombre, valor, etiqueta, elegida }) {
-  return `<label class="casilla casilla--opcion">
-    <input type="radio" name="${nombre}" value="${valor}"${elegida ? " checked" : ""}><span>${etiqueta}</span>
-  </label>`;
-}
-
-function GrupoOpciones(titulo, nombre, lista) {
-  return `<fieldset><legend>${titulo}</legend><div class="opciones">
-    ${lista.map(([valor, etiqueta], i) => Opcion({ nombre, valor, etiqueta, elegida: i === 0 })).join("")}
-  </div></fieldset>`;
-}
 
 function CampoLocalidad(prefijo, nombre, etiqueta, elegida) {
   const id = `${prefijo}-${nombre}`;
@@ -69,6 +53,11 @@ function CamposOfrecer() {
       <div class="opciones">${[1, 2, 3, 4, 5, 6, 0].map((dia) => Casilla({ nombre: "dias", valor: dia, etiqueta: DIAS_SEMANA[dia] })).join("")}</div>
     </fieldset>
     ${GrupoOpciones("Equipaje", "equipaje", Object.entries(EQUIPAJE))}
+    <fieldset>
+      <legend>Ayuda vecinal <span class="campo__opcional">(opcional)</span></legend>
+      ${Casilla({ nombre: "aceptaMandados", etiqueta: "Si me queda cómodo, puedo hacer algún mandado en el camino." })}
+      <p class="campo__ayuda">Es voluntario y sin pago. Decidís cada pedido y podés decir que no.</p>
+    </fieldset>
     ${CampoObservaciones("ofrecer")}
     <fieldset disabled class="no-habilitado">
       <legend>Gastos del traslado</legend>
@@ -91,17 +80,6 @@ function CamposSolicitar() {
     ${GrupoOpciones("¿Necesitás regreso?", "trayecto", [["ida", "No, solo ida"], ["vuelta", "Sí, ida y vuelta"]])}
     ${CampoObservaciones("solicitar")}
     ${Casilla({ nombre: "condiciones", etiqueta: 'Leí las <a class="enlace" href="#condiciones">condiciones de uso</a>.', requerida: true })}`;
-}
-
-// Muestra los campos que dependen de otro: data-si="campo=valor".
-// Los ocultos se deshabilitan, así no se validan ni se leen.
-function actualizarCondicionales(formulario) {
-  formulario.querySelectorAll("[data-si]").forEach((bloque) => {
-    const [campo, valor] = bloque.dataset.si.split("=");
-    const visible = new FormData(formulario).get(campo) === valor;
-    bloque.hidden = !visible;
-    bloque.querySelectorAll("input, select, textarea").forEach((control) => { control.disabled = !visible; });
-  });
 }
 
 function leerViaje(formulario, tipo) {
@@ -128,6 +106,7 @@ function leerViaje(formulario, tipo) {
     horaRegreso: datos.get("horaRegreso") || "",
     dias: datos.getAll("dias").map(Number),
     equipaje: datos.get("equipaje"),
+    aceptaMandados: datos.has("aceptaMandados"),
   };
 }
 
