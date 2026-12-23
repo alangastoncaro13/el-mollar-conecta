@@ -32,22 +32,30 @@
 
   <main class="pagina">
     <div class="presentacion">
-      <div>
-        <h1>Emprendimientos locales</h1>
-        <p>Descubrí los productos y servicios de nuestros vecinos.</p>
-      </div>
-      <a class="boton" href="publicar-emprendimiento.html">Publicá tu emprendimiento</a>
+      <p class="presentacion__lugar">El Mollar, Cerrillos</p>
+      <h1>Emprendimientos locales</h1>
+      <p class="presentacion__bajada">Descubrí los productos y servicios de nuestros vecinos.</p>
+      <a class="boton boton--terracota" href="publicar-emprendimiento.html">Publicá tu emprendimiento</a>
     </div>
 
     <form class="busqueda" id="busqueda" role="search">
-      <span id="directorio-buscador-icono"></span>
-      <label class="solo-lector" for="buscar">Buscar emprendimientos</label>
-      <input id="buscar" type="search" placeholder="Nombre, categoría o descripción" autocomplete="off" enterkeyhint="search">
+      <div class="campo">
+        <label for="buscar">Buscar</label>
+        <input id="buscar" type="search" placeholder="Nombre, categoría o descripción" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="campo">
+        <label for="categoria">Categoría</label>
+        <select id="categoria"></select>
+      </div>
+      <button class="limpiar" id="limpiar" type="button" data-limpiar>Limpiar filtros</button>
     </form>
 
-    <ul class="filtros" id="filtros" aria-label="Filtrar por categoría"></ul>
+    <div class="barra">
+      <p id="cantidad" role="status"></p>
+      <button class="barra__boton" id="orden" type="button"></button>
+      <div class="barra__vistas" id="vistas" role="group" aria-label="Forma de ver el directorio"></div>
+    </div>
 
-    <p class="cantidad" id="cantidad" role="status"></p>
     <ul class="directorio" id="directorio"></ul>
 
     <noscript>Para ver los emprendimientos, activá JavaScript en tu navegador.</noscript>
