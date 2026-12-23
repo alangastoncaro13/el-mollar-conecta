@@ -1,9 +1,6 @@
 // Formulario de Ayuda vecinal: campos, validación y lectura.
 // Usa Campo() y Casilla() de componentes-directorio.js y las piezas de comunidad.js.
 
-const TIPOS_IMAGEN = ["image/jpeg", "image/png", "image/webp"];
-const PESO_MAXIMO_IMAGEN = 5 * 1024 * 1024;
-
 function opcionesCategoriaAyuda(primera) {
   return opciones([["", primera], ...CATEGORIAS_AYUDA.map(({ id, nombre }) => [id, nombre])]);
 }
@@ -71,12 +68,6 @@ function leerAyuda(formulario, imagen) {
     detalles,
     imagen,
   };
-}
-
-function errorDeImagen(archivo) {
-  if (!archivo) return "";
-  if (!TIPOS_IMAGEN.includes(archivo.type)) return "Elegí una imagen JPG, PNG o WebP.";
-  return archivo.size > PESO_MAXIMO_IMAGEN ? "La imagen pesa más de 5 MB." : "";
 }
 
 // Suma las reglas que el navegador no conoce. Devuelve true si está todo bien;

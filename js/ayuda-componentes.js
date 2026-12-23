@@ -10,17 +10,6 @@ const MOTIVOS_REPORTE_AYUDA = [
   "Otro",
 ];
 
-function publicadaLegible(fecha) {
-  const hoy = ahoraEnSalta().slice(0, 10);
-  if (fecha === hoy) return "Publicado hoy";
-  if (fecha === sumarDias(hoy, -1)) return "Publicado ayer";
-  return `Publicado el ${fechaCorta(fecha)}`;
-}
-
-function fechaCorta(fecha) {
-  return new Date(`${fecha}T12:00:00Z`).toLocaleDateString("es-AR", { day: "numeric", month: "long", timeZone: "UTC" });
-}
-
 function EncabezadoAyuda(publicacion, etiqueta = "h3") {
   const categoria = categoriaAyuda(publicacion.categoria);
   const tipo = TIPOS_AYUDA[publicacion.tipo];

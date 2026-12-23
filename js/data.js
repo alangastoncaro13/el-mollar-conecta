@@ -36,7 +36,7 @@ const HERRAMIENTAS = [
     detalle: "Compra, venta e intercambios",
     icono: "tag",
     color: "salvia",
-    enlace: null,
+    enlace: "clasificados.html",
   },
   {
     nombre: "Actividades",

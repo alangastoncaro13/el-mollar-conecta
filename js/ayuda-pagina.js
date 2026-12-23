@@ -22,6 +22,10 @@ const vistaPrevia = document.getElementById("vista-previa");
 mostrar("filtro-categoria", opcionesCategoriaAyuda("Todas"));
 mostrar("filtro-estado", opciones([["", "Activas"], ...Object.entries(ESTADOS_AYUDA).map(([id, { nombre }]) => [id, nombre])]));
 
+// ayuda.html?categoria=donaciones abre el listado con esa categoría elegida.
+const categoriaPedida = new URLSearchParams(location.search).get("categoria");
+if (categoriaAyuda(categoriaPedida)) filtrosAyuda.elements.categoria.value = categoriaPedida;
+
 // Listado
 
 async function mostrarListado() {
