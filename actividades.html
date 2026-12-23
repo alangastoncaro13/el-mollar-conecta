@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Actividades y experiencias | El Mollar Conecta</title>
+  <meta name="description" content="Encuentros, talleres, deportes y grupos de interés entre vecinos de El Mollar, Cerrillos, Salta. Gratis y sin comisiones.">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/ayuda.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/actividades.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/actividades-datos.js" defer></script>
+  <script src="js/actividades-logica.js" defer></script>
+  <script src="js/actividades-repositorio.js" defer></script>
+  <script src="js/actividades-componentes.js" defer></script>
+  <script src="js/actividades-formulario.js" defer></script>
+  <script src="js/actividades-pagina.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina">
+    <div data-vista="lista">
+      <a class="volver" href="./"><span data-icono="arrow-left"></span>Inicio</a>
+      <div class="portada-actividades">
+        <div class="portada-actividades__texto">
+          <h1>Actividades y experiencias</h1>
+          <p>Compartamos buenos momentos.</p>
+          <a class="boton boton--grande" href="#proponer"><span data-icono="plus"></span>Proponer una actividad</a>
+        </div>
+        <!-- Foto ilustrativa. Para usar una propia: guardala en assets/fotos, poné su
+             ruta en src, borrá srcset y sizes, y quitá el crédito. -->
+        <figure class="foto-viajes">
+          <img alt="" width="1200" height="675" fetchpriority="high"
+            src="https://images.unsplash.com/photo-1763901326436-256ad090a6c9?auto=format&amp;fit=crop&amp;q=65&amp;w=1200&amp;h=675"
+            srcset="https://images.unsplash.com/photo-1763901326436-256ad090a6c9?auto=format&amp;fit=crop&amp;q=65&amp;w=700&amp;h=394 700w,
+                    https://images.unsplash.com/photo-1763901326436-256ad090a6c9?auto=format&amp;fit=crop&amp;q=65&amp;w=1200&amp;h=675 1200w"
+            sizes="(min-width: 45rem) 50vw, 100vw">
+          <figcaption>Foto ilustrativa: <a href="https://unsplash.com/photos/9JPeuyoINMA" target="_blank" rel="noopener">Andrii Solok, Unsplash</a></figcaption>
+        </figure>
+      </div>
+      <nav class="accesos-clasificados" aria-label="Accesos">
+        <a href="#calendario"><span data-icono="calendar"></span>Calendario</a>
+        <a href="#mis-actividades"><span data-icono="list-checks"></span><span>Mis actividades<span id="cantidad-propias"></span></span></a>
+      </nav>
+
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Demostración.</strong> Actividades, personas y precios de ejemplo: no son convocatorias reales.</span>
+      </p>
+
+      <form class="filtros-clasificados" id="filtros-actividades" role="search" aria-label="Actividades">
+        <div class="buscar-clasificados">
+          <span data-icono="search"></span>
+          <label class="solo-lector" for="buscar-actividades">Buscar actividades</label>
+          <input id="buscar-actividades" name="busqueda" type="search" placeholder="¿Qué tenés ganas de hacer?" autocomplete="off" enterkeyhint="search">
+        </div>
+        <fieldset class="categorias-rapidas">
+          <legend class="solo-lector">Categoría</legend>
+          <div id="categorias-actividades"></div>
+        </fieldset>
+        <details class="mas-filtros">
+          <summary><span data-icono="sliders-horizontal"></span><span>Filtros<span id="cantidad-filtros"></span></span></summary>
+          <div class="mas-filtros__campos mas-filtros__campos--actividades">
+            <div class="campo">
+              <label for="filtro-modalidad">Propuesta</label>
+              <select id="filtro-modalidad" name="modalidad"></select>
+            </div>
+            <div class="campo">
+              <label for="filtro-dias">Cuándo</label>
+              <select id="filtro-dias" name="dias">
+                <option value="">Cualquier fecha</option>
+                <option value="1">Hoy</option>
+                <option value="7">Próximos 7 días</option>
+                <option value="30">Próximos 30 días</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-costo">Costo</label>
+              <select id="filtro-costo" name="costo">
+                <option value="">Todas</option>
+                <option value="gratuita">Gratuitas</option>
+                <option value="arancelada">Aranceladas</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-organiza">Organiza</label>
+              <select id="filtro-organiza" name="organiza">
+                <option value="">Todas</option>
+                <option value="comunitaria">Comunitarias</option>
+                <option value="comercial">Comerciales</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-estado">Estado</label>
+              <select id="filtro-estado" name="estado"></select>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <div class="barra-actividades" id="barra-actividades">
+        <nav class="alternar" aria-label="Vista">
+          <a href="#lista" data-modo="lista"><span data-icono="layout-grid"></span>Tarjetas</a>
+          <a href="#calendario" data-modo="calendario"><span data-icono="calendar"></span>Calendario</a>
+        </nav>
+        <p id="cantidad-actividades" role="status"></p>
+        <p id="de-emprendimiento"></p>
+        <button class="enlace" id="limpiar-actividades" type="button" data-limpiar-actividades hidden>Quitar filtros</button>
+      </div>
+      <div id="resultados-actividades"></div>
+
+      <a class="acceso-condiciones" href="#condiciones">
+        <span data-icono="shield"></span>
+        <span><strong>Participá con cuidado</strong>Consejos, menores, actividades no permitidas y condiciones de uso</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+    </div>
+
+    <div class="vista-angosta" data-vista="proponer" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Actividades</a>
+      <h1 id="titulo-formulario">Proponer una actividad</h1>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Es una prueba.</strong> Los datos y la imagen quedan solo en esta pestaña y se borran al recargar. Más adelante vas a tener que identificarte antes de publicar.</span>
+      </p>
+      <form class="formulario" id="formulario-actividad">
+        <div class="campos-viaje" id="campos-actividad"></div>
+        <p class="error-clasificado" id="error-actividad" role="alert" hidden></p>
+        <button class="boton boton--grande" id="enviar-actividad" type="submit">Probar publicación</button>
+      </form>
+    </div>
+
+    <div data-vista="actividad" hidden>
+      <a class="volver" href="#lista" data-volver><span data-icono="arrow-left"></span>Volver</a>
+      <div id="detalle-actividad"></div>
+    </div>
+
+    <div class="vista-angosta" data-vista="mis-actividades" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Actividades</a>
+      <h1>Mis actividades</h1>
+      <p class="campo__ayuda">Incluye dos ejemplos para que pruebes cómo se organizan. Se borra al recargar.</p>
+      <div id="lista-mis-actividades"></div>
+      <a class="boton boton--grande" href="#proponer"><span data-icono="plus"></span>Proponer una actividad</a>
+    </div>
+
+    <div class="vista-angosta condiciones" data-vista="condiciones" hidden>
+      <a class="volver" href="#lista" data-volver><span data-icono="arrow-left"></span>Volver</a>
+      <h1>Participá con cuidado</h1>
+      <p>Proponer y participar es gratis. El Mollar Conecta es un lugar para encontrarse: no organiza las actividades de otras personas, no procesa pagos y no cobra comisiones por inscripciones.</p>
+
+      <h2>Importante</h2>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span>Cada organizador es responsable de su actividad. El Mollar Conecta <strong>no verifica</strong> la identidad, la experiencia ni la habilitación de quienes organizan.</span>
+      </p>
+
+      <h2>Comunitarias y comerciales</h2>
+      <ul class="principios">
+        <li><strong>Comunitaria:</strong> es gratuita y la organizan vecinos.</li>
+        <li><strong>Comercial:</strong> se cobra, o la organiza un emprendimiento aunque sea gratuita. Siempre se identifica.</li>
+        <li>Todas se ordenan por fecha, sin prioridad para ningún organizador.</li>
+        <li>Si hay un precio, se paga directo a quien organiza. Preguntá antes qué incluye y qué pasa si se cancela.</li>
+      </ul>
+
+      <h2>Menores</h2>
+      <ul class="principios">
+        <li>Participan con la autorización y la compañía de un adulto responsable.</li>
+        <li>La solicitud la hace el adulto. No escribas nombres, edades ni escuelas de los chicos.</li>
+        <li>No publiques fotos en las que se los pueda reconocer.</li>
+      </ul>
+
+      <h2>Qué no se puede publicar</h2>
+      <ul class="principios">
+        <li>Actividades ilegales o peligrosas, apuestas y venta de productos prohibidos.</li>
+        <li>Propuestas que discriminen, acosen o excluyan por origen, religión, género, orientación, discapacidad o ideas.</li>
+        <li>Actividades comerciales presentadas como comunitarias.</li>
+      </ul>
+
+      <h2>Tus datos</h2>
+      <ul class="principios">
+        <li>Se muestra una zona aproximada. El punto de encuentro exacto se va a compartir solo con quienes estén confirmados.</li>
+        <li>No publiques un domicilio particular, el tuyo o el de otra persona, ni teléfonos o documentos.</li>
+        <li>Los nombres de los participantes los va a ver solo quien organiza. El resto ve la cantidad.</li>
+      </ul>
+
+      <h2>Antes de ir</h2>
+      <ul class="principios">
+        <li>La primera vez, encontrate en un lugar conocido y avisale a alguien adónde vas.</li>
+        <li>En actividades físicas, tené en cuenta tu estado de salud.</li>
+        <li>Si no podés ir, cancelá: tu lugar le sirve a otra persona.</li>
+        <li>Si algo no está bien, se va a poder reportar para que la administración lo revise. El envío de reportes todavía no está habilitado.</li>
+      </ul>
+    </div>
+
+    <noscript>Para ver las actividades, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

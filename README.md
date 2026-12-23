@@ -2,7 +2,7 @@
 
 Plataforma digital comunitaria para los vecinos del barrio El Mollar, en Cerrillos, Salta, Argentina. Busca facilitar la colaboración entre vecinos, resolver necesidades cotidianas y dar visibilidad a los emprendimientos locales. Es gratuita y sin comisiones.
 
-El nombre es provisional y el proyecto se desarrolla por etapas. Por ahora están la interfaz principal, el directorio de emprendimientos y tres demostraciones: Viajes compartidos, Ayuda vecinal y Clasificados. El formulario para sumar un emprendimiento es solo la interfaz: todavía no envía ni guarda datos. Lo que todavía no funciona se muestra como "Pronto".
+El nombre es provisional y el proyecto se desarrolla por etapas. Por ahora están la interfaz principal, el directorio de emprendimientos y cuatro demostraciones: Viajes compartidos, Ayuda vecinal, Clasificados y Actividades y experiencias. El formulario para sumar un emprendimiento es solo la interfaz: todavía no envía ni guarda datos. Lo que todavía no funciona se muestra como "Pronto".
 
 ## Estructura
 
@@ -14,6 +14,7 @@ publicar-emprendimiento.html    Formulario de solicitud (sin envío)
 viajes.html                     Viajes compartidos (demostración)
 ayuda.html                      Ayuda vecinal (demostración)
 clasificados.html               Clasificados (demostración)
+actividades.html                Actividades y experiencias (demostración)
 css/variables.css               Colores, tipografía y medidas globales
 css/styles.css                  Base y distribución de la página
 css/components.css              Tarjetas, botones, encabezado y navegación
@@ -21,6 +22,7 @@ css/directorio.css              Directorio, ficha y formulario
 css/viajes.css                  Viajes compartidos y piezas que usa Ayuda vecinal
 css/ayuda.css                   Ayuda vecinal
 css/clasificados.css            Clasificados
+css/actividades.css             Actividades y calendario
 js/data.js                      Herramientas y menú (contenido editable)
 js/emprendimientos.js           Categorías y emprendimientos (contenido editable)
 js/directorio.js                Búsqueda y filtros sobre esos datos
@@ -41,9 +43,12 @@ js/ayuda-datos.js               Categorías, campos, estados y ejemplos de ayuda
 js/ayuda-*.js                   Mismas partes que en los viajes
 js/clasificados-datos.js        Categorías, tipos, límites y ejemplos de clasificados
 js/clasificados-*.js            Mismas partes que en los viajes
+js/actividades-datos.js         Categorías, modalidades, estados y ejemplos de actividades
+js/actividades-*.js             Mismas partes que en los viajes
 docs/viajes-base-de-datos.md    Qué hace falta para conectar los viajes
 docs/ayuda-base-de-datos.md     Qué hace falta para conectar Ayuda vecinal
 docs/clasificados-base-de-datos.md  Datos, imágenes y permisos de Clasificados
+docs/actividades-base-de-datos.md   Qué hace falta para conectar Actividades
 assets/logo.svg                 Logo provisional
 assets/favicon.svg              Icono de la pestaña del navegador
 ```
@@ -84,6 +89,12 @@ Es una demostración, con las mismas condiciones: publicaciones de ejemplo y nad
 
 Las categorías, los límites y los ejemplos se cambian en `js/clasificados-datos.js`. Los precios solo se comparan dentro de una misma moneda.
 
+## Actividades y experiencias
+
+Es una demostración, con las mismas condiciones: actividades de ejemplo y nada se envía ni se guarda. Las aranceladas y las de emprendimientos se muestran siempre como comerciales. El sitio no organiza actividades de otras personas, no procesa pagos y no cobra comisiones. Ver [docs/actividades-base-de-datos.md](docs/actividades-base-de-datos.md).
+
+Las categorías y los ejemplos se cambian en `js/actividades-datos.js`.
+
 ## Fotos
 
 Guardá las fotos propias en `assets/fotos`. La de cada emprendimiento se indica en `portada`, en `js/emprendimientos.js`. Si no es una foto real del emprendimiento, agregá `portadaIlustrativa: true`. La de la portada se cambia en `index.html`.
@@ -92,7 +103,7 @@ La portada actual es ilustrativa y no muestra el barrio: es una [foto de thomas 
 
 La foto de Viajes compartidos también es ilustrativa: es de [Alfred Schrock](https://unsplash.com/photos/UiKWDzkMV_o), con la misma licencia. Se cambia en `viajes.html`.
 
-Las de los ejemplos de Clasificados también son ilustrativas y tienen la misma licencia. El autor de cada una figura en la publicación y en `js/clasificados-datos.js`.
+Las de Actividades y las de los ejemplos de Clasificados también son ilustrativas y tienen la misma licencia. El autor de cada una figura en la página.
 
 ## Ver la página en tu computadora
 
