@@ -2,7 +2,7 @@
 
 Plataforma digital comunitaria para los vecinos del barrio El Mollar, en Cerrillos, Salta, Argentina. Busca facilitar la colaboración entre vecinos, resolver necesidades cotidianas y dar visibilidad a los emprendimientos locales. Es gratuita y sin comisiones.
 
-El nombre es provisional y el proyecto se desarrolla por etapas. Por ahora están la interfaz principal, el directorio de emprendimientos y una demostración de Viajes compartidos. El formulario para sumar un emprendimiento es solo la interfaz: todavía no envía ni guarda datos. Lo que todavía no funciona se muestra como "Pronto".
+El nombre es provisional y el proyecto se desarrolla por etapas. Por ahora están la interfaz principal, el directorio de emprendimientos y dos demostraciones: Viajes compartidos y Ayuda vecinal. El formulario para sumar un emprendimiento es solo la interfaz: todavía no envía ni guarda datos. Lo que todavía no funciona se muestra como "Pronto".
 
 ## Estructura
 
@@ -12,11 +12,13 @@ emprendimientos.html            Directorio con buscador y filtros
 emprendimiento.html             Ficha de un emprendimiento (?id=...)
 publicar-emprendimiento.html    Formulario de solicitud (sin envío)
 viajes.html                     Viajes compartidos (demostración)
+ayuda.html                      Ayuda vecinal (demostración)
 css/variables.css               Colores, tipografía y medidas globales
 css/styles.css                  Base y distribución de la página
 css/components.css              Tarjetas, botones, encabezado y navegación
 css/directorio.css              Directorio, ficha y formulario
-css/viajes.css                  Viajes compartidos
+css/viajes.css                  Viajes compartidos y piezas que usa Ayuda vecinal
+css/ayuda.css                   Ayuda vecinal
 js/data.js                      Herramientas y menú (contenido editable)
 js/emprendimientos.js           Categorías y emprendimientos (contenido editable)
 js/directorio.js                Búsqueda y filtros sobre esos datos
@@ -26,16 +28,24 @@ js/componentes-directorio.js    Tarjetas, filtros y ficha del directorio
 js/comun.js                     Encabezado, navegación y avisos de todas las páginas
 js/main.js                      Arma la pantalla principal
 js/pagina-*.js                  Arman las páginas del directorio
+js/comunidad.js                 Lo que comparten Viajes compartidos y Ayuda vecinal
 js/viajes-datos.js              Localidades, estados y viajes de ejemplo
 js/viajes-logica.js             Reglas: estados, vencimiento, lugares y filtros
 js/viajes-repositorio.js        Acceso a los datos (hoy, solo en memoria)
 js/viajes-componentes.js        Tarjetas, estados, solicitudes y avisos
 js/viajes-formularios.js        Formularios y su validación
 js/viajes-pagina.js             Arma la página de viajes
+js/ayuda-datos.js               Categorías, campos, estados y ejemplos de ayuda
+js/ayuda-*.js                   Mismas partes que en los viajes
 docs/viajes-base-de-datos.md    Qué hace falta para conectar los viajes
+docs/ayuda-base-de-datos.md     Qué hace falta para conectar Ayuda vecinal
 assets/logo.svg                 Logo provisional
 assets/favicon.svg              Icono de la pestaña del navegador
 ```
+
+## Comunidad y comercio
+
+Las herramientas comunitarias son gratuitas, voluntarias y sin comisiones. Los emprendimientos venden por su cuenta y todos se publican con las mismas condiciones: el sitio los ordena alfabéticamente, sin prioridad para ninguno.
 
 ## Agregar un emprendimiento o una categoría
 
@@ -56,6 +66,12 @@ Las páginas leen los emprendimientos a través de `js/directorio.js`. Para pasa
 Es una demostración: los viajes son ejemplos inventados y lo que se prueba queda en la memoria de la pestaña hasta recargar. No se envía, no se guarda y nadie más lo ve. Para que funcione entre vecinos hacen falta cuentas y una base de datos: ver [docs/viajes-base-de-datos.md](docs/viajes-base-de-datos.md).
 
 Las localidades y los ejemplos se cambian en `js/viajes-datos.js`.
+
+## Ayuda vecinal
+
+También es una demostración, con las mismas condiciones: ejemplos inventados y nada se envía ni se guarda. Es voluntaria y sin pagos. Los servicios comerciales van en el directorio. Ver [docs/ayuda-base-de-datos.md](docs/ayuda-base-de-datos.md).
+
+Las categorías se cambian en `js/ayuda-datos.js`. Al sumar una, aparece sola en el filtro y en el formulario.
 
 ## Fotos
 

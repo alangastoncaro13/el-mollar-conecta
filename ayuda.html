@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ayuda vecinal | El Mollar Conecta</title>
+  <meta name="description" content="Pedí u ofrecé ayuda entre vecinos de El Mollar, Cerrillos, Salta. Voluntaria y sin pagos.">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/ayuda.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/ayuda-datos.js" defer></script>
+  <script src="js/ayuda-logica.js" defer></script>
+  <script src="js/ayuda-repositorio.js" defer></script>
+  <script src="js/ayuda-componentes.js" defer></script>
+  <script src="js/ayuda-formularios.js" defer></script>
+  <script src="js/ayuda-pagina.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina">
+    <div data-vista="lista">
+      <a class="volver" href="./"><span data-icono="arrow-left"></span>Inicio</a>
+      <div class="portada-ayuda">
+        <div class="portada-ayuda__texto">
+          <span data-icono="handshake"></span>
+          <h1>Ayuda vecinal</h1>
+          <p>Una comunidad que crece cuando nos ayudamos.</p>
+        </div>
+        <div class="inicio-viajes">
+          <a class="inicio-viajes__boton" href="#publicar/necesita"><span data-icono="hand-helping"></span>Necesito ayuda</a>
+          <a class="inicio-viajes__boton inicio-viajes__boton--secundario" href="#publicar/ofrece"><span data-icono="hand-heart"></span>Quiero colaborar</a>
+        </div>
+      </div>
+
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Versión de demostración.</strong> Las publicaciones son ejemplos inventados. Podés probar todo, pero nada se publica ni le llega a otra persona.</span>
+      </p>
+
+      <form class="filtros-viajes" id="filtros-ayuda" aria-label="Filtrar publicaciones">
+        <div class="campo">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="categoria"></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-estado">Estado</label>
+          <select id="filtro-estado" name="estado"></select>
+        </div>
+        <fieldset class="filtros-viajes__tipo">
+          <legend>Publicaciones</legend>
+          <div class="segmentos">
+            <label><input type="radio" name="tipo" value="" checked><span>Todas</span></label>
+            <label><input type="radio" name="tipo" value="necesita"><span>Necesitan</span></label>
+            <label><input type="radio" name="tipo" value="ofrece"><span>Ofrecen</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="resumen-viajes">
+        <p id="cantidad-ayuda" role="status"></p>
+        <button class="enlace" id="limpiar-ayuda" type="button" data-limpiar-ayuda hidden>Quitar filtros</button>
+      </div>
+
+      <section aria-labelledby="titulo-publicaciones">
+        <h2 class="solo-lector" id="titulo-publicaciones">Publicaciones</h2>
+        <ul class="lista-viajes" id="lista-ayuda"></ul>
+      </section>
+
+      <a class="acceso-condiciones" href="#condiciones">
+        <span data-icono="shield"></span>
+        <span><strong>Cuidado y convivencia</strong>Recomendaciones y condiciones de uso</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+      <a class="acceso-condiciones acceso-comercios" href="emprendimientos.html">
+        <span data-icono="store"></span>
+        <span><strong>¿Buscás un servicio pago?</strong>Mirá los emprendimientos locales. Trabajan por su cuenta, aparte de Ayuda vecinal.</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+    </div>
+
+    <div class="vista-angosta" data-vista="publicar" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Ayuda vecinal</a>
+      <h1>Nueva publicación</h1>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Es una prueba.</strong> Lo que escribas y la imagen quedan solo en esta pestaña y se borran al recargar. Más adelante vas a tener que identificarte antes de publicar.</span>
+      </p>
+      <form class="formulario" id="formulario-ayuda">
+        <div class="campos-viaje" id="campos-ayuda"></div>
+        <button class="boton boton--grande" type="submit">Probar publicación</button>
+      </form>
+    </div>
+
+    <div class="vista-angosta" data-vista="publicacion" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Ayuda vecinal</a>
+      <div id="detalle-ayuda"></div>
+      <p class="solo-lector" id="anuncio-ayuda" role="status"></p>
+    </div>
+
+    <div class="vista-angosta condiciones" data-vista="condiciones" hidden>
+      <a class="volver" id="volver-condiciones" href="#lista"><span data-icono="arrow-left"></span>Volver</a>
+      <h1>Cuidado y convivencia</h1>
+      <p>Este espacio es para pedir y ofrecer ayuda entre vecinos. La colaboración es voluntaria: nadie está obligado a aceptar un pedido.</p>
+
+      <h2>Importante</h2>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span>El Mollar Conecta <strong>no verifica</strong> la identidad de las personas ni lo que publican. Cada vecino decide con quién coordina.</span>
+      </p>
+
+      <h2>Condiciones de uso</h2>
+      <ul class="principios">
+        <li>Para publicar o responder va a hacer falta identificarse. Esa función todavía no está disponible.</li>
+        <li>No se cobran tarifas, pagos ni comisiones por la ayuda. Los servicios comerciales van en el <a class="enlace" href="emprendimientos.html">directorio de emprendimientos</a>.</li>
+        <li>No se permite contenido ilegal o peligroso, como armas, drogas o medicamentos.</li>
+        <li>Una colaboración queda confirmada solo cuando quien publicó acepta la respuesta.</li>
+        <li>Podés cancelar una publicación o una respuesta. Avisá lo antes posible.</li>
+        <li>Se van a poder reportar publicaciones y personas. El envío de reportes todavía no está habilitado.</li>
+      </ul>
+
+      <h2>Tus datos</h2>
+      <ul class="principios">
+        <li>Las publicaciones muestran solo el nombre de pila y una zona aproximada.</li>
+        <li>No publiques teléfonos, domicilios exactos ni documentos.</li>
+        <li>Nunca te vamos a pedir datos bancarios. No los compartas con nadie.</li>
+        <li>No publiques datos ni fotos de otra persona sin su consentimiento.</li>
+        <li>Los detalles se van a acordar en privado, después de aceptar.</li>
+        <li>En esta demostración, lo que escribís y las imágenes no salen de tu navegador.</li>
+      </ul>
+
+      <h2>Recomendaciones</h2>
+      <ul class="principios">
+        <li>En un mandado, acordá antes qué se compra y cómo se paga esa compra.</li>
+        <li>En un préstamo, acordá el estado de la herramienta y el día de devolución.</li>
+        <li>Si encontraste algo, no publiques todos los detalles: pedile a quien lo reclame que los describa.</li>
+        <li>Preferí encontrarte en un lugar conocido. Si algo no te da confianza, no sigas.</li>
+        <li>Este espacio no es para emergencias. Ante una emergencia, llamá al 911.</li>
+      </ul>
+    </div>
+
+    <noscript>Para ver las publicaciones, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>
