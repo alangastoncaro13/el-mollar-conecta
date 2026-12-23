@@ -1,5 +1,7 @@
 # Viajes compartidos: qué hace falta para que funcione entre vecinos
 
+> Las cuentas, los perfiles y los roles ya están definidos en [cuentas-y-seguridad.md](cuentas-y-seguridad.md). Donde este documento propone `perfiles` o `aceptaciones`, valen las tablas de esa etapa.
+
 Hoy el módulo es una demostración. Los ejemplos están en `js/viajes-datos.js` y lo que se prueba vive en la memoria de la pestaña. Este documento describe la infraestructura necesaria, con Supabase como referencia. Sirve cualquier servicio equivalente con cuentas, base de datos PostgreSQL y permisos por fila.
 
 ## Qué se reemplaza

@@ -1,5 +1,7 @@
 # Ayuda vecinal: qué hace falta para que funcione entre vecinos
 
+> Las cuentas, los perfiles y los roles ya están definidos en [cuentas-y-seguridad.md](cuentas-y-seguridad.md). Donde este documento propone `perfiles` o `aceptaciones`, valen las tablas de esa etapa.
+
 Hoy el módulo es una demostración: los ejemplos están en `js/ayuda-datos.js` y lo que se prueba vive en la memoria de la pestaña. Usa la misma infraestructura que [Viajes compartidos](viajes-base-de-datos.md) (cuentas, perfiles, mensajes, notificaciones y reportes). Acá está solo lo que se agrega.
 
 ## Qué se reemplaza
