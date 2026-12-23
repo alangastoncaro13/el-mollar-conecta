@@ -1,0 +1,459 @@
+/* Actividades y experiencias. Los botones y formularios vienen de directorio.css;
+   los datos, estados y condiciones, de viajes.css; el buscador, los filtros y el
+   detalle, de clasificados.css. */
+
+/* Portada */
+
+.portada-actividades {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.portada-actividades h1 {
+  color: var(--color-principal-oscuro);
+}
+
+.portada-actividades__texto p {
+  margin-top: 0.375rem;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.1875rem, 2.4vw, 1.5rem);
+}
+
+.portada-actividades .boton {
+  margin-top: 1rem;
+}
+
+.barra-actividades {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.barra-actividades .enlace {
+  min-height: 2.75rem;
+}
+
+.alternar {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 2rem;
+  background: var(--color-arena);
+}
+
+.alternar a {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 2rem;
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.alternar a[aria-current] {
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.alternar .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Tarjetas */
+
+.seccion-actividades {
+  margin-top: 1.75rem;
+}
+
+.seccion-actividades h2 {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+}
+
+.lista-actividades {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0.875rem;
+}
+
+.actividad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  transition: box-shadow 0.15s;
+}
+
+.actividad:hover {
+  box-shadow: var(--sombra-elevada);
+}
+
+.actividad__foto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-arena);
+}
+
+.actividad__foto img,
+.fila-actividad__foto img,
+.detalle-actividad__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actividad__foto .sin-foto .icono,
+.detalle-actividad__foto .sin-foto .icono {
+  width: 5rem;
+  height: 5rem;
+}
+
+.actividad__estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.actividad__foto .actividad__estados {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+.actividad__datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.actividad h3,
+.fila-actividad h3 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.actividad h3 {
+  margin-top: -0.5rem;
+}
+
+/* Toda la tarjeta abre el detalle. */
+.actividad h3 a::after,
+.fila-actividad h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio);
+  content: "";
+}
+
+.actividad h3 a:focus-visible,
+.fila-actividad h3 a:focus-visible {
+  outline: 0;
+}
+
+.actividad:has(a:focus-visible),
+.fila-actividad:has(a:focus-visible) {
+  outline: 3px solid var(--color-principal-oscuro);
+  outline-offset: 3px;
+}
+
+.actividad__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.actividad .viaje__accion {
+  margin-top: 0;
+}
+
+.actividad:hover .viaje__accion {
+  background: var(--color-arena);
+}
+
+.origen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-principal-oscuro);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.origen .icono {
+  width: 1rem;
+  height: 1rem;
+}
+
+.origen--comercial {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-acento) 40%, var(--color-superficie));
+  color: var(--color-texto);
+}
+
+/* Filas compactas */
+
+.filas-actividades {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.fila-actividad {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 0.875rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  font-size: 0.875rem;
+}
+
+.fila-actividad__foto {
+  height: 4.5rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+}
+
+.fila-actividad h3 {
+  margin: 0.375rem 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.fila-actividad p {
+  color: var(--color-texto-suave);
+}
+
+.fila-actividad .estado-viaje {
+  margin-right: 0.375rem;
+  font-size: 0.75rem;
+}
+
+/* Calendario */
+
+.calendario {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.calendario__mes {
+  align-self: start;
+  padding: 0.875rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.calendario__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendario__titulo h2 {
+  font-size: 1.375rem;
+}
+
+.calendario__titulo button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.calendario__dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.calendario__nombre {
+  color: var(--color-texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.calendario__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 3rem;
+  border: 2px solid transparent;
+  border-radius: 0.875rem;
+  color: var(--color-texto-suave);
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+.calendario__dia--con {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-weight: 700;
+}
+
+.calendario__dia--con:hover {
+  background: var(--color-arena);
+}
+
+.calendario__dia--hoy {
+  border-color: var(--color-acento);
+}
+
+.calendario__dia[aria-pressed="true"] {
+  background: var(--color-principal-oscuro);
+  color: #fff;
+}
+
+.calendario__puntos {
+  display: flex;
+  gap: 0.1875rem;
+}
+
+.calendario__puntos i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid var(--color-superficie);
+  border-radius: 50%;
+  background: var(--tono);
+  box-sizing: content-box;
+}
+
+.calendario__detalle h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+/* Detalle */
+
+.detalle-actividad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.detalle-actividad__foto {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--color-arena);
+}
+
+.detalle-actividad__foto figcaption {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 1rem;
+  background: rgb(48 39 31 / 78%);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.participar {
+  display: grid;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.participar h2 {
+  font-size: 1.375rem;
+}
+
+.participar h2:focus {
+  outline: 0;
+}
+
+.participar .boton--grande {
+  margin-top: 0;
+}
+
+.participar .casilla {
+  padding: 0;
+}
+
+.comunicar {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-arena);
+}
+
+.ficha__bloque .boton {
+  margin-top: 0.75rem;
+}
+
+.detalle-actividad__final {
+  margin-top: 2rem;
+}
+
+/* Formulario */
+
+.grupo-horario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 45rem) {
+  .portada-actividades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .lista-actividades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detalle-actividad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 60rem) {
+  .calendario {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 68rem) {
+  .lista-actividades {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mas-filtros__campos--actividades {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
