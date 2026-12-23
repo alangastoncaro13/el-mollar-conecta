@@ -15,7 +15,7 @@ const HERRAMIENTAS = [
     detalle: "Coordiná traslados dentro y fuera del barrio",
     icono: "car-front",
     color: "oliva",
-    enlace: null,
+    enlace: "viajes.html",
   },
   {
     nombre: "Mandados",
