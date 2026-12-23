@@ -1,0 +1,540 @@
+/* Viajes compartidos. Usa también los botones, notas y formularios de directorio.css. */
+
+[hidden] {
+  display: none !important;
+}
+
+/* El campo enfocado o con error no queda tapado por las barras fijas. */
+html {
+  scroll-padding: calc(var(--alto-encabezado) + 3rem) 0 calc(var(--alto-navegacion) + 2rem);
+}
+
+.vista-angosta {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.pagina h1:focus,
+.coordinacion h2:focus {
+  outline: 0;
+}
+
+.enlace {
+  color: var(--color-principal-oscuro);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.nota .icono {
+  color: var(--color-principal-oscuro);
+}
+
+/* Portada */
+
+.barra-viajes {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: -0.75rem 0 0.75rem;
+  color: var(--color-principal-oscuro);
+}
+
+.barra-viajes h1 {
+  flex: 1;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.barra-viajes__volver {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -0.625rem;
+  border-radius: 50%;
+}
+
+.foto-viajes {
+  position: relative;
+  margin: 0;
+}
+
+.foto-viajes img {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 32vw, 21rem);
+  border-radius: var(--radio);
+  background: var(--color-arena);
+  object-fit: cover;
+}
+
+.foto-viajes figcaption {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 1rem;
+  background: rgb(48 39 31 / 78%);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.lema-viajes {
+  display: grid;
+  gap: 1.125rem;
+  margin-top: 1.25rem;
+}
+
+.lema-viajes__titulo {
+  color: var(--color-principal-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.lema-viajes__titulo + p {
+  margin-top: 0.375rem;
+  color: var(--color-texto-suave);
+}
+
+.inicio-viajes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.inicio-viajes__boton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 5.5rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: var(--color-principal);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.inicio-viajes__boton:hover {
+  background: var(--color-principal-oscuro);
+}
+
+.inicio-viajes__boton--secundario {
+  background: color-mix(in srgb, var(--color-arena) 65%, var(--color-superficie));
+  color: var(--color-principal-oscuro);
+}
+
+.inicio-viajes__boton--secundario:hover {
+  background: var(--color-arena);
+}
+
+/* Filtros */
+
+.filtros-viajes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.filtros-viajes label,
+.filtros-viajes legend {
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.filtros-viajes__tipo {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* En iPhone, los campos de fecha y hora se salen si no se limita su ancho. */
+.campo input[type="date"],
+.campo input[type="time"] {
+  min-width: 0;
+  max-width: 100%;
+  height: 3rem;
+  appearance: none;
+}
+
+.segmentos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.375rem;
+  padding: 0.25rem;
+  border-radius: 2rem;
+  background: var(--color-arena);
+}
+
+.segmentos label {
+  position: relative;
+}
+
+.segmentos input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmentos span {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border-radius: 2rem;
+}
+
+.segmentos input:checked + span {
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.segmentos input:focus-visible + span {
+  outline: 3px solid var(--color-principal-oscuro);
+}
+
+.resumen-viajes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.resumen-viajes .enlace {
+  min-height: 2.75rem;
+}
+
+/* Tarjetas */
+
+.seccion-viajes + .seccion-viajes {
+  margin-top: 2rem;
+}
+
+.seccion-viajes h2,
+.coordinacion h2 {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+}
+
+.lista-viajes {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.875rem;
+}
+
+.viaje {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.viaje__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.viaje__demo {
+  color: var(--color-principal);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.viaje__recorrido {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-arena);
+}
+
+.viaje__recorrido > .icono {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--color-principal);
+}
+
+.viaje__recorrido > div {
+  min-width: 0;
+}
+
+.viaje__recorrido h1,
+.viaje__recorrido h3 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.viaje__recorrido h1 {
+  font-size: clamp(1.625rem, 4.5vw, 2.25rem);
+}
+
+.viaje__recorrido p {
+  margin-top: 0.125rem;
+  color: var(--color-texto-suave);
+}
+
+.estado-viaje {
+  display: inline-block;
+  padding: 0.1875rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--tono);
+  color: var(--tono-icono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.viaje__datos {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.viaje__datos li,
+.avisos li {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.viaje__datos .icono,
+.avisos .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.0625rem;
+  color: var(--color-principal);
+}
+
+.viaje__observaciones {
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--color-acento);
+  color: var(--color-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.viaje__accion {
+  width: 100%;
+  margin-top: auto;
+  border-color: transparent;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--color-principal) 18%, var(--color-superficie));
+  color: var(--color-principal-oscuro);
+}
+
+.viaje__accion:hover {
+  background: var(--color-arena);
+}
+
+/* Coordinación */
+
+.coordinacion {
+  margin-top: 2rem;
+}
+
+.partes {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.parte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.parte h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.botones-viaje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+.solicitudes {
+  display: grid;
+}
+
+.solicitud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--color-arena);
+}
+
+.respuesta {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.respuesta .campo {
+  width: 6rem;
+}
+
+.respuesta .boton {
+  flex: 1;
+  min-height: 3rem;
+}
+
+.avisos {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.reporte {
+  margin-top: 1.75rem;
+}
+
+.reporte summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--color-texto-suave);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reporte summary .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.reporte__formulario {
+  display: grid;
+  gap: 1rem;
+  max-width: 26rem;
+  padding-top: 0.5rem;
+}
+
+/* Formularios */
+
+.campos-viaje,
+.campos-dobles,
+.grupo-localidad {
+  display: grid;
+  gap: 1.375rem;
+  align-content: start;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+
+.no-habilitado .casilla {
+  cursor: not-allowed;
+}
+
+.formulario .boton--grande {
+  margin-top: 0;
+}
+
+/* Condiciones */
+
+.acceso-condiciones {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-arena);
+  border-radius: var(--radio);
+}
+
+.acceso-condiciones > :nth-child(2) {
+  flex: 1;
+}
+
+.acceso-condiciones strong {
+  display: block;
+}
+
+.condiciones h1 + p {
+  margin-top: 0.875rem;
+}
+
+.condiciones h2 {
+  margin-top: 2rem;
+  font-size: 1.375rem;
+}
+
+.condiciones .principios {
+  margin-top: 0.75rem;
+}
+
+.condiciones .nota {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 45rem) {
+  .campos-dobles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtros-viajes {
+    grid-template-columns: 1fr 1fr 1.5fr;
+    align-items: end;
+  }
+
+  .filtros-viajes__tipo {
+    grid-column: auto;
+  }
+
+  .lema-viajes {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .lista-viajes,
+  .partes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .lista-viajes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
