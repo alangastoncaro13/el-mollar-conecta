@@ -1,0 +1,299 @@
+/* Ingreso, registro, perfil y el pedido de cuenta de los módulos.
+   Usa también los botones, notas y formularios de directorio.css y viajes.css. */
+
+.pagina--cuenta {
+  max-width: 36rem;
+}
+
+.pagina--cuenta h2 {
+  font-size: 1.375rem;
+}
+
+.cargando {
+  padding: 3rem 0;
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+.cuenta__bajada {
+  margin-top: 0.5rem;
+  color: var(--color-texto-suave);
+  font-size: 1.0625rem;
+}
+
+.cuenta__pie {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.formulario .cuenta__pie {
+  margin-top: 0;
+}
+
+.cuenta__icono .icono {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-principal);
+}
+
+.sin-resultados .cuenta__icono .icono {
+  margin-inline: auto;
+}
+
+.cuenta__bajada + p,
+.cuenta__tarjeta,
+#reenviar {
+  margin-top: 1rem;
+}
+
+.cuenta__salir {
+  margin-top: 1.5rem;
+}
+
+.campos-cuenta {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.casilla--chica {
+  align-items: center;
+  padding-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.casilla--chica input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+}
+
+.error-formulario {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-acento);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-acento) 22%, var(--color-superficie));
+}
+
+.formulario .error-formulario {
+  margin: 0;
+}
+
+/* Pedido de cuenta */
+
+.dialogo-cuenta {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.75rem 1.5rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: inherit;
+  text-align: center;
+  box-shadow: var(--sombra-elevada);
+}
+
+.dialogo-cuenta::backdrop {
+  background: rgb(48 39 31 / 55%);
+}
+
+.dialogo-cuenta h2,
+.aviso-cuenta h2 {
+  font-size: 1.5rem;
+}
+
+.dialogo-cuenta p,
+.aviso-cuenta p {
+  margin-top: 0.5rem;
+}
+
+.dialogo-cuenta__acciones {
+  display: grid;
+  gap: 0.625rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.dialogo-cuenta .enlace {
+  min-height: 2.75rem;
+}
+
+.aviso-cuenta {
+  margin: 1.5rem 0;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.aviso-cuenta .boton {
+  margin-top: 1rem;
+}
+
+.aviso-cuenta .dialogo-cuenta__acciones .boton {
+  margin-top: 0;
+}
+
+/* Perfil */
+
+.foto-perfil {
+  display: block;
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.foto-perfil--vacia {
+  display: grid;
+  place-items: center;
+  background: var(--color-principal);
+  color: #fff;
+  font-family: var(--fuente-titulos);
+  font-size: 2.25rem;
+}
+
+.tarjeta-perfil__encabezado {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tarjeta-perfil__encabezado > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-perfil .tarjeta-perfil__encabezado h2 {
+  font-size: 1.625rem;
+}
+
+.parte .foto-perfil {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.parte .foto-perfil--vacia {
+  font-size: 1.5rem;
+}
+
+.identificacion {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1rem 0 1.25rem;
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.identificacion li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.identificacion .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.identificacion--si .icono {
+  color: var(--color-principal);
+}
+
+.panel {
+  margin: 1.75rem 0 1rem;
+}
+
+.panel ul {
+  overflow: hidden;
+  margin-top: 0.75rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.panel li + li {
+  border-top: 1px solid var(--color-arena);
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+.panel a:hover {
+  background: var(--color-fondo);
+}
+
+.panel a:focus-visible {
+  outline-offset: -3px;
+}
+
+.panel a > :nth-child(2) {
+  flex: 1;
+}
+
+.panel a > .icono:first-child {
+  color: var(--color-principal);
+}
+
+.panel a > .icono:last-child {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.editar-foto {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.boton-archivo {
+  cursor: pointer;
+}
+
+.boton-archivo:focus-within {
+  outline: 3px solid var(--color-principal-oscuro);
+  outline-offset: 3px;
+}
+
+.solo-vos {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.formulario .solo-vos {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-arena);
+}
+
+.solo-vos legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  float: left;
+}
+
+.solo-vos legend .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.pagina--cuenta .formulario + .formulario,
+.ficha__bloque + .formulario {
+  margin-top: 1.75rem;
+}
+
+.aceptaciones {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pagina--cuenta .eliminar summary {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}

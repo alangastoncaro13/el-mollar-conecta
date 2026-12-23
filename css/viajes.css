@@ -1,10 +1,6 @@
 /* Viajes compartidos. Ayuda vecinal reutiliza estas tarjetas, filtros y formularios.
    Usa también los botones, notas y formularios de directorio.css. */
 
-[hidden] {
-  display: none !important;
-}
-
 /* El campo enfocado o con error no queda tapado por las barras fijas. */
 html {
   scroll-padding: calc(var(--alto-encabezado) + 3rem) 0 calc(var(--alto-navegacion) + 2rem);
