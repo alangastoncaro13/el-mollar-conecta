@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Viajes compartidos | El Mollar Conecta</title>
+  <meta name="description" content="Coordiná traslados entre vecinos de El Mollar, Cerrillos, Salta. Sin comisiones.">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/viajes-datos.js" defer></script>
+  <script src="js/viajes-logica.js" defer></script>
+  <script src="js/viajes-repositorio.js" defer></script>
+  <script src="js/viajes-componentes.js" defer></script>
+  <script src="js/viajes-formularios.js" defer></script>
+  <script src="js/viajes-pagina.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina">
+    <div data-vista="lista">
+      <div class="barra-viajes">
+        <a class="barra-viajes__volver" href="./" aria-label="Volver al inicio"><span data-icono="arrow-left"></span></a>
+        <h1>Viajes compartidos</h1>
+        <span data-icono="car-front"></span>
+      </div>
+
+      <figure class="foto-viajes">
+        <img alt="" width="1600" height="600" fetchpriority="high"
+          src="https://images.unsplash.com/photo-1611657291636-c141ee8cf7ab?auto=format&amp;fit=crop&amp;q=65&amp;w=1600&amp;h=600"
+          srcset="https://images.unsplash.com/photo-1611657291636-c141ee8cf7ab?auto=format&amp;fit=crop&amp;q=65&amp;w=800&amp;h=400 800w,
+                  https://images.unsplash.com/photo-1611657291636-c141ee8cf7ab?auto=format&amp;fit=crop&amp;q=65&amp;w=1600&amp;h=600 1600w"
+          sizes="(min-width: 76rem) 72rem, 100vw">
+        <figcaption>Foto ilustrativa: <a href="https://unsplash.com/photos/UiKWDzkMV_o">Alfred Schrock, Unsplash</a></figcaption>
+      </figure>
+
+      <div class="lema-viajes">
+        <div>
+          <p class="lema-viajes__titulo">Compartamos el camino.</p>
+          <p>Menos vehículos y más colaboración entre vecinos.</p>
+        </div>
+        <div class="inicio-viajes">
+          <a class="inicio-viajes__boton" href="#ofrecer"><span data-icono="car-front"></span>Ofrecer viaje</a>
+          <a class="inicio-viajes__boton inicio-viajes__boton--secundario" href="#solicitar"><span data-icono="map-pin"></span>Solicitar viaje</a>
+        </div>
+      </div>
+
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Versión de demostración.</strong> Los viajes son ejemplos inventados. Podés probar todo, pero nada se publica ni le llega a otra persona.</span>
+      </p>
+
+      <form class="filtros-viajes" id="filtros-viajes" aria-label="Filtrar publicaciones">
+        <div class="campo">
+          <label for="filtro-fecha">Fecha</label>
+          <input id="filtro-fecha" name="fecha" type="date">
+        </div>
+        <div class="campo">
+          <label for="filtro-destino">Destino</label>
+          <select id="filtro-destino" name="destino"></select>
+        </div>
+        <fieldset class="filtros-viajes__tipo">
+          <legend>Publicaciones</legend>
+          <div class="segmentos">
+            <label><input type="radio" name="tipo" value="" checked><span>Todas</span></label>
+            <label><input type="radio" name="tipo" value="ofrece"><span>Ofrecen</span></label>
+            <label><input type="radio" name="tipo" value="necesita"><span>Necesitan</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="resumen-viajes">
+        <p id="cantidad-viajes" role="status"></p>
+        <button class="enlace" id="limpiar-viajes" type="button" data-limpiar-viajes hidden>Quitar filtros</button>
+      </div>
+
+      <section class="seccion-viajes" id="seccion-ofrece" aria-labelledby="titulo-ofrece">
+        <h2 id="titulo-ofrece">Viajes disponibles</h2>
+        <ul class="lista-viajes" id="lista-ofrece"></ul>
+      </section>
+      <section class="seccion-viajes" id="seccion-necesita" aria-labelledby="titulo-necesita">
+        <h2 id="titulo-necesita">Vecinos que necesitan trasladarse</h2>
+        <ul class="lista-viajes" id="lista-necesita"></ul>
+      </section>
+
+      <a class="acceso-condiciones" href="#condiciones">
+        <span data-icono="shield"></span>
+        <span><strong>Seguridad y convivencia</strong>Recomendaciones y condiciones de uso</span>
+        <span data-icono="chevron-right"></span>
+      </a>
+    </div>
+
+    <div class="vista-angosta" data-vista="ofrecer" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Viajes compartidos</a>
+      <h1>Ofrecer viaje</h1>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Es una prueba.</strong> El viaje queda solo en esta pestaña, no se publica y se borra al recargar. Más adelante vas a tener que identificarte antes de publicar.</span>
+      </p>
+      <form class="formulario" data-publicar="ofrece">
+        <div class="campos-viaje" id="campos-ofrecer"></div>
+        <button class="boton boton--grande" type="submit">Probar publicación</button>
+      </form>
+    </div>
+
+    <div class="vista-angosta" data-vista="solicitar" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Viajes compartidos</a>
+      <h1>Solicitar viaje</h1>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span><strong>Es una prueba.</strong> El pedido queda solo en esta pestaña, no se publica y se borra al recargar. Más adelante vas a tener que identificarte antes de publicar.</span>
+      </p>
+      <form class="formulario" data-publicar="necesita">
+        <div class="campos-viaje" id="campos-solicitar"></div>
+        <button class="boton boton--grande" type="submit">Probar publicación</button>
+      </form>
+    </div>
+
+    <div class="vista-angosta" data-vista="publicacion" hidden>
+      <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Viajes compartidos</a>
+      <div id="detalle-viaje"></div>
+      <p class="solo-lector" id="anuncio-viaje" role="status"></p>
+    </div>
+
+    <div class="vista-angosta condiciones" data-vista="condiciones" hidden>
+      <a class="volver" id="volver-condiciones" href="#lista"><span data-icono="arrow-left"></span>Volver</a>
+      <h1>Seguridad y convivencia</h1>
+      <p>Esta herramienta ayuda a que los vecinos se pongan de acuerdo para viajar juntos. No es una empresa de transporte ni un servicio de taxis, y nadie cobra comisiones.</p>
+
+      <h2>Importante</h2>
+      <p class="nota">
+        <span data-icono="info"></span>
+        <span>El Mollar Conecta <strong>no verifica</strong> la identidad de las personas, los vehículos, las licencias ni los seguros. Cada vecino decide con quién viaja.</span>
+      </p>
+
+      <h2>Condiciones de uso</h2>
+      <ul class="principios">
+        <li>Para publicar o solicitar un viaje va a hacer falta identificarse. Esa función todavía no está disponible.</li>
+        <li>Quien conduce es responsable de tener la licencia de conducir y el seguro vigentes.</li>
+        <li>Un traslado queda confirmado solo cuando las dos partes lo aceptan.</li>
+        <li>No se puede ofrecer transporte comercial no autorizado, cobrar tarifas ni buscar pasajeros como negocio.</li>
+        <li>Compartir gastos no está habilitado hasta verificar la normativa y las condiciones del seguro.</li>
+        <li>Se puede cancelar una solicitud o una publicación. Avisá lo antes posible.</li>
+        <li>Se van a poder reportar publicaciones y personas. El envío de reportes todavía no está habilitado.</li>
+      </ul>
+
+      <h2>Tus datos</h2>
+      <ul class="principios">
+        <li>Las publicaciones muestran solo el nombre de pila y la localidad.</li>
+        <li>No publiques teléfonos, domicilios exactos, patentes ni documentos.</li>
+        <li>El punto de encuentro se acuerda en privado, después de confirmar.</li>
+        <li>En esta demostración, lo que escribís no sale de tu navegador.</li>
+      </ul>
+
+      <h2>Recomendaciones</h2>
+      <ul class="principios">
+        <li>Antes de viajar, confirmá quién maneja, el vehículo, el horario y el punto de encuentro.</li>
+        <li>Preferí un lugar de encuentro conocido e iluminado.</li>
+        <li>Contale a alguien de confianza con quién viajás y a qué hora volvés.</li>
+        <li>Usá siempre el cinturón de seguridad. Los niños tienen que viajar con la silla que corresponda.</li>
+        <li>Si algo no te da confianza, no viajes. Ante una emergencia, llamá al 911.</li>
+      </ul>
+    </div>
+
+    <noscript>Para ver los viajes, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>
