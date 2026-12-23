@@ -21,12 +21,13 @@ function Accion({ nombre, enlace, clase, contenido, atributos = "" }) {
 
 const ESTADO_PENDIENTE = '<span class="estado">Pronto</span>';
 
-function BotonIcono({ nombre, icono, destacado }) {
+function BotonIcono({ nombre, icono, enlace, destacado }) {
   return Accion({
     nombre,
+    enlace,
     clase: `boton-icono${destacado ? " boton-icono--destacado" : ""}`,
     contenido: Icono(icono),
-    atributos: `aria-label="${texto(nombre)} (próximamente)"`,
+    atributos: `aria-label="${texto(nombre)}${enlace ? "" : " (próximamente)"}"`,
   });
 }
 
@@ -39,7 +40,7 @@ function Encabezado() {
     <p class="ubicacion">${Icono("map-pin")}<span>El Mollar, Cerrillos<br>Salta, Argentina</span></p>
     <div class="encabezado__acciones">
       ${BotonIcono({ nombre: "Notificaciones", icono: "bell" })}
-      ${BotonIcono({ nombre: "Perfil", icono: "user", destacado: true })}
+      ${BotonIcono({ nombre: hayIngreso() ? "Mi perfil" : "Ingresar", icono: "user", enlace: "perfil.html", destacado: true })}
     </div>`;
 }
 

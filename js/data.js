@@ -53,5 +53,5 @@ const NAVEGACION = [
   { nombre: "Explorar", icono: "layout-grid", enlace: null },
   { nombre: "Publicar", icono: "plus", enlace: null, destacado: true },
   { nombre: "Actividad", icono: "message-circle", enlace: null },
-  { nombre: "Perfil", icono: "user", enlace: null },
+  { nombre: "Perfil", icono: "user", enlace: "perfil.html" },
 ];
