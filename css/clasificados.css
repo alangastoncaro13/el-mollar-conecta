@@ -1,0 +1,756 @@
+/* Clasificados. Los botones y formularios vienen de directorio.css; los avisos,
+   estados y condiciones, de viajes.css; los textos, de ayuda.css. */
+
+/* Portada */
+
+.portada-clasificados {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.portada-clasificados h1 {
+  color: var(--color-principal-oscuro);
+}
+
+.portada-clasificados p {
+  margin-top: 0.25rem;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.1875rem, 2.4vw, 1.5rem);
+}
+
+.accesos-clasificados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.accesos-clasificados a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-arena) 65%, var(--color-superficie));
+  color: var(--color-principal-oscuro);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.accesos-clasificados a:hover {
+  background: var(--color-arena);
+}
+
+.accesos-clasificados .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Buscador, categorías y filtros */
+
+.filtros-clasificados {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+}
+
+.filtros-clasificados fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.buscar-clasificados {
+  position: relative;
+}
+
+.buscar-clasificados > span .icono {
+  position: absolute;
+  top: 1rem;
+  left: 1.125rem;
+  color: var(--color-principal);
+  pointer-events: none;
+}
+
+.buscar-clasificados input {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  padding: 0 1.25rem 0 3.25rem;
+  border: 1px solid var(--color-texto-suave);
+  border-radius: 2rem;
+  background: var(--color-superficie);
+  color: inherit;
+  font: inherit;
+}
+
+/* En celulares se deslizan de costado, hasta el borde de la pantalla. */
+.categorias-rapidas > div {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 calc(-1 * var(--margen));
+  padding: 0.25rem var(--margen);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categorias-rapidas label {
+  position: relative;
+  flex: none;
+}
+
+.categorias-rapidas input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.categorias-rapidas label > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 2rem;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.categorias-rapidas .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-principal);
+}
+
+.categorias-rapidas input:checked + span {
+  background: var(--color-principal-oscuro);
+  color: #fff;
+}
+
+.categorias-rapidas input:checked + span .icono {
+  color: inherit;
+}
+
+.categorias-rapidas input:focus-visible + span {
+  outline: 3px solid var(--color-principal-oscuro);
+  outline-offset: 2px;
+}
+
+.filtros-clasificados__barra {
+  position: relative;
+}
+
+.mas-filtros summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.mas-filtros summary::-webkit-details-marker,
+.contactar summary::-webkit-details-marker {
+  display: none;
+}
+
+.mas-filtros summary .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.mas-filtros[open] summary {
+  background: var(--color-arena);
+}
+
+.mas-filtros__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 0.75rem;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.mas-filtros__campos label {
+  font-size: 0.875rem;
+}
+
+.orden-clasificados {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.orden-clasificados select {
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Listado */
+
+.titulo-listado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.titulo-listado h2 {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+}
+
+.titulo-listado p {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.titulo-listado .enlace {
+  min-height: 2.75rem;
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+
+.lista-clasificados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+}
+
+.clasificado {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  transition: box-shadow 0.15s;
+}
+
+.clasificado:hover {
+  box-shadow: var(--sombra-elevada);
+}
+
+.clasificado__foto {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--color-arena);
+}
+
+.clasificado__foto img,
+.propia__foto img,
+.galeria img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sin-foto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--tono);
+  color: var(--tono-icono);
+}
+
+.sin-foto .icono {
+  width: 36%;
+  height: 36%;
+  stroke-width: 1.1;
+}
+
+.clasificado__foto .estado-viaje {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.625rem;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.clasificado__estado {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0.25rem;
+  background: rgb(48 39 31 / 78%);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.clasificado__datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.75rem 0.875rem 0.875rem;
+  color: var(--color-texto-suave);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.clasificado__precio {
+  color: var(--color-principal-oscuro);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.clasificado h3 {
+  display: -webkit-box;
+  margin: 0 0 0.25rem;
+  overflow: hidden;
+  color: var(--color-texto);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Toda la tarjeta abre el detalle, salvo el botón de guardar. */
+.clasificado h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio);
+  content: "";
+}
+
+.clasificado h3 a:focus-visible {
+  outline: 0;
+}
+
+.clasificado:has(h3 a:focus-visible) {
+  outline: 3px solid var(--color-principal-oscuro);
+  outline-offset: 3px;
+}
+
+.clasificado__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.375rem;
+}
+
+.clasificado__pie .viaje__demo {
+  font-size: 0.6875rem;
+  line-height: 1.7;
+}
+
+.guardar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  color: var(--color-principal-oscuro);
+}
+
+.clasificado .guardar {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+}
+
+.guardar .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.guardar[aria-pressed="true"] .icono {
+  fill: var(--color-acento);
+}
+
+/* Mis clasificados */
+
+.lista-propias {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 1rem;
+}
+
+.propia {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: 0.875rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.propia__foto {
+  height: 5.5rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+}
+
+.propia h2 {
+  margin-top: 0.375rem;
+  font-size: 1.1875rem;
+  overflow-wrap: anywhere;
+}
+
+.propia__datos p {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.propia__acciones {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+/* Detalle */
+
+.detalle-clasificado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.galeria__principal {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 36rem;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--color-arena);
+}
+
+.galeria figcaption {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 1rem;
+  background: rgb(48 39 31 / 78%);
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.galeria__miniaturas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.galeria__miniaturas button {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 0.875rem;
+}
+
+.galeria__miniaturas button[aria-pressed="true"] {
+  border-color: var(--color-principal);
+}
+
+.detalle-clasificado__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.detalle-clasificado__datos h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+.detalle-clasificado__estados {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.detalle-clasificado__precio {
+  color: var(--color-principal-oscuro);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.detalle-clasificado__precio span {
+  color: var(--color-texto-suave);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.detalle-clasificado__datos > .boton,
+.contactar,
+.administrar {
+  width: 100%;
+}
+
+.contactar summary {
+  margin-top: 0.25rem;
+  width: 100%;
+  list-style: none;
+  cursor: pointer;
+}
+
+.contactar__contenido {
+  display: grid;
+  gap: 1rem;
+}
+
+.campo textarea:disabled {
+  background: var(--color-fondo);
+}
+
+.detalle-clasificado__resto {
+  max-width: 48rem;
+}
+
+.caracteristicas {
+  margin: 0;
+}
+
+.caracteristicas > div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1rem;
+  padding: 0.625rem 0;
+}
+
+.caracteristicas > div + div {
+  border-top: 1px solid var(--color-arena);
+}
+
+.caracteristicas dt {
+  color: var(--color-texto-suave);
+}
+
+.caracteristicas dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Administrar */
+
+.administrar {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.administrar__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.administrar h2 {
+  font-size: 1.375rem;
+}
+
+.administrar h2:focus {
+  outline: 0;
+}
+
+.administrar .botones-viaje .boton {
+  flex: 1 1 100%;
+}
+
+.importe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  gap: 0.75rem;
+}
+
+.precio-rapido {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-arena);
+}
+
+.eliminar summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--color-texto-suave);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.eliminar summary .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.eliminar p {
+  margin-bottom: 0.75rem;
+}
+
+/* Fotografías del formulario */
+
+.fotos-elegidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.375rem;
+}
+
+.fotos-elegidas:empty {
+  display: none;
+}
+
+.fotos-elegidas li {
+  position: relative;
+  text-align: center;
+}
+
+.fotos-elegidas img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.875rem;
+  object-fit: cover;
+}
+
+.fotos-elegidas__principal,
+.fotos-elegidas .enlace {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+.fotos-elegidas__principal {
+  color: var(--color-principal);
+  font-weight: 600;
+}
+
+.fotos-elegidas__quitar {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.fotos-elegidas__quitar .icono {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.error-clasificado {
+  padding: 0.875rem 1rem;
+  border-left: 3px solid var(--color-acento);
+  background: var(--color-fondo);
+}
+
+/* Pantallas muy angostas: una columna para que los textos se lean bien. */
+@media (max-width: 19.99rem) {
+  .lista-clasificados {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 45rem) {
+  .portada-clasificados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .portada-clasificados .boton {
+    margin-top: 0;
+  }
+
+  .accesos-clasificados {
+    display: flex;
+  }
+
+  .categorias-rapidas > div {
+    flex-wrap: wrap;
+  }
+
+  .mas-filtros__campos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lista-clasificados {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .propia {
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .propia__acciones {
+    grid-column: auto;
+    grid-template-columns: auto;
+  }
+
+  .detalle-clasificado {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 68rem) {
+  .lista-clasificados {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mas-filtros__campos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
