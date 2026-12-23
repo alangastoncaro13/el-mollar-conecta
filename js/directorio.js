@@ -15,8 +15,8 @@ function buscarEmprendimiento(id) {
 }
 
 // Devuelve los que contienen todas las palabras buscadas, en orden alfabético
-// para que ninguno tenga prioridad.
-function filtrarEmprendimientos({ busqueda = "", categoria = "" } = {}) {
+// para que ninguno tenga prioridad. Con descendente: true van de la Z a la A.
+function filtrarEmprendimientos({ busqueda = "", categoria = "", descendente = false } = {}) {
   const palabras = normalizar(busqueda).split(/\s+/).filter(Boolean);
 
   return EMPRENDIMIENTOS
@@ -31,7 +31,7 @@ function filtrarEmprendimientos({ busqueda = "", categoria = "" } = {}) {
       ].filter(Boolean).join(" "));
       return palabras.every((palabra) => contenido.includes(palabra));
     })
-    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es") * (descendente ? -1 : 1));
 }
 
 // Dirección de la ficha dentro del sitio.

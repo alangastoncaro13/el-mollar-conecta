@@ -3,12 +3,10 @@
 // Para habilitarlo hace falta un servicio que reciba las solicitudes y las deje
 // pendientes hasta que la administración las apruebe.
 
-const opcionesCategoria = CATEGORIAS.map(({ id, nombre }) => `<option value="${texto(id)}">${texto(nombre)}</option>`).join("");
-
 const CAMPOS = [
   { id: "nombre", etiqueta: "Nombre del emprendimiento", control: '<input id="nombre" name="nombre" required maxlength="80">' },
   { id: "responsable", etiqueta: "Responsable", ayuda: "Nombre y apellido de quien presenta la solicitud.", control: '<input id="responsable" name="responsable" autocomplete="name" aria-describedby="responsable-ayuda" required maxlength="80">' },
-  { id: "categoria", etiqueta: "Categoría", control: `<select id="categoria" name="categoria" required><option value="">Elegí una categoría</option>${opcionesCategoria}</select>` },
+  { id: "categoria", etiqueta: "Categoría", control: `<select id="categoria" name="categoria" required>${OpcionesCategoria("Elegí una categoría")}</select>` },
   { id: "descripcion", etiqueta: "Descripción", ayuda: "Contá en pocas líneas qué hacés.", control: '<textarea id="descripcion" name="descripcion" rows="4" aria-describedby="descripcion-ayuda" required maxlength="600"></textarea>' },
   { id: "ofrece", etiqueta: "Productos o servicios", ayuda: "Escribí uno por línea.", control: '<textarea id="ofrece" name="ofrece" rows="4" aria-describedby="ofrece-ayuda" required maxlength="600"></textarea>' },
   { id: "contacto", etiqueta: "Teléfono o correo de contacto", control: '<input id="contacto" name="contacto" required maxlength="120">' },

@@ -1,5 +1,5 @@
 // Componentes del directorio: filtros, tarjetas, ficha y campos del formulario.
-// Usan texto(), Icono() y ESTADO_PENDIENTE de components.js.
+// Usan texto() e Icono() de components.js.
 
 const CONTACTOS = {
   whatsapp: { nombre: "WhatsApp", icono: "message-circle", enlace: (valor) => `https://wa.me/${valor.replace(/\D/g, "")}` },
@@ -8,24 +8,25 @@ const CONTACTOS = {
   instagram: { nombre: "Instagram", icono: "globe", enlace: (valor) => `https://www.instagram.com/${valor.replace(/^@/, "")}/` },
 };
 
-function FiltroCategoria({ id, nombre, icono }, activa) {
-  return `<li><button class="filtro" type="button" data-categoria="${texto(id)}" aria-pressed="${id === activa}">
-    ${icono ? Icono(icono) : ""}<span>${texto(nombre)}</span>
-  </button></li>`;
+function OpcionesCategoria(primera) {
+  return `<option value="">${primera}</option>${CATEGORIAS.map(({ id, nombre }) => `<option value="${texto(id)}">${texto(nombre)}</option>`).join("")}`;
+}
+
+function BotonVista(vista, etiqueta, icono) {
+  return `<button type="button" data-vista="${vista}" aria-label="${etiqueta}" title="${etiqueta}">${Icono(icono)}</button>`;
 }
 
 // Imagen de portada. Sin imagen usa el color y el icono de la categoría.
 function Portada(emprendimiento) {
   const categoria = buscarCategoria(emprendimiento.categoria);
-  const { portada, portadaIlustrativa, logo, proximaApertura } = emprendimiento;
+  const { portada, portadaIlustrativa, logo, horarios, proximaApertura } = emprendimiento;
   return `
     <div class="portada tono-${categoria.color}">
       ${portada ? `<img class="portada__foto" src="${texto(portada)}" alt="" loading="lazy">` : ""}
       ${portada && portadaIlustrativa ? '<span class="portada__aclaracion">Imagen ilustrativa</span>' : ""}
-      <span class="portada__logo">
-        ${logo ? `<img src="${texto(logo)}" alt="">` : Icono(emprendimiento.icono || categoria.icono)}
-      </span>
-      ${proximaApertura ? '<span class="estado portada__estado">Próxima apertura</span>' : ""}
+      ${logo ? `<img class="portada__logo" src="${texto(logo)}" alt="">` : ""}
+      ${portada || logo ? "" : `<span class="portada__icono">${Icono(emprendimiento.icono || categoria.icono)}</span>`}
+      ${proximaApertura || horarios ? `<span class="portada__dato">${proximaApertura ? "Próxima apertura" : texto(horarios)}</span>` : ""}
     </div>`;
 }
 
@@ -37,13 +38,14 @@ function BotonWeb({ nombre, web }, clase = "") {
 }
 
 function TarjetaDirectorio(emprendimiento) {
-  const { nombre, categoria, resumen } = emprendimiento;
+  const { nombre, categoria, resumen, zona } = emprendimiento;
   return `<li class="tarjeta">
     ${Portada(emprendimiento)}
     <div class="tarjeta__contenido">
       <p class="tarjeta__categoria">${texto(buscarCategoria(categoria).nombre)}</p>
       <h2 class="tarjeta__nombre">${texto(nombre)}</h2>
       <p class="tarjeta__resumen">${texto(resumen)}</p>
+      ${zona ? `<p class="tarjeta__zona">${Icono("map-pin")}<span>${texto(zona)}</span></p>` : ""}
       <div class="acciones">
         ${BotonWeb(emprendimiento)}
         <a class="boton boton--secundario" href="${enlaceFicha(emprendimiento)}">Ver ficha<span class="solo-lector"> de ${texto(nombre)}</span></a>
