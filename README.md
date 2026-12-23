@@ -2,7 +2,7 @@
 
 Plataforma digital comunitaria para los vecinos del barrio El Mollar, en Cerrillos, Salta, Argentina. Busca facilitar la colaboración entre vecinos, resolver necesidades cotidianas y dar visibilidad a los emprendimientos locales. Es gratuita y sin comisiones.
 
-El nombre es provisional y el proyecto se desarrolla por etapas. Por ahora están la interfaz principal, el directorio de emprendimientos y cuatro demostraciones: Viajes compartidos, Ayuda vecinal, Clasificados y Actividades y experiencias. El formulario para sumar un emprendimiento es solo la interfaz: todavía no envía ni guarda datos. Lo que todavía no funciona se muestra como "Pronto".
+El nombre es provisional y el proyecto se desarrolla por etapas. Por ahora están la interfaz principal, el directorio de emprendimientos y cuatro demostraciones: Viajes compartidos, Ayuda vecinal, Clasificados y Actividades y experiencias. Las cuentas y los perfiles usan Supabase. El formulario para sumar un emprendimiento es solo la interfaz: todavía no envía ni guarda datos. Lo que todavía no funciona se muestra como "Pronto".
 
 ## Estructura
 
@@ -15,6 +15,10 @@ viajes.html                     Viajes compartidos (demostración)
 ayuda.html                      Ayuda vecinal (demostración)
 clasificados.html               Clasificados (demostración)
 actividades.html                Actividades y experiencias (demostración)
+cuenta.html                     Ingreso, registro y recuperación de contraseña
+perfil.html                     Mi perfil, panel personal, privacidad y seguridad
+terminos.html                   Términos y condiciones
+privacidad.html                 Política de privacidad
 css/variables.css               Colores, tipografía y medidas globales
 css/styles.css                  Base y distribución de la página
 css/components.css              Tarjetas, botones, encabezado y navegación
@@ -23,6 +27,13 @@ css/viajes.css                  Viajes compartidos y piezas que usa Ayuda vecina
 css/ayuda.css                   Ayuda vecinal
 css/clasificados.css            Clasificados
 css/actividades.css             Actividades y calendario
+css/cuenta.css                  Cuenta, perfil y pedido de cuenta
+js/config.js                    Conexión con Supabase (solo datos públicos)
+js/sesion.js                    Si hay una sesión, para la interfaz
+js/acceso.js                    Pide una cuenta en las acciones que la necesitan
+js/cuenta-servicio.js           Único acceso a Supabase
+js/cuenta-*.js                  Formularios y página de cuenta
+js/perfil-*.js                  Componentes y página de Mi perfil
 js/data.js                      Herramientas y menú (contenido editable)
 js/emprendimientos.js           Categorías y emprendimientos (contenido editable)
 js/directorio.js                Búsqueda y filtros sobre esos datos
@@ -49,6 +60,9 @@ docs/viajes-base-de-datos.md    Qué hace falta para conectar los viajes
 docs/ayuda-base-de-datos.md     Qué hace falta para conectar Ayuda vecinal
 docs/clasificados-base-de-datos.md  Datos, imágenes y permisos de Clasificados
 docs/actividades-base-de-datos.md   Qué hace falta para conectar Actividades
+docs/cuentas-y-seguridad.md     Cuentas, permisos y configuración de Supabase
+supabase/migrations/            Migraciones SQL, en orden
+supabase/pruebas/seguridad.sql  Comprobación de los permisos
 assets/logo.svg                 Logo provisional
 assets/favicon.svg              Icono de la pestaña del navegador
 ```
@@ -56,6 +70,12 @@ assets/favicon.svg              Icono de la pestaña del navegador
 ## Comunidad y comercio
 
 Las herramientas comunitarias son gratuitas, voluntarias y sin comisiones. Los emprendimientos venden por su cuenta y todos se publican con las mismas condiciones: el sitio los ordena alfabéticamente, sin prioridad para ninguno.
+
+## Cuentas
+
+Mirar el sitio es libre. Publicar, coordinar, contactar, reportar y guardar piden una cuenta. Las cuentas y contraseñas las administra Supabase Auth, y los permisos se controlan en la base de datos. Todo está en [docs/cuentas-y-seguridad.md](docs/cuentas-y-seguridad.md).
+
+En `js/config.js` va solo la clave pública. La clave secreta y la `service_role` nunca se suben al repositorio.
 
 ## Agregar un emprendimiento o una categoría
 
@@ -73,7 +93,7 @@ Las páginas leen los emprendimientos a través de `js/directorio.js`. Para pasa
 
 ## Viajes compartidos
 
-Es una demostración: los viajes son ejemplos inventados y lo que se prueba queda en la memoria de la pestaña hasta recargar. No se envía, no se guarda y nadie más lo ve. Para que funcione entre vecinos hacen falta cuentas y una base de datos: ver [docs/viajes-base-de-datos.md](docs/viajes-base-de-datos.md).
+Es una demostración: los viajes son ejemplos inventados y lo que se prueba queda en la memoria de la pestaña hasta recargar. No se envía, no se guarda y nadie más lo ve. Para que funcione entre vecinos falta conectarlo a la base de datos: ver [docs/viajes-base-de-datos.md](docs/viajes-base-de-datos.md).
 
 Las localidades y los ejemplos se cambian en `js/viajes-datos.js`.
 
@@ -115,4 +135,4 @@ El sitio se publica con GitHub Pages desde la rama `main`.
 
 ## Recursos externos
 
-Tipografías [Inter](https://rsms.me/inter/) y [Source Serif 4](https://github.com/adobe-fonts/source-serif) desde Google Fonts (licencia OFL), fotos ilustrativas desde Unsplash e iconos de [Lucide](https://lucide.dev) (licencia ISC).
+Tipografías [Inter](https://rsms.me/inter/) y [Source Serif 4](https://github.com/adobe-fonts/source-serif) desde Google Fonts (licencia OFL), fotos ilustrativas desde Unsplash e iconos de [Lucide](https://lucide.dev) (licencia ISC). Las páginas de cuenta cargan [supabase-js](https://github.com/supabase/supabase-js) (licencia MIT) desde jsDelivr, con versión fija y comprobación de integridad.
