@@ -23,7 +23,7 @@ Además hay que quitar los ejemplos, los avisos de demostración y la posibilida
 | Tabla | Campos principales |
 | --- | --- |
 | `perfiles` | `id` (el de la cuenta), `nombre_de_pila`, `suspendido` |
-| `viajes` | `id`, `autor_id`, `tipo` (ofrece, necesita), `origen`, `destino`, `fecha`, `hora`, `ida_vuelta`, `hora_regreso`, `equipaje`, `dias` (0 a 6), `lugares`, `pasajeros`, `flexibilidad`, `observaciones`, `cierre` (vacío, cancelado, finalizado), `creado_en` |
+| `viajes` | `id`, `autor_id`, `tipo` (ofrece, necesita), `origen`, `destino`, `fecha`, `hora`, `ida_vuelta`, `hora_regreso`, `equipaje`, `dias` (0 a 6), `lugares`, `pasajeros`, `flexibilidad`, `acepta_mandados`, `observaciones`, `cierre` (vacío, cancelado, finalizado), `creado_en` |
 | `solicitudes` | `id`, `viaje_id`, `autor_id`, `lugares`, `estado` (pendiente, aceptada, rechazada, cancelada), `creada_en` |
 | `mensajes` | `id`, `solicitud_id`, `autor_id`, `texto`, `enviado_en` |
 | `notificaciones` | `id`, `destinatario_id`, `viaje_id`, `mensaje`, `leida_en` |
@@ -31,6 +31,8 @@ Además hay que quitar los ejemplos, los avisos de demostración y la posibilida
 | `aceptaciones` | `perfil_id`, `version_condiciones`, `aceptada_en` |
 
 El estado del viaje no se guarda: se calcula con `cierre` y las solicitudes, igual que `estadoDelViaje()` en `js/viajes-logica.js`.
+
+`acepta_mandados` indica que quien conduce está dispuesto a hacer algún mandado. Es voluntario, empieza en falso y no crea ninguna obligación. Más adelante se podrá relacionar con las publicaciones de la categoría Mandados y favores de Ayuda vecinal ([requisitos](ayuda-base-de-datos.md)): el pedido lo hace un vecino y quien conduce lo acepta o lo rechaza.
 
 ## Permisos
 
