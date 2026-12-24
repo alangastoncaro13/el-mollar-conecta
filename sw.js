@@ -9,7 +9,7 @@
 // cambiar cualquier archivo del sitio; si no, las pruebas avisan.
 
 // <lista>
-const VERSION = "c2a87d41e15f";
+const VERSION = "a172357364b9";
 const ARCHIVOS = {
   "actividades.html": "2e27714b1d0f",
   "admin.html": "5e6c00afddcc",
@@ -45,7 +45,7 @@ const ARCHIVOS = {
   "js/actividades-logica.js": "e63cc3e2680e",
   "js/actividades-pagina.js": "0b96306614c0",
   "js/actividades-repositorio.js": "cd8680efc56a",
-  "js/admin-componentes.js": "a2bbc5ba13e8",
+  "js/admin-componentes.js": "bb1b34999127",
   "js/admin-pagina.js": "c82a020c84b2",
   "js/aplicacion.js": "31b353b1b964",
   "js/ayuda-componentes.js": "8ae6b1cf1829",

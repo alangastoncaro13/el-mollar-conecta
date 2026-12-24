@@ -33,6 +33,46 @@ Después, con la migración `20261224001000_direcciones_web`, se repitió todo: 
 
 Los recorridos cubren viajes, ayuda, clasificados y actividades de punta a punta, fotos, mensajes, emprendimientos, reportes, suspensiones, comunicados, invitaciones, perfil, privacidad, recuperación de la contraseña desde el enlace del correo, eliminación de la cuenta y todas las vistas en celular y en computadora.
 
+## Preparación para el lanzamiento
+
+Con la migración `20261224001100_navegacion`, en la copia local:
+
+| Prueba | Resultado |
+| --- | --- |
+| `seguridad.sql`, con 18 comprobaciones nuevas | 257 de 257 |
+| `simultaneas.sh` | 4 de 4 |
+| Recorridos en el navegador, con 7 nuevos: buscador, actividad, aplicación instalable, sin conexión y versiones | 25 de 25 |
+| 35 vistas sin cuenta, en celular y en computadora | Sin errores ni contenido desbordado |
+| Accesibilidad con axe-core, 21 vistas a 360 píxeles | Sin fallas. El contraste del texto sobre fotos se revisa a ojo |
+| Base publicada comparada con la copia local | Funciones y permisos idénticos |
+
+### Prueba en el sitio publicado
+
+El mismo día, a pedido, con una cuenta de administración y dos de vecinos creadas para esto y eliminadas al terminar. Las de vecinos entraron con una invitación. Resultado: 12 de 12.
+
+| Qué | Resultado |
+| --- | --- |
+| Publicar en un dispositivo y encontrarlo en otro, sin cuenta | Bien |
+| La solicitud le llega solo a quien publicó | Bien |
+| Al aceptar, el otro dispositivo se actualiza y se descuenta el lugar | Bien |
+| Mensajes de ida y vuelta, y avisos | Bien |
+| Foto subida y vista desde otro dispositivo | Bien |
+| Ayuda resuelta. Actividad con inscripción y retiro de un participante | Bien |
+| Reporte, publicación oculta, cuenta suspendida y reactivada | Bien |
+| Leer mensajes, datos privados o el panel, y cambiar publicaciones o roles sin permiso | Rechazado |
+| Eliminar las cuentas desde el sitio, con sus fotos | Bien |
+
+### Carga en una conexión lenta
+
+Celular simulado, con 1,6 megabits por segundo, 150 milisegundos de demora y un procesador cuatro veces más lento. Sin contar la foto de portada, que no se puede medir desde el entorno de prueba.
+
+| Página | Antes | Ahora, primera visita | Ahora, siguientes |
+| --- | --- | --- | --- |
+| Inicio | 368 KB | 211 KB, se ve en 0,6 s | 5 KB, se ve en 0,1 s |
+| Clasificados | 405 KB | 248 KB, se ve en 0,8 s | 1 KB, se ve en 0,1 s |
+
+Los tiempos varían de una corrida a otra. Después de la primera visita, la aplicación descarga una vez el resto de sus archivos, para las siguientes.
+
 ## Repetición en la auditoría
 
 El mismo día, sobre el commit `3fef818` y otra copia local creada desde cero:
@@ -92,7 +132,7 @@ El mismo día, con la migración `20261224000800`:
 ## Lo que falta probar con cuentas reales
 
 - El registro de un vecino con su correo, porque todavía no hay un servicio de envío.
-- Subir una foto y recuperar una contraseña en el proyecto publicado.
+- Recuperar una contraseña en el proyecto publicado.
 - El uso en teléfonos reales. Se probó con el tamaño de pantalla de un celular en Chromium.
 
 ## Repetirlas

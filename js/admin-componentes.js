@@ -146,10 +146,6 @@ function MensajesRevisados(mensajes) {
 
 // Publicaciones
 
-function enlacePublicacion(modulo, id) {
-  return `${modulo}.html#${modulo === "actividades" ? "actividad" : "publicacion"}/${id}`;
-}
-
 function MedidasPublicacion({ id, oculta, cambios_pedidos: cambios }) {
   const restaurar = oculta || cambios
     ? Medida("restaurar", oculta ? "Restaurar" : "Dar por corregida", { id }) : "";

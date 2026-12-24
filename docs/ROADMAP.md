@@ -15,6 +15,7 @@ Etapas, prioridades y pendientes. Ninguna etapa empieza sin autorización. El es
 | Correcciones de seguridad | Hallazgos de la auditoría corregidos y registro cerrado |
 | Pruebas integrales | Todos los módulos, de punta a punta, con un solo comando |
 | Alta acompañada | Invitaciones de a una y fichas preparadas por la administración |
+| Preparación para el lanzamiento | Explorar, buscador, Mi actividad, aplicación instalable, rendimiento, vista previa al compartir y prueba piloto técnica |
 
 ## Siguiente recomendada: primeras altas
 
@@ -26,17 +27,10 @@ Etapas, prioridades y pendientes. Ninguna etapa empieza sin autorización. El es
 
 | Orden | Etapa | Depende de |
 | --- | --- | --- |
-| 1 | Navegación: "Explorar" y recorridos entre módulos | |
-| 2 | Búsqueda general, en lugar del buscador visual | Navegación |
-| 3 | Publicaciones centralizadas de todos los módulos | Búsqueda |
-| 4 | Notificaciones: qué se avisa y por dónde | Correo, si salen del sitio |
-| 5 | Seguridad y moderación: segunda revisión, con uso real | |
-| 6 | Imágenes y rendimiento | |
-| 7 | PWA e instalación en el teléfono | Rendimiento |
-| 8 | Prueba piloto con pocos vecinos | Todos los requisitos de abajo |
-| 9 | Lanzamiento comunitario | Resultado del piloto |
-
-Son los puntos previstos por la persona responsable. El orden es una propuesta.
+| 1 | Prueba piloto con pocos vecinos, según la [guía](piloto.md) | Los requisitos de abajo |
+| 2 | Notificaciones fuera del sitio, por correo o en el teléfono | Servicio de correo |
+| 3 | Segunda revisión de seguridad y moderación, con uso real | Piloto |
+| 4 | Lanzamiento comunitario | Resultado del piloto y aprobación |
 
 ## Requisitos para el piloto
 

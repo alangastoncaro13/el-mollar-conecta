@@ -1,24 +1,27 @@
 # Estado del proyecto
 
-Actualizado el 24 de diciembre de 2026, con las pruebas integrales y el alta acompañada.
+Actualizado el 24 de diciembre de 2026, con la preparación para el lanzamiento.
 
-**En una línea:** los módulos están conectados de verdad a Supabase y publicados, y se puede sumar vecinos de a uno, con una invitación. Para abrir el registro general faltan el servicio de correo, la revisión legal y pruebas con cuentas reales.
+**En una línea:** los módulos están conectados de verdad a Supabase y publicados, y se puede sumar vecinos de a uno, con una invitación. Se puede instalar en el teléfono y tiene buscador general. Para abrir el registro faltan el servicio de correo, la revisión legal y una prueba con vecinos.
 
 ## Sincronización
 
 | Qué | Estado |
 | --- | --- |
 | GitHub Pages y `main` | Se publica desde `main`. Los archivos se comparan después de cada publicación |
-| Base de Supabase y `supabase/migrations` | Iguales: 13 migraciones, funciones, políticas, columnas y restricciones |
+| Base de Supabase y `supabase/migrations` | Iguales: 14 migraciones, funciones, políticas, columnas y restricciones |
 | Datos cargados | 3 emprendimientos, 39 categorías. Todavía sin publicaciones de vecinos |
 
 ## Funciones
 
-**Funciona** quiere decir conectado a la base y probado en una copia local con varias cuentas. En el proyecto publicado solo se comprobaron el registro y el ingreso de la primera cuenta y la lectura sin cuenta.
+**Funciona** quiere decir conectado a la base y probado con varias cuentas en una copia local. Los recorridos principales se probaron también en el proyecto publicado, con cuentas temporales que se eliminaron: ver [Pruebas](pruebas.md#prueba-en-el-sitio-publicado).
 
 | Función | Estado | Observaciones |
 | --- | --- | --- |
-| Pantalla principal | Parcial | Accesos y comunicados funcionan. El buscador es solo visual y "Explorar" no tiene página |
+| Pantalla principal | Funciona | La foto de portada es ilustrativa, hasta tener una del barrio |
+| Explorar y buscador | Funciona | Busca en las publicaciones de todos los módulos y en el directorio |
+| Mi actividad | Funciona | Solicitudes enviadas, recibidas y participaciones |
+| Aplicación instalable | Funciona | Probada en Chromium. Falta en teléfonos reales |
 | Directorio | Funciona | Búsqueda, filtros, fichas, altas con aprobación |
 | Consultas a emprendimientos | Sin activar | Los tres emprendimientos no tienen responsable asignado |
 | Viajes compartidos | Funciona | Compartir gastos está deshabilitado a propósito |
@@ -42,16 +45,16 @@ Páginas externas: Drugstore El Mollar tiene la suya. Envíos El Mollar y Soluci
 Los de seguridad están en [Seguridad](SECURITY.md#pendientes). Además:
 
 - Los listados leen hasta 500 publicaciones por módulo.
-- Las páginas de mensajes y de administración, sin cuenta, no tienen un título principal visible para lectores de pantalla.
+- Si las dos personas de una conversación eliminan su cuenta, queda una fila vacía, sin datos de nadie.
+- La vista previa al compartir una publicación muestra el módulo, no esa publicación.
 - Hay siete claves foráneas sin índice. No se nota con pocos datos.
 - Las pruebas se corren a mano con un comando. Ninguna corre sola al subir un cambio.
 
 ## Sin comprobar en el proyecto publicado
 
 - Una invitación aceptada por una persona real.
-- Registro de un vecino, recuperación de contraseña y eliminación de una cuenta.
-- Subida de fotos.
-- Teléfonos reales y navegadores distintos de Chromium.
+- Registro general y recuperación de contraseña, que necesitan el servicio de correo.
+- Teléfonos reales, iPhone y navegadores distintos de Chromium.
 
 ## Pendiente de la persona responsable
 
@@ -60,5 +63,6 @@ Los de seguridad están en [Seguridad](SECURITY.md#pendientes). Además:
 3. Elegir un servicio de correo (SMTP).
 4. Conseguir la revisión profesional de los términos y la privacidad.
 5. Definir un correo de contacto.
+6. Mandar una foto propia para la portada.
 
 Los resultados de las pruebas están en [Pruebas](pruebas.md).
