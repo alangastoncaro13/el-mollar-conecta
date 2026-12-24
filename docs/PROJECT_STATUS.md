@@ -9,7 +9,7 @@ Actualizado el 24 de diciembre de 2026, con las pruebas integrales y el alta aco
 | Qué | Estado |
 | --- | --- |
 | GitHub Pages y `main` | Se publica desde `main`. Los archivos se comparan después de cada publicación |
-| Base de Supabase y `supabase/migrations` | Iguales: 12 migraciones, funciones, políticas, columnas y restricciones |
+| Base de Supabase y `supabase/migrations` | Iguales: 13 migraciones, funciones, políticas, columnas y restricciones |
 | Datos cargados | 3 emprendimientos, 39 categorías. Todavía sin publicaciones de vecinos |
 
 ## Funciones

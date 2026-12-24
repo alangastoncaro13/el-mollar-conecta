@@ -171,7 +171,7 @@ Hay dos límites que conviene conocer. El servidor controla el tipo declarado y 
 
 ### Textos
 
-La página muestra todo lo que escriben las personas como texto, nunca como código. Además, la base rechaza correos, teléfonos, patentes y domicilios en los textos públicos, precios en Viajes y Ayuda, y productos no permitidos en Clasificados. Son filtros simples: ayudan, pero no reemplazan a la moderación.
+La página muestra todo lo que escriben las personas como texto, nunca como código. Además, la base rechaza correos, teléfonos, direcciones web, patentes y domicilios en los textos públicos, precios en Viajes y Ayuda, y productos no permitidos en Clasificados. Son filtros simples: ayudan, pero no reemplazan a la moderación.
 
 ## Otros barrios
 
@@ -209,5 +209,6 @@ Están en `supabase/migrations`, se aplican en orden y una sola vez. No se edita
 | `20261224000700_datos_iniciales` | Límites, categorías y los tres emprendimientos |
 | `20261224000800_correcciones_de_seguridad` | Correcciones de la auditoría. Ver [Seguridad](SECURITY.md#correcciones-de-la-auditoría) |
 | `20261224000900_alta_acompanada` | Invitaciones y fichas preparadas. Va junto con la función `aceptar-invitacion` |
+| `20261224001000_direcciones_web` | Publicaciones, novedades y perfiles sin direcciones web |
 
 En Supabase figuran con el mismo nombre y otro número, que es la hora en que se aplicaron. Todas agregan: ninguna borró datos.

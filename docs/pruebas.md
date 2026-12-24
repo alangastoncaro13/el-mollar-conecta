@@ -29,6 +29,8 @@ Quedaron en `pruebas/` y se corren con un solo comando. Usan la copia local comp
 | Recorridos en el navegador | 18 de 18 |
 | Base publicada comparada con la copia local | Idénticas |
 
+Después, con la migración `20261224001000_direcciones_web`, se repitió todo: 239 de 239, 4 de 4 y 18 de 18.
+
 Los recorridos cubren viajes, ayuda, clasificados y actividades de punta a punta, fotos, mensajes, emprendimientos, reportes, suspensiones, comunicados, invitaciones, perfil, privacidad, recuperación de la contraseña desde el enlace del correo, eliminación de la cuenta y todas las vistas en celular y en computadora.
 
 ## Repetición en la auditoría

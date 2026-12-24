@@ -59,12 +59,12 @@ Aplicadas el 24 de diciembre de 2026 con la migración `20261224000800_correccio
 | Fotos de perfil | Hasta cinco archivos por persona |
 | Comunicados | No muestran qué cuenta los publicó |
 | Registro | Cerrado en Supabase y en la página |
+| Direcciones web | No se admiten en las publicaciones, las novedades de una actividad ni los datos visibles del perfil. Sí en la ficha de un emprendimiento, que se revisa antes de publicarse, y en los mensajes privados. Migración `20261224001000_direcciones_web` |
 | Páginas | La CSP permite conectarse solo a este proyecto de Supabase, y ahora también la tienen los términos y la privacidad |
 
 ## Pendientes
 
 - **Quitar a un participante.** Quien organiza todavía no puede sacar a alguien ya aceptado. Puede bloquearlo, que le impide escribir.
-- **Direcciones web en los textos.** Se permiten, sin convertirse en enlaces. Falta decidir si se bloquean.
 - **Contraseñas filtradas.** La comprobación de Supabase está en los planes pagos.
 
 Si aparece una falla sin corregir, **no se detalla acá**: el repositorio es público. Se documenta cuando está resuelta.

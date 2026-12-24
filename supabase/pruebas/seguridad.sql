@@ -535,6 +535,25 @@ select public.anular_invitacion((select (i ->> 'id')::uuid from public.admin_inv
 reset role;
 select pg_temp.rechaza($$select pg_temp.sumarse('g3@ejemplo.invalid', current_setting('prueba.codigo'))$$, 'usar una invitación anulada');
 
+-- Direcciones web en lo que ven otras personas
+select pg_temp.verifica(privado.tiene_direccion_web(t), 'se reconoce como dirección web: ' || t) from unnest(array[
+  'Mirá https://ejemplo.invalid/oferta', 'http:ejemplo', 'www.ejemplo.invalid', 'WWW .ejemplo', 'Entrá a mercado-ejemplo.com.ar', 'EJEMPLO.COM',
+  'ofertas.xyz', 'ganá en premios.online', 'bit.ly/abc', 'wa.me/549387', 'ejemplo punto com']) t;
+select pg_temp.verifica(not privado.tiene_direccion_web(t), 'no se confunde con una dirección web: ' || t) from unnest(array[
+  'Mesa de roble.Es linda', 'mesa de roble.es linda', 'Vendo bici.Me mudo', 'Salgo 8.30 de la plaza', 'Rodado 26.5, aprox. 3 m', 'Llevar agua, mate, etc.',
+  'Traer comida.Compartimos', 'Está en la cancha.Club El Mollar', 'Hay lugar.Online no funciona', 'S.A. de C.V.', 'a comer.', 'Tiene 2 años.Comé tranquilo']) t;
+select pg_temp.entrar(pg_temp.dato('gala'));
+set local role authenticated;
+select pg_temp.rechaza($$select public.publicar('viajes', pg_temp.viaje(2) || '{"observaciones": "Reservá en www.ejemplo.invalid"}')$$, 'publicar una dirección web');
+select pg_temp.rechaza($$update public.perfiles set presentacion = 'Mirá ejemplo.com' where id = auth.uid()$$, 'poner una dirección web en la presentación');
+update public.perfiles set presentacion = 'Vivo cerca de la plaza.' where id = auth.uid();
+select pg_temp.verifica((select presentacion = 'Vivo cerca de la plaza.' from public.perfiles where id = auth.uid()), 'una presentación común se guarda');
+select pg_temp.verifica(public.publicar('viajes', pg_temp.viaje(2)) is not null, 'un viaje sin direcciones web se publica');
+select pg_temp.soy('a');
+select set_config('prueba.con_web', public.preparar_emprendimiento(pg_temp.ficha('Con página') || '{"web": "https://ejemplo.invalid/tienda", "resumen": "Mirá todo en ejemplo.com, con envíos"}'), true);
+reset role;
+select pg_temp.verifica((select web = 'https://ejemplo.invalid/tienda' from public.emprendimientos where id = current_setting('prueba.con_web')), 'un emprendimiento puede enlazar su página');
+
 -- Ninguna función nueva queda abierta por descuido
 select pg_temp.verifica((select array_agg(proname::text order by proname) = '{emprendimientos_publicos,perfiles_visibles,publicaciones_de}'
   from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('anon', oid, 'execute')), 'sin cuenta solo se pueden usar las funciones de lectura');

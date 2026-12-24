@@ -13,12 +13,15 @@ test("Clasificado de punta a punta: fotos, favorito, consulta, precio, venta y e
   await vende.waitForSelector("[data-foto-principal]");
   await vende.selectOption("#clasificado-categoria", { index: 1 });
   await vende.fill("#clasificado-titulo", "Bicicleta de paseo");
-  await vende.fill("#clasificado-descripcion", "Rodado 26, con canasto.");
+  await vende.fill("#clasificado-descripcion", "Rodado 26. Más fotos en ejemplo.com");
   await vende.selectOption("#clasificado-condicion", { index: 1 });
   await vende.fill("#clasificado-precio", "80000");
   await vende.fill("#clasificado-zona", "El Mollar");
   await vende.locator("[name=entregas]").first().check();
   await vende.check("#formulario-clasificado [name=condiciones]");
+  await vende.click("#enviar-clasificado");
+  assert.match(await vende.$eval("#clasificado-descripcion", (campo) => campo.validationMessage), /páginas web/);
+  await vende.fill("#clasificado-descripcion", "Rodado 26, con canasto.");
   await vende.click("#enviar-clasificado");
   await vende.waitForURL(/#publicacion\//);
   const aviso = new URL(vende.url()).hash;

@@ -18,7 +18,17 @@ function diaDeLaSemana(fecha) {
   return new Date(`${fecha}T12:00:00Z`).getUTCDay();
 }
 
-// Busca datos personales que no deben quedar a la vista. Devuelve el motivo o "".
+// Las mismas señales que controla la base (privado.tiene_direccion_web). Las
+// terminaciones que se confunden con palabras ("de roble.Es linda") solo cuentan en
+// minúscula o seguidas de una barra.
+function tieneDireccionWeb(valor) {
+  return /https?:|(^|[^a-z0-9])www\s?\.|(^|[^a-z0-9])punto com($|[^a-z0-9áéíóúüñ])/i.test(valor)
+    || /[a-z0-9áéíóúüñ-]\.(com|net|org|ar|xyz)($|[^a-z0-9áéíóúüñ])/i.test(valor)
+    || /[A-Za-z0-9áéíóúüñ-]\.(app|online|shop|store|site|link|click)($|[^A-Za-z0-9áéíóúüñ])/.test(valor)
+    || /[a-z0-9áéíóúüñ-]\.(me|ly|gl|gg|io|co|cc|be|es|info|top|club|live|app|online|shop|store|site|link|click)\/[^\s]/i.test(valor);
+}
+
+// Busca datos personales y direcciones web, que no deben quedar a la vista. Devuelve el motivo o "".
 // Con patentes: false no las busca: se confunden con modelos de productos.
 function datoPersonal(valor, { patentes = true } = {}) {
   const sinMedidas = valor
@@ -26,6 +36,7 @@ function datoPersonal(valor, { patentes = true } = {}) {
     .replace(/\blote de (?:[^\s\d]+\s+)?\d+/gi, "")
     .replace(/\d+(?:[.,]\d+)?\s?(?:m2|m²|metros|mts?|cm)(?![a-z])/gi, "");
   if (/\S+@\S+\.\S+/.test(valor)) return "No escribas correos: quedarían a la vista de todos.";
+  if (tieneDireccionWeb(valor)) return "No escribas direcciones de páginas web: pueden usarse para engañar.";
   if (/(?:\d[\s.\-()]*){7,}/.test(valor)) return "No escribas teléfonos ni documentos: quedarían a la vista de todos.";
   if (patentes && (/\b[a-z]{2}\d{3}[a-z]{2}\b|\b[a-z]{3}\d{3}\b/i.test(valor) || /\b[A-Z]{2}[ -]\d{3}[ -][A-Z]{2}\b|\b[A-Z]{3}[ -]\d{3}\b/.test(valor))) {
     return "No escribas patentes: quedarían a la vista de todos.";
