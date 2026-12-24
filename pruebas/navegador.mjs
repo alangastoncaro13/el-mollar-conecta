@@ -2,7 +2,6 @@
 
 import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
 import { after, before } from "node:test";
 import { chromium } from "playwright";
 import { API, BASE, CLAVE_SECRETA } from "./local.mjs";
@@ -12,7 +11,6 @@ export const CELULAR = { viewport: { width: 390, height: 844 }, hasTouch: true, 
 export const COMPUTADORA = { viewport: { width: 1280, height: 900 } };
 export const CONTRASENA = "una-clave-de-prueba";
 
-const SUPABASE_JS = await readFile(createRequire(import.meta.url).resolve("@supabase/supabase-js/dist/umd/supabase.js"));
 const [, VERSION] = (await readFile(new URL("../js/config.js", import.meta.url), "utf8")).match(/terminos: "([\d-]+)"/);
 
 let sitio;
@@ -30,18 +28,15 @@ export const direccion = (pagina = "") => sitio.direccion + pagina;
 
 // Un dispositivo: su propia sesión y su propio almacenamiento. "errores" junta
 // lo que no debería pasar; cada recorrido comprueba que quede vacío.
+// Sin service worker, salvo en aplicacion.mjs, para que cada página se pida de nuevo.
 export async function dispositivo(tipo = CELULAR) {
-  const contexto = await navegador.newContext({ ...tipo, locale: "es-AR", timezoneId: "America/Argentina/Salta", permissions: ["clipboard-read", "clipboard-write"] });
+  const contexto = await navegador.newContext({ serviceWorkers: "block", ...tipo, locale: "es-AR", timezoneId: "America/Argentina/Salta", permissions: ["clipboard-read", "clipboard-write"] });
   contexto.setDefaultTimeout(10000);
   const errores = [];
-  // Las pruebas no dependen de internet. supabase-js es la versión publicada: si
-  // no lo fuera, la comprobación de integridad de la página la rechazaría.
+  // Las pruebas no dependen de internet: lo único que viene de afuera es la foto
+  // de la portada.
   await contexto.route((url) => !["127.0.0.1", "localhost"].includes(url.hostname), (ruta) => {
     const url = ruta.request().url();
-    if (url.startsWith("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@")) {
-      return ruta.fulfill({ body: SUPABASE_JS, contentType: "text/javascript", headers: { "access-control-allow-origin": "*" } });
-    }
-    if (url.startsWith("https://fonts.googleapis.com/")) return ruta.fulfill({ body: "", contentType: "text/css" });
     if (url.startsWith("https://images.unsplash.com/")) return ruta.fulfill({ body: "<svg xmlns='http://www.w3.org/2000/svg'/>", contentType: "image/svg+xml" });
     errores.push(`Pedido inesperado: ${url}`);
     return ruta.abort();

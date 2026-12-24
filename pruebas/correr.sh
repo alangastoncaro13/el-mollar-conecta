@@ -20,7 +20,8 @@ export DB
 
 echo "== Archivos"
 for archivo in ../js/*.js ./*.mjs recorridos/*.mjs; do node --check "$archivo"; done
-echo "Sin errores de sintaxis"
+node version.mjs --revisar
+echo "Sin errores de sintaxis; sw.js al día"
 
 echo "== Permisos y reglas de la base"
 if ! registro=$(psql "$DB" -v ON_ERROR_STOP=1 -f ../supabase/pruebas/seguridad.sql 2>&1); then
