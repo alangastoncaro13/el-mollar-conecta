@@ -1,0 +1,15 @@
+{
+  "name": "pruebas-el-mollar-conecta",
+  "private": true,
+  "description": "Solo para probar en una copia local. El sitio no usa nada de esto.",
+  "type": "module",
+  "scripts": {
+    "test": "bash correr.sh",
+    "sitio": "ESTADO_LOCAL=\"$(npx supabase status -o json 2>/dev/null)\" node servidor.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "playwright": "1.63.0",
+    "supabase": "3.8.0"
+  }
+}
