@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Notificaciones | El Mollar Conecta</title>
+  <meta name="description" content="Avisos de tu cuenta y comunicados de la comunidad.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/ayuda.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/acceso.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/coordinacion.js" defer></script>
+  <script src="js/pagina-notificaciones.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina pagina--cuenta">
+    <a class="volver" href="./"><span data-icono="arrow-left"></span>Inicio</a>
+    <h1>Notificaciones</h1>
+    <div data-con-cuenta="ver tus notificaciones">
+      <button class="enlace" id="marcar-todas" type="button" hidden>Marcar todas como leídas</button>
+      <ul class="filas" id="lista-notificaciones"></ul>
+    </div>
+
+    <section class="seccion-panel" id="comunicados" aria-labelledby="titulo-comunicados">
+      <h2 id="titulo-comunicados">Comunicados de la comunidad</h2>
+      <ul class="filas" id="lista-comunicados"></ul>
+    </section>
+
+    <details class="copia" id="preferencias" hidden>
+      <summary>Elegir qué avisos recibir</summary>
+      <form class="formulario" id="form-avisos">
+        <div id="campos-avisos"></div>
+        <p class="campo__ayuda">Por ahora los avisos se ven solo acá, no llegan por correo. Las medidas de la moderación se avisan siempre.</p>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton" type="submit">Guardar</button>
+      </form>
+    </details>
+
+    <noscript>Para ver tus notificaciones, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

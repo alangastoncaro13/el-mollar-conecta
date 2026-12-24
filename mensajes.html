@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Mensajes | El Mollar Conecta</title>
+  <meta name="description" content="Tus conversaciones privadas en El Mollar Conecta.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/ayuda.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/acceso.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/coordinacion.js" defer></script>
+  <script src="js/pagina-mensajes.js" defer></script>
+</head>
+<body data-pagina="Mensajes">
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina pagina--cuenta">
+    <div data-con-cuenta="ver tus mensajes">
+      <div data-vista="bandeja" hidden>
+        <h1>Mensajes</h1>
+        <ul class="filas" id="lista-conversaciones"></ul>
+        <a class="enlace" href="#bloqueados">Personas bloqueadas</a>
+      </div>
+
+      <div data-vista="conversacion" hidden>
+        <a class="volver" href="#bandeja"><span data-icono="arrow-left"></span>Mensajes</a>
+        <div class="conversacion__datos" id="datos-conversacion"></div>
+        <button class="enlace" id="mensajes-anteriores" type="button" hidden>Ver mensajes anteriores</button>
+        <ol class="mensajes" id="lista-mensajes" aria-live="polite" aria-label="Mensajes"></ol>
+        <p class="campo__ayuda" id="motivo-cerrada" hidden></p>
+        <form class="escribir-mensaje" id="form-mensaje">
+          <label class="solo-lector" for="texto-mensaje">Tu mensaje</label>
+          <textarea id="texto-mensaje" name="texto" rows="2" maxlength="1000" required placeholder="Escribí un mensaje"></textarea>
+          <button class="boton" type="submit">Enviar</button>
+          <p class="error-formulario" role="alert" hidden></p>
+        </form>
+        <p class="campo__ayuda">Solo ustedes ven esta conversación. No compartas claves ni datos bancarios.</p>
+      </div>
+
+      <div data-vista="bloqueados" hidden>
+        <a class="volver" href="#bandeja"><span data-icono="arrow-left"></span>Mensajes</a>
+        <h1>Personas bloqueadas</h1>
+        <p class="campo__ayuda">No pueden escribirte ni responder a tus publicaciones, y vos tampoco a ellas.</p>
+        <ul class="filas" id="lista-bloqueados"></ul>
+      </div>
+    </div>
+
+    <noscript>Para ver tus mensajes, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>
