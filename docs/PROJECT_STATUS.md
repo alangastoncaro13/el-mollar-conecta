@@ -1,15 +1,15 @@
 # Estado del proyecto
 
-Auditado el 24 de diciembre de 2026 sobre el commit `3fef818` (Etapa 9E).
+Actualizado el 24 de diciembre de 2026, después de las correcciones de seguridad de la auditoría.
 
-**En una línea:** los módulos están conectados de verdad a Supabase y publicados, pero el sitio no está listo para recibir vecinos. Faltan correcciones de seguridad, el servicio de correo y la revisión legal.
+**En una línea:** los módulos están conectados de verdad a Supabase y publicados, pero el sitio no está listo para recibir vecinos. Faltan el servicio de correo, la revisión legal y pruebas con cuentas reales.
 
 ## Sincronización
 
 | Qué | Estado |
 | --- | --- |
-| GitHub Pages y `main` | Iguales, los 100 archivos auditados |
-| Base de Supabase y `supabase/migrations` | Iguales: 10 migraciones, funciones, políticas, columnas y restricciones |
+| GitHub Pages y `main` | Se publica desde `main`. Los archivos se comparan después de cada publicación |
+| Base de Supabase y `supabase/migrations` | Iguales: 11 migraciones, funciones, políticas, columnas y restricciones |
 | Datos cargados | 3 emprendimientos, 39 categorías. Todavía sin publicaciones de vecinos |
 
 ## Funciones
@@ -24,13 +24,13 @@ Auditado el 24 de diciembre de 2026 sobre el commit `3fef818` (Etapa 9E).
 | Viajes compartidos | Funciona | Compartir gastos está deshabilitado a propósito |
 | Ayuda vecinal | Funciona | |
 | Clasificados | Funciona | |
-| Actividades | Funciona | |
+| Actividades | Funciona | En los grupos, el punto de encuentro se pasa por mensaje privado |
 | Mis publicaciones | Funciona | |
-| Cuentas y perfiles | Parcial | Sin SMTP, los vecinos no reciben el correo de confirmación |
+| Cuentas y perfiles | Parcial | El ingreso funciona. El registro está cerrado y falta el SMTP |
 | Mensajes privados | Funciona | Consulta cada 15 segundos |
 | Notificaciones | Parcial | Solo dentro del sitio. Las preferencias de correo y teléfono existen en la base, sin uso |
 | Panel de administración | Funciona | Ocho secciones |
-| Reportes y moderación | Parcial | Funciona, con correcciones pendientes |
+| Reportes y moderación | Funciona | |
 | Términos y privacidad | Parcial | Publicados. Falta revisión profesional y un correo de contacto |
 | Demostración (`?demo`) | Simulada | Ejemplos inventados, con cartel. No guarda nada |
 
@@ -38,12 +38,11 @@ Páginas externas: Drugstore El Mollar tiene la suya. Envíos El Mollar y Soluci
 
 ## Problemas abiertos
 
-Los de seguridad están en el informe privado de la auditoría, por el motivo que explica [Seguridad](SECURITY.md#riesgos-abiertos). Además:
+Los de seguridad están en [Seguridad](SECURITY.md#pendientes). Además:
 
 - Los listados leen hasta 500 publicaciones por módulo.
 - Las páginas de mensajes y de administración, sin cuenta, no tienen un título principal visible para lectores de pantalla.
 - Hay siete claves foráneas sin índice. No se nota con pocos datos.
-- Cuatro comentarios en `js/*-repositorio.js` mencionan documentos que ya no están en el repositorio.
 - Las pruebas del navegador no están guardadas en el repositorio y ninguna corre sola.
 
 ## Sin comprobar en el proyecto publicado
@@ -55,7 +54,7 @@ Los de seguridad están en el informe privado de la auditoría, por el motivo qu
 ## Pendiente de la persona responsable
 
 1. Ingresar y aceptar en **Mi perfil** la versión del 24 de diciembre de los términos.
-2. Asignarse como responsable de sus emprendimientos en el panel, después de la etapa de correcciones.
+2. Asignarse como responsable de sus emprendimientos en el panel.
 3. Elegir un servicio de correo (SMTP).
 4. Conseguir la revisión profesional de los términos y la privacidad.
 5. Definir un correo de contacto.

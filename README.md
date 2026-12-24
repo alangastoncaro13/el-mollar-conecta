@@ -2,7 +2,7 @@
 
 Plataforma digital comunitaria para los vecinos del barrio El Mollar, en Cerrillos, Salta, Argentina. Busca facilitar la colaboración entre vecinos, resolver necesidades cotidianas y dar visibilidad a los emprendimientos locales. Es gratuita y sin comisiones.
 
-El nombre es provisional y el proyecto se desarrolla por etapas. Ya funcionan con datos reales las cuentas, Viajes compartidos, Ayuda vecinal, Clasificados, Actividades, el directorio de emprendimientos, los mensajes privados, las notificaciones y el panel de administración. **Todavía no está abierto al público:** el registro está en prueba y los vecinos no reciben el correo de confirmación hasta configurar el envío.
+El nombre es provisional y el proyecto se desarrolla por etapas. Ya funcionan con datos reales las cuentas, Viajes compartidos, Ayuda vecinal, Clasificados, Actividades, el directorio de emprendimientos, los mensajes privados, las notificaciones y el panel de administración. **Todavía no está abierto al público:** el registro de vecinos está cerrado.
 
 Qué funciona hoy y qué falta: [Estado del proyecto](docs/PROJECT_STATUS.md).
 
@@ -59,7 +59,7 @@ CLAUDE.md                       Contexto, reglas y convenciones para desarrollar
 - [Estado del proyecto](docs/PROJECT_STATUS.md): qué funciona, qué falta y problemas abiertos.
 - [Hoja de ruta](docs/ROADMAP.md): etapas y prioridades.
 - [Arquitectura](docs/ARCHITECTURE.md): cómo está armado el sitio.
-- [Seguridad](docs/SECURITY.md): reglas, riesgos abiertos y qué revisar antes de publicar.
+- [Seguridad](docs/SECURITY.md): reglas, correcciones y qué revisar antes de publicar.
 - [Base de datos](docs/base-de-datos.md): diagrama, tablas, permisos y migraciones.
 - [Cuentas y seguridad](docs/cuentas-y-seguridad.md): roles, claves y configuración de Supabase.
 - [Guía de administración](docs/administracion.md): cómo usar el panel.

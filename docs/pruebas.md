@@ -31,7 +31,17 @@ El mismo día, sobre el commit `3fef818` y otra copia local creada desde cero:
 | Archivos publicados comparados con el repositorio | 100 de 100 iguales |
 | Lectura de datos privados sin cuenta, en el proyecto publicado | Rechazada |
 
-Las 153 comprobaciones no cubren todo: cada corrección tiene que sumar su caso. Ver [Seguridad](SECURITY.md#riesgos-abiertos).
+## Correcciones de seguridad
+
+El mismo día, con la migración `20261224000800`:
+
+| Prueba | Resultado |
+| --- | --- |
+| `seguridad.sql`, con 29 comprobaciones nuevas | 182 de 182 |
+| Los casos nuevos sobre la base anterior | Fallan, como tenía que ser |
+| `simultaneas.sh` | 4 de 4 |
+| Recorrido en el navegador: 21 vistas en dos tamaños, dos vecinos, una visita y la administración | 15 de 15 |
+| Base publicada comparada con la copia local | Idénticas |
 
 ## Resultado de cada punto
 

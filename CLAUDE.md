@@ -85,7 +85,7 @@ Cada tema tiene un solo lugar. Actualizalo en la misma etapa en que cambia:
 | `docs/PROJECT_STATUS.md` | Estado real y problemas abiertos |
 | `docs/ROADMAP.md` | Etapas, prioridades y pendientes |
 | `docs/ARCHITECTURE.md` | Cómo está armado el sitio |
-| `docs/SECURITY.md` | Reglas de seguridad y riesgos abiertos |
+| `docs/SECURITY.md` | Reglas de seguridad, correcciones y límites conocidos |
 | `docs/base-de-datos.md` | Tablas, permisos y migraciones |
 | `docs/cuentas-y-seguridad.md` | Cuentas, roles y configuración de Supabase |
 | `docs/administracion.md` | Uso del panel |

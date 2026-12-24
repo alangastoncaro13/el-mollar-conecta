@@ -2,7 +2,7 @@
 
 El sitio sigue en GitHub Pages. Supabase se ocupa de las cuentas, la base de datos y las imágenes. Las contraseñas las guarda Supabase Auth: este proyecto nunca las ve ni las almacena.
 
-Este documento trata de las cuentas. Los principios y los riesgos abiertos están en [Seguridad](SECURITY.md). El resto de las tablas, con el diagrama y los permisos de cada módulo, está en [Base de datos](base-de-datos.md).
+Este documento trata de las cuentas. Los principios y las correcciones están en [Seguridad](SECURITY.md). El resto de las tablas, con el diagrama y los permisos de cada módulo, está en [Base de datos](base-de-datos.md).
 
 ## Tablas
 
@@ -30,7 +30,7 @@ La lista completa está en [Base de datos](base-de-datos.md#migraciones). `supab
 - **Roles en el servidor.** `asignar_rol()` comprueba en la tabla que quien la usa sea de la administración, y siempre deja al menos una persona con ese rol. Lo que el navegador diga sobre roles se ignora.
 - **Sin listados de vecinos.** `perfiles_visibles()` pide identificadores concretos, hasta 50, y aplica las preferencias de cada persona.
 - **Credencial sin datos personales.** El apellido y el teléfono se quitan de la cuenta de Auth al registrarse, porque si no viajarían en cada credencial.
-- **Páginas.** Las que se conectan a la base tienen una política de contenido (CSP) y cargan supabase-js con versión fija y comprobación de integridad. Lo que escriben las personas se muestra siempre como texto.
+- **Páginas.** Todas tienen una política de contenido (CSP), que permite conectarse solo a este proyecto de Supabase. supabase-js se carga con versión fija y comprobación de integridad. Lo que escriben las personas se muestra siempre como texto.
 - **La interfaz no es seguridad.** `js/acceso.js` pide la cuenta para acompañar a la persona, pero cada función de la base vuelve a comprobar quién la usa, con qué permiso y dentro de qué límites.
 - **Cuentas suspendidas.** Pueden entrar, mirar y ver el motivo. No pueden publicar, responder, escribir ni cambiar su perfil, y lo que publicaron deja de mostrarse. Una suspensión con fecha termina sola.
 
@@ -92,7 +92,7 @@ La página pide la contraseña, borra las imágenes y llama a `eliminar_mi_cuent
 
 ### Correos
 
-El correo incluido en Supabase es solo para pruebas: envía dos mensajes por hora y [únicamente a quienes integran la organización del proyecto](https://supabase.com/docs/guides/auth/auth-smtp). Para que se registren los vecinos hay que cargar un servicio de correo (SMTP) en **Authentication > Emails > SMTP Settings**. Después se cambia `REGISTRO_ABIERTO` a `true` en `js/config.js`.
+El correo incluido en Supabase es solo para pruebas: envía dos mensajes por hora y [únicamente a quienes integran la organización del proyecto](https://supabase.com/docs/guides/auth/auth-smtp). Para que se registren los vecinos hay que cargar un servicio de correo (SMTP) en **Authentication > Emails > SMTP Settings**. Los demás pasos para abrir el registro, que hoy está cerrado, están en la [Guía de administración](administracion.md#abrir-el-registro-a-los-vecinos).
 
 Textos en español para las plantillas, si el panel permite editarlas:
 

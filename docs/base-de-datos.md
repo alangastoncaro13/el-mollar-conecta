@@ -117,7 +117,7 @@ Todas las tablas tienen RLS y arrancan cerradas. Hay dos formas de llegar a los 
 | Tabla | Sin cuenta | Con cuenta |
 | --- | --- | --- |
 | `comunidades`, `categorias` | Leer | Leer |
-| `comunicados` | Leer los vigentes | Leer los vigentes |
+| `comunicados` | Leer los vigentes, sin la cuenta que los publicó | Igual |
 | `documentos_legales` | Leer | Leer |
 | `perfiles`, `datos_privados`, `preferencias_privacidad` | Nada | Leer y editar los propios, por columnas |
 | `roles_usuario`, `aceptaciones`, `suspensiones` | Nada | Leer lo propio |
@@ -202,5 +202,6 @@ Están en `supabase/migrations`, se aplican en orden y una sola vez. No se edita
 | `20261224000500_administracion` | Panel y moderación |
 | `20261224000600_imagenes` | Depósito, permisos de ejecución y eliminación de cuenta |
 | `20261224000700_datos_iniciales` | Límites, categorías y los tres emprendimientos |
+| `20261224000800_correcciones_de_seguridad` | Correcciones de la auditoría. Ver [Seguridad](SECURITY.md#correcciones-de-la-auditoría) |
 
 En Supabase figuran con el mismo nombre y otro número, que es la hora en que se aplicaron. Todas agregan: ninguna borró datos.

@@ -1,6 +1,6 @@
 # Seguridad
 
-Reglas vigentes y riesgos abiertos. El detalle de cuentas, roles y claves está en [Cuentas y seguridad](cuentas-y-seguridad.md), y el de permisos por tabla, en [Base de datos](base-de-datos.md#quién-puede-hacer-qué).
+Reglas vigentes, correcciones y límites conocidos. El detalle de cuentas, roles y claves está en [Cuentas y seguridad](cuentas-y-seguridad.md), y el de permisos por tabla, en [Base de datos](base-de-datos.md#quién-puede-hacer-qué).
 
 Última revisión: 24 de diciembre de 2026.
 
@@ -30,11 +30,33 @@ Reglas vigentes y riesgos abiertos. El detalle de cuentas, roles y claves está 
 
 En la auditoría no se encontraron secretos, ni en los archivos ni en la historia.
 
-## Riesgos abiertos
+## Correcciones de la auditoría
 
-El detalle de las fallas sin corregir **no se publica acá**, porque el repositorio es público. Está en el informe privado de la auditoría, que tiene la persona responsable. Cada una se documenta en este archivo cuando está corregida.
+Aplicadas el 24 de diciembre de 2026 con la migración `20261224000800_correcciones_de_seguridad`. Cada una tiene su caso en `supabase/pruebas/seguridad.sql`.
 
-La auditoría encontró fallas en permisos, moderación, límites de uso y privacidad. **Tienen que corregirse antes de sumar vecinos.**
+| Regla | Cómo quedó |
+| --- | --- |
+| Consultas a emprendimientos | Las recibe solo quien es responsable hoy. Al dejar de serlo pierde el acceso, y quien se suma ve las anteriores |
+| Conflictos de interés | Nadie modera sus publicaciones, decide sobre su emprendimiento ni atiende reportes sobre lo suyo. La excepción es la única persona de la administración: puede, y queda registrado |
+| Alcance de la moderación | Quien modera no toma medidas sobre publicaciones de la administración ni de otros moderadores |
+| Identidad de quien reporta | Quien modera no ve los reportes sobre lo suyo |
+| Grupos de interés | No muestran un punto de encuentro exacto. Se pasa por mensaje privado |
+| Términos | Sin aceptar la versión vigente no se publica, no se responde y no se escribe |
+| Solicitudes | No se acepta a una cuenta suspendida ni en algo vencido |
+| Cambios y avisos | Hasta 40 ediciones por persona y por día. Un aviso igual a otro sin leer no se repite |
+| Clasificados | Reactivar uno renueva su fecha solo si ya había vencido |
+| Fotos de perfil | Hasta cinco archivos por persona |
+| Comunicados | No muestran qué cuenta los publicó |
+| Registro | Cerrado en Supabase y en la página |
+| Páginas | La CSP permite conectarse solo a este proyecto de Supabase, y ahora también la tienen los términos y la privacidad |
+
+## Pendientes
+
+- **Quitar a un participante.** Quien organiza todavía no puede sacar a alguien ya aceptado. Puede bloquearlo, que le impide escribir.
+- **Direcciones web en los textos.** Se permiten, sin convertirse en enlaces. Falta decidir si se bloquean.
+- **Contraseñas filtradas.** La comprobación de Supabase está en los planes pagos.
+
+Si aparece una falla sin corregir, **no se detalla acá**: el repositorio es público. Se documenta cuando está resuelta.
 
 ### Límites conocidos y documentados
 

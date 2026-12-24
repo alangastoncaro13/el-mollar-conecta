@@ -31,7 +31,7 @@ El panel está en `admin.html`. Se llega desde **Mi perfil** y solo funciona con
 
 Los ocho motivos son información engañosa, spam, contenido inapropiado, posible estafa, acoso, datos personales, artículos prohibidos y otro.
 
-Si el reporte es sobre una conversación, los mensajes no se ven de entrada. Hay que escribir para qué se necesitan, y eso queda registrado. Nadie puede revisar un reporte del que forma parte.
+Si el reporte es sobre una conversación, los mensajes no se ven de entrada. Hay que escribir para qué se necesitan, y eso queda registrado. Nadie puede atender un reporte que envió o que es sobre lo suyo.
 
 ## Comunicados
 
@@ -45,7 +45,8 @@ Un correo confirmado no prueba quién es alguien ni dónde vive. La marca de res
 
 - La moderación recibe permisos de a uno: ver reportes, ocultar publicaciones, suspender cuentas y revisar emprendimientos.
 - Solo la administración asigna roles. Siempre tiene que quedar al menos una persona con ese rol.
-- Quien modera no puede tomar medidas sobre la administración ni sobre otras personas que moderan.
+- Quien modera no puede tomar medidas sobre la administración ni sobre otras personas que moderan, tampoco sobre sus publicaciones.
+- Nadie decide sobre lo propio: ni sus publicaciones, ni su emprendimiento, ni un reporte sobre ellos. Mientras haya una sola persona en la administración, ella sí puede con sus publicaciones y emprendimientos, y queda registrado.
 - Conviene que haya una segunda persona de confianza en la administración: si perdés el acceso a tu cuenta, puede devolvértelo.
 
 ## Mantenimiento
@@ -57,9 +58,10 @@ Un correo confirmado no prueba quién es alguien ni dónde vive. La marca de res
 
 ## Abrir el registro a los vecinos
 
-Hoy está en prueba. Para abrirlo hace falta:
+Hoy está cerrado: Supabase no acepta cuentas nuevas y la página lo avisa. Quienes ya tienen cuenta ingresan igual. Para abrirlo hace falta:
 
 1. configurar un servicio de correo, como explica [Cuentas y seguridad](cuentas-y-seguridad.md);
 2. que un profesional revise los términos y la política de privacidad;
 3. publicar un correo de contacto;
-4. cambiar `REGISTRO_ABIERTO` a `true` en `js/config.js`.
+4. activar **Allow new users to sign up** en Supabase, en **Authentication > Sign In / Providers**;
+5. cambiar `REGISTRO_ABIERTO` a `true` en `js/config.js`.
