@@ -1,8 +1,7 @@
 // Arma ayuda.html: vistas, filtros, formulario y coordinación.
 //
-// Las vistas comparten una sola página para que las pruebas sigan en memoria al
-// pasar de una a otra: #publicar/necesita, #publicar/ofrece, #condiciones y
-// #publicacion/id.
+// Las vistas comparten una sola página: #publicar/necesita, #publicar/ofrece,
+// #editar/id, #condiciones y #publicacion/id.
 
 const filtrosAyuda = document.getElementById("filtros-ayuda");
 const formularioAyuda = document.getElementById("formulario-ayuda");
@@ -10,11 +9,14 @@ const detalleAyuda = document.getElementById("detalle-ayuda");
 const TITULOS_AYUDA = {
   lista: "Ayuda vecinal",
   publicar: "Publicar en Ayuda vecinal",
+  editar: "Editar publicación",
   condiciones: "Condiciones de uso",
   publicacion: "Detalle de la publicación",
 };
 let idAbierto = null;
-let imagenElegida = "";
+let idEnEdicion = "";
+let fotosElegidas = [];
+let fotosAnteriores = [];
 
 document.querySelectorAll("[data-icono]").forEach((lugar) => { lugar.innerHTML = Icono(lugar.dataset.icono); });
 mostrar("campos-ayuda", CamposAyuda());
@@ -34,95 +36,121 @@ async function mostrarListado() {
   const visibles = filtrarAyuda(await RepositorioAyuda.listar(), filtros);
 
   mostrar("lista-ayuda", visibles.length ? visibles.map(TarjetaAyuda).join("") : SinAyuda(hayFiltros));
+  mostrarPorPartes(document.getElementById("lista-ayuda"));
   document.getElementById("cantidad-ayuda").textContent = plural(visibles.length, "publicación", "publicaciones");
   document.getElementById("limpiar-ayuda").hidden = !hayFiltros;
 }
 
-filtrosAyuda.addEventListener("change", mostrarListado);
+filtrosAyuda.addEventListener("change", () => intentar(mostrarListado));
 filtrosAyuda.addEventListener("submit", (evento) => evento.preventDefault());
 
 document.addEventListener("click", (evento) => {
   if (!evento.target.closest("[data-limpiar-ayuda]")) return;
   filtrosAyuda.reset();
-  mostrarListado();
+  intentar(mostrarListado);
   document.getElementById("filtro-categoria").focus();
 });
 
 // Formulario
 
-function mostrarVistaPrevia() {
-  const archivo = formularioAyuda.elements.imagen.files[0];
-  imagenElegida = archivo && !errorDeImagen(archivo) ? URL.createObjectURL(archivo) : "";
-  vistaPrevia.hidden = !archivo;
-  const imagen = vistaPrevia.querySelector("img");
-  imagen.hidden = !imagenElegida;
-  imagen.src = imagenElegida;
+function mostrarFoto(mensaje = "") {
+  const [foto] = fotosElegidas;
+  vistaPrevia.hidden = !foto;
+  if (foto) vistaPrevia.querySelector("img").src = foto.src;
+  document.getElementById("mensaje-imagen").textContent = mensaje;
+}
+
+function mostrarError(mensaje) {
+  const error = formularioAyuda.querySelector(".error-formulario");
+  error.textContent = mensaje;
+  error.hidden = !mensaje;
 }
 
 function reiniciarFormulario() {
   formularioAyuda.reset();
-  mostrarVistaPrevia();
-  actualizarCondicionales(formularioAyuda);
+  idEnEdicion = "";
+  fotosElegidas = [];
+  fotosAnteriores = [];
+  mostrarFoto();
+  mostrarError("");
 }
 
 formularioAyuda.addEventListener("input", () => {
   [...formularioAyuda.elements].forEach((control) => control.setCustomValidity?.(""));
+  mostrarError("");
   actualizarCondicionales(formularioAyuda);
 });
-formularioAyuda.elements.imagen.addEventListener("change", mostrarVistaPrevia);
-formularioAyuda.querySelector("[data-quitar-imagen]").addEventListener("click", () => {
-  const { imagen } = formularioAyuda.elements;
-  imagen.value = "";
-  imagen.setCustomValidity("");
-  mostrarVistaPrevia();
-  imagen.focus();
+formularioAyuda.elements.imagen.addEventListener("change", ({ target }) => {
+  const [archivo] = target.files;
+  const mensaje = errorDeImagen(archivo);
+  if (archivo && !mensaje) fotosElegidas = [{ archivo, src: URL.createObjectURL(archivo) }];
+  target.value = "";
+  mostrarFoto(mensaje);
 });
-formularioAyuda.addEventListener("submit", async (evento) => {
+formularioAyuda.querySelector("[data-quitar-imagen]").addEventListener("click", () => {
+  fotosElegidas = [];
+  mostrarFoto();
+  formularioAyuda.elements.imagen.focus();
+});
+formularioAyuda.addEventListener("submit", (evento) => {
   evento.preventDefault();
   if (!validarAyuda(formularioAyuda)) return;
-  const { id } = await RepositorioAyuda.publicar(leerAyuda(formularioAyuda, imagenElegida));
-  reiniciarFormulario();
-  location.hash = `publicacion/${id}`;
+  ocupar(document.getElementById("enviar-ayuda"), async () => {
+    const edicion = idEnEdicion;
+    const id = await RepositorioAyuda.publicar(leerAyuda(formularioAyuda, fotosElegidas), { id: edicion || null, anteriores: fotosAnteriores });
+    reiniciarFormulario();
+    location.hash = `publicacion/${id}`;
+    mostrarAviso(edicion ? "Guardamos los cambios" : "Ya está publicado");
+  }, formularioAyuda);
 });
+
+// Al volver de las condiciones, lo escrito sigue en el formulario.
+async function prepararFormulario(id) {
+  if (id !== idEnEdicion) {
+    reiniciarFormulario();
+    const publicacion = id && await RepositorioAyuda.obtener(id);
+    if (publicacion?.propia) {
+      idEnEdicion = id;
+      fotosElegidas = publicacion.fotos;
+      fotosAnteriores = publicacion.fotos.map(({ ruta }) => ruta);
+      completarAyuda(formularioAyuda, publicacion);
+      mostrarFoto();
+    }
+  }
+  document.getElementById("titulo-formulario").textContent = idEnEdicion ? "Editar publicación" : "Nueva publicación";
+  document.getElementById("enviar-ayuda").textContent = idEnEdicion ? "Guardar cambios" : "Publicar";
+}
 
 // Detalle y coordinación
 
 async function mostrarDetalle() {
   const publicacion = await RepositorioAyuda.obtener(idAbierto);
-  detalleAyuda.innerHTML = publicacion
-    ? DetalleAyuda(publicacion)
-    : `<div class="sin-resultados"><h1>No encontramos esta publicación</h1>
-       <p>Las publicaciones de prueba se borran al recargar la página.</p>
-       <a class="boton" href="#lista">Ver las publicaciones</a></div>`;
+  detalleAyuda.innerHTML = publicacion ? DetalleAyuda(publicacion) : PublicacionNoEncontrada("#lista", "Ver las publicaciones");
+  return publicacion;
 }
 
 const ACCIONES_AYUDA = {
-  async responder() {
-    const { propia, respuestas } = await RepositorioAyuda.obtener(idAbierto);
-    await RepositorioAyuda.responder(idAbierto, { nombre: propia ? `Vecino de ejemplo ${respuestas.length + 1}` : "Vos" });
-  },
-  aceptar: (respuesta) => RepositorioAyuda.aceptar(idAbierto, respuesta),
-  rechazar: (respuesta) => RepositorioAyuda.rechazar(idAbierto, respuesta),
-  "cancelar-respuesta": (respuesta) => RepositorioAyuda.cancelarRespuesta(idAbierto, respuesta),
+  responder: () => RepositorioAyuda.responder(idAbierto),
+  aceptar: (respuesta) => RepositorioAyuda.aceptar(respuesta),
+  rechazar: (respuesta) => RepositorioAyuda.rechazar(respuesta),
+  "cancelar-solicitud": (respuesta) => RepositorioAyuda.cancelarRespuesta(respuesta),
   resolver: () => RepositorioAyuda.cerrar(idAbierto, "resuelto"),
   cancelar: () => RepositorioAyuda.cerrar(idAbierto, "cancelado"),
 };
 
 // Hace el cambio, vuelve a dibujar el detalle y anuncia el estado nuevo.
-detalleAyuda.addEventListener("click", async (evento) => {
+detalleAyuda.addEventListener("click", (evento) => {
   const boton = evento.target.closest("[data-flujo]");
   if (!boton) return;
-  const anuncio = document.getElementById("anuncio-ayuda");
-  try {
+  ocupar(boton, async () => {
     await ACCIONES_AYUDA[boton.dataset.flujo](boton.dataset.solicitud);
-    await mostrarDetalle();
-    anuncio.textContent = `Estado: ${ESTADOS_AYUDA[estadoDeAyuda(await RepositorioAyuda.obtener(idAbierto))].nombre}`;
+    const publicacion = await mostrarDetalle();
+    mostrarAviso(`Listo. Estado: ${ESTADOS_AYUDA[estadoDeAyuda(publicacion)].nombre}`);
     const titulo = document.getElementById("titulo-coordinacion");
+    if (!titulo) return;
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll: true });
-  } catch (error) {
-    anuncio.textContent = error.message;
-  }
+  });
 });
 
 // Vistas
@@ -132,21 +160,23 @@ async function mostrarVista(alNavegar) {
   const vista = Object.hasOwn(TITULOS_AYUDA, pedida) ? pedida : "lista";
 
   if (vista === "lista") await mostrarListado();
-  if (vista === "publicar") {
+  const seccion = vista === "editar" ? "publicar" : vista;
+  if (idEnEdicion && !["editar", "publicar", "condiciones"].includes(vista)) reiniciarFormulario();
+  if (seccion === "publicar") {
+    await prepararFormulario(vista === "editar" ? decodeURIComponent(dato) : "");
     if (Object.hasOwn(TIPOS_AYUDA, dato)) formularioAyuda.elements.tipo.value = dato;
     actualizarCondicionales(formularioAyuda);
   }
   if (vista === "publicacion") {
     idAbierto = decodeURIComponent(dato);
-    document.getElementById("anuncio-ayuda").textContent = "";
     await mostrarDetalle();
   }
 
-  document.querySelectorAll("[data-vista]").forEach((seccion) => { seccion.hidden = seccion.dataset.vista !== vista; });
+  document.querySelectorAll("[data-vista]").forEach((bloque) => { bloque.hidden = bloque.dataset.vista !== seccion; });
   document.title = `${TITULOS_AYUDA[vista]} | El Mollar Conecta`;
 
   if (alNavegar) {
-    const titulo = document.querySelector(`[data-vista="${vista}"] h1`);
+    const titulo = document.querySelector(`[data-vista="${seccion}"] h1`);
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -162,6 +192,6 @@ document.getElementById("volver-condiciones").addEventListener("click", (evento)
 });
 window.addEventListener("hashchange", () => {
   vinoDeOtraVista = true;
-  mostrarVista(true);
+  intentar(() => mostrarVista(true));
 });
-mostrarVista(false);
+intentar(() => mostrarVista(false));

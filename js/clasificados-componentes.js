@@ -1,17 +1,6 @@
 // Componentes de Clasificados. Reciben datos y devuelven HTML.
 // Usan texto() e Icono() de components.js, las piezas de comunidad.js y
-// Campo() y BloqueFicha() de componentes-directorio.js.
-
-const MOTIVOS_REPORTE_CLASIFICADO = [
-  "Producto ilegal, robado o peligroso",
-  "Producto falsificado",
-  "Armas, medicamentos o animales",
-  "Posible estafa",
-  "Actividad comercial abusiva",
-  "Publicación repetida o spam",
-  "Datos personales a la vista",
-  "Otro",
-];
+// coordinacion.js, y Campo() y BloqueFicha() de componentes-directorio.js.
 
 function enlaceClasificado({ id }) {
   return `#publicacion/${encodeURIComponent(id)}`;
@@ -59,9 +48,9 @@ function TarjetaClasificado(clasificado) {
       <h3><a href="${enlaceClasificado(clasificado)}">${texto(titulo)}</a></h3>
       ${tieneCondicion(condicion) ? `<p>${CONDICIONES_PRODUCTO[condicion]}</p>` : ""}
       <p>${texto(zona)}</p>
-      <p class="clasificado__pie"><span>${fechaBreve(publicada)}</span><span class="viaje__demo">${propia ? "Tu prueba" : "Ejemplo"}</span></p>
+      <p class="clasificado__pie"><span>${fechaBreve(publicada)}</span><span class="viaje__demo">${ES_DEMO ? "Ejemplo" : (propia ? "Tuyo" : "")}</span></p>
     </div>
-    ${BotonGuardar(clasificado)}
+    ${propia ? "" : BotonGuardar(clasificado)}
   </li>`;
 }
 
@@ -94,7 +83,7 @@ function Galeria(clasificado) {
   return `<div class="galeria">
     <figure class="galeria__principal">
       <img id="foto-principal" src="${texto(direccionFoto(fotos[0], 1000, 1000))}" alt="Foto 1 de ${fotos.length}: ${texto(titulo)}">
-      <figcaption id="credito-foto">${CreditoFoto(fotos[0])}</figcaption>
+      ${ES_DEMO ? `<figcaption id="credito-foto">${CreditoFoto(fotos[0])}</figcaption>` : ""}
     </figure>
     ${fotos.length > 1 ? `<div class="galeria__miniaturas" role="group" aria-label="Fotografías">${fotos.map((foto, i) => `
       <button type="button" data-foto="${i}" aria-pressed="${i === 0}" aria-label="Ver foto ${i + 1}"><img src="${texto(direccionFoto(foto, 160, 160))}" alt=""></button>`).join("")}</div>` : ""}
@@ -108,18 +97,6 @@ function Caracteristicas({ categoria, condicion, detalles }) {
     .filter((campo) => detalles[campo])
     .forEach((campo) => filas.push([CAMPOS_CLASIFICADO[campo].etiqueta, detalles[campo]]));
   return `<dl class="caracteristicas">${filas.map(([nombre, valor]) => `<div><dt>${nombre}</dt><dd>${texto(valor)}</dd></div>`).join("")}</dl>`;
-}
-
-// El mensaje se podrá enviar cuando haya cuentas. Hoy no se simula el envío.
-function Contactar({ nombre }) {
-  return `<details class="contactar">
-    <summary class="boton boton--grande">${Icono("message-circle")}Contactar</summary>
-    <div class="contactar__contenido">
-      <p class="nota">${Icono("lock")}<span><strong>Todavía no está habilitado.</strong> Más adelante, tu consulta le va a llegar a ${texto(nombre)} en privado, sin mostrar el teléfono de nadie.</span></p>
-      ${Campo({ id: "mensaje-contacto", etiqueta: "Tu consulta", control: '<textarea id="mensaje-contacto" rows="2" disabled placeholder="Hola, ¿sigue disponible?"></textarea>' })}
-      <button class="boton" type="button" disabled>Envío todavía no habilitado</button>
-    </div>
-  </details>`;
 }
 
 function AyudaTraslado({ categoria, tipo }) {
@@ -160,23 +137,19 @@ function Administrar(clasificado) {
       ${CampoImporte({ id: "precio-rapido", nombre: "precio", etiqueta: tipo === "busco" ? "Presupuesto máximo" : "Precio", precio, moneda, obligatorio: true })}
       <button class="boton boton--secundario" type="submit">Actualizar precio</button>
     </form>`}
-    <details class="eliminar">
-      <summary>${Icono("trash-2")}Eliminar</summary>
-      <p>Se borra la publicación con sus fotos. No se puede deshacer.</p>
-      ${BotonFlujo("eliminar", "Sí, eliminar")}
-    </details>
+    ${GestionPropia(clasificado)}
   </section>`;
 }
 
 function DetalleClasificado(clasificado) {
-  const { titulo, tipo, nombre, publicada, descripcion, aCambio, zona, entregas, negociable, propia, enAyuda } = clasificado;
+  const { titulo, tipo, nombre, publicada, descripcion, aCambio, zona, entregas, negociable, propia } = clasificado;
   const reglas = TIPOS_CLASIFICADO[tipo];
   const estado = estadoDeClasificado(clasificado);
   return `
     <div class="detalle-clasificado">
       ${Galeria(clasificado)}
       <article class="detalle-clasificado__datos">
-        <div class="viaje__encabezado">${EtiquetaDemo({ propia })}${BotonGuardar(clasificado)}</div>
+        <div class="viaje__encabezado">${EtiquetaPublicacion(clasificado)}${propia ? "" : BotonGuardar(clasificado)}</div>
         <p class="detalle-clasificado__estados">${Estado(reglas)}${estado === "activo" ? "" : Estado(ESTADOS_CLASIFICADO[estado])}</p>
         <h1>${texto(titulo)}</h1>
         <p class="detalle-clasificado__precio">${precioLegible(clasificado)}${negociable ? " <span>Negociable</span>" : ""}</p>
@@ -186,11 +159,14 @@ function DetalleClasificado(clasificado) {
           ${Dato("map-pin", `${texto(zona)} <span class="campo__ayuda">(aproximada)</span>`)}
           ${Dato("arrow-left-right", aCambio && `A cambio de: ${texto(aCambio)}`)}
           ${Dato("package", entregas.map((entrega) => ENTREGAS[entrega]).join(" · "))}
-          ${Dato("handshake", enAyuda && "También como donación en Ayuda vecinal, sin duplicarla (próximamente)")}
         </ul>
+        ${AvisosPropios(clasificado)}
         ${propia ? Administrar(clasificado) : ""}
-        ${!propia && esVisible(clasificado) ? Contactar(clasificado) : ""}
-        <button class="boton boton--secundario" type="button" data-compartir>${Icono("share-2")}Compartir</button>
+        ${!propia && esVisible(clasificado) ? Escribir({
+    id: "mensaje-contacto", etiqueta: "Contactar", principal: true, destino: { publicacion: clasificado.id },
+    ayuda: `Le llega en privado a ${texto(nombre)}. No se muestra el teléfono ni el correo de nadie.`,
+  }) : ""}
+        ${BotonCompartir()}
       </article>
     </div>
     <div class="detalle-clasificado__resto">
@@ -202,6 +178,6 @@ function DetalleClasificado(clasificado) {
         <span><strong>Mirá el producto antes de pagar</strong>El Mollar Conecta no cobra, no interviene ni garantiza las operaciones. Ver consejos para evitar estafas.</span>
         ${Icono("chevron-right")}
       </a>
-      ${propia ? "" : Reporte(MOTIVOS_REPORTE_CLASIFICADO)}
+      ${propia ? "" : Reporte({ publicacion: clasificado.id })}
     </div>`;
 }

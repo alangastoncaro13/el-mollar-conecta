@@ -19,16 +19,20 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/directorio.css">
   <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/panel.css">
   <link rel="stylesheet" href="css/cuenta.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/components.js" defer></script>
   <script src="js/componentes-directorio.js" defer></script>
   <script src="js/comun.js" defer></script>
   <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
   <script src="js/cuenta-servicio.js" defer></script>
   <script src="js/cuenta-formularios.js" defer></script>
   <script src="js/perfil-componentes.js" defer></script>
@@ -43,6 +47,7 @@
 
   <main class="pagina pagina--cuenta">
     <p class="cargando" id="cargando" role="status">Un momento…</p>
+    <div id="suspension"></div>
     <div id="documentos-nuevos"></div>
 
     <section data-vista="resumen" hidden>
@@ -52,9 +57,11 @@
       <button class="boton boton--secundario cuenta__salir" type="button" data-salir="local"><span data-icono="log-out"></span>Cerrar sesión</button>
     </section>
 
-    <section data-vista="seccion" hidden>
+    <section data-vista="emprendimientos" hidden>
       <a class="volver" href="#resumen"><span data-icono="arrow-left"></span>Mi perfil</a>
-      <div id="seccion-pendiente"></div>
+      <h1>Mis emprendimientos</h1>
+      <ul class="lista-admin" id="mis-emprendimientos"></ul>
+      <a class="boton boton--grande" href="publicar-emprendimiento.html"><span data-icono="plus"></span>Sumar un emprendimiento</a>
     </section>
 
     <section data-vista="editar" hidden>
@@ -114,7 +121,7 @@
 
       <section class="ficha__bloque">
         <h2>Eliminar mi cuenta</h2>
-        <p>Se borran la cuenta, el perfil, la foto, los datos privados y las aceptaciones. No se puede deshacer.</p>
+        <p>Se borran la cuenta, el perfil, tus publicaciones, imágenes, solicitudes y mensajes. Los emprendimientos que administrás solo vos salen del directorio. No se puede deshacer.</p>
         <details class="eliminar">
           <summary>Quiero eliminar mi cuenta</summary>
           <form class="formulario" id="form-eliminar">

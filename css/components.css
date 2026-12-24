@@ -586,3 +586,92 @@
     bottom: 2rem;
   }
 }
+
+/* Lo que falta leer */
+
+.contador {
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3125rem;
+  border-radius: 1rem;
+  background: #a13d2b;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.contador[hidden] {
+  display: none;
+}
+
+.boton-icono,
+.navegacion__icono {
+  position: relative;
+}
+
+.boton-icono .contador,
+.navegacion__icono .contador {
+  position: absolute;
+  top: -0.125rem;
+  right: -0.125rem;
+}
+
+/* Franja de la demostración */
+
+.cartel-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-principal-oscuro);
+  color: #fff;
+}
+
+.cartel-demo a {
+  color: inherit;
+}
+
+/* Comunicados de la administración */
+
+.comunicados {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.comunicado {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.125rem;
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  overflow-wrap: anywhere;
+  scroll-margin-top: calc(var(--alto-encabezado) + 1rem);
+}
+
+.comunicado__tipo {
+  color: var(--color-principal);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.comunicado__cuerpo {
+  white-space: pre-line;
+}
+
+.comunicado small {
+  color: var(--color-texto-suave);
+  font-size: 0.8125rem;
+}
+
+.ver-mas {
+  margin: 1.25rem auto;
+}

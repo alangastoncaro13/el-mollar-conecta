@@ -41,6 +41,7 @@ function CamposAyuda() {
     ${Campo({ id: "ayuda-zona", etiqueta: "Zona aproximada", ayuda: "Por ejemplo, cerca de la plaza. Sin la dirección exacta.", control: '<input id="ayuda-zona" name="zona" maxlength="50" required data-publico aria-describedby="ayuda-zona-ayuda">' })}
     <div>
       ${Campo({ id: "ayuda-imagen", etiqueta: "Imagen", opcional: true, ayuda: "JPG, PNG o WebP, hasta 5 MB. Que no se vean personas, patentes ni direcciones.", control: `<input id="ayuda-imagen" name="imagen" type="file" accept="${TIPOS_IMAGEN.join(",")}" aria-describedby="ayuda-imagen-ayuda">` })}
+      <p class="campo__ayuda" id="mensaje-imagen" role="status"></p>
       <div class="vista-previa" id="vista-previa" hidden>
         <img alt="Vista previa de la imagen elegida">
         <button class="enlace" type="button" data-quitar-imagen>Quitar imagen</button>
@@ -50,8 +51,8 @@ function CamposAyuda() {
     ${Casilla({ nombre: "condiciones", etiqueta: 'Leí las <a class="enlace" href="#condiciones">condiciones de uso</a>. Es una colaboración voluntaria, sin pagos.', requerida: true })}`;
 }
 
-// imagen: dirección local de la vista previa, o "".
-function leerAyuda(formulario, imagen) {
+// fotos: lista vacía o con la imagen elegida.
+function leerAyuda(formulario, fotos) {
   const datos = new FormData(formulario);
   const leer = (nombre) => (datos.get(nombre) || "").trim();
   const detalles = Object.fromEntries(Object.keys(CAMPOS_AYUDA)
@@ -66,8 +67,21 @@ function leerAyuda(formulario, imagen) {
     zona: leer("zona"),
     observaciones: leer("observaciones"),
     detalles,
-    imagen,
+    fotos,
   };
+}
+
+// Pasa una publicación existente al formulario para editarla.
+function completarAyuda(formulario, publicacion) {
+  const { elements } = formulario;
+  ["tipo", "categoria", "titulo", "descripcion", "zona", "observaciones"].forEach((campo) => { elements[campo].value = publicacion[campo]; });
+  const fecha = document.getElementById(`ayuda-fecha-${publicacion.categoria}`);
+  if (fecha) {
+    if (fecha.min && publicacion.fecha && publicacion.fecha < fecha.min) fecha.min = publicacion.fecha;
+    fecha.value = publicacion.fecha;
+  }
+  Object.keys(CAMPOS_AYUDA).forEach((campo) => { elements[campo].value = publicacion.detalles[campo] || ""; });
+  elements.condiciones.checked = true;
 }
 
 // Suma las reglas que el navegador no conoce. Devuelve true si está todo bien;
@@ -78,9 +92,8 @@ function validarAyuda(formulario) {
     control.setCustomValidity(vacio ? "Completá este campo." : datoNoPermitido(control.value));
   });
 
-  const { imagen, devolucion } = formulario.elements;
-  const { fecha } = leerAyuda(formulario, "");
-  imagen.setCustomValidity(errorDeImagen(imagen.files[0]));
+  const { devolucion } = formulario.elements;
+  const { fecha } = leerAyuda(formulario, []);
   devolucion.setCustomValidity(devolucion.value && devolucion.value < fecha ? "La devolución tiene que ser después del préstamo." : "");
   return formulario.reportValidity();
 }

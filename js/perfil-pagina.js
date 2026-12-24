@@ -2,7 +2,7 @@
 
 const TITULOS_PERFIL = {
   resumen: "Mi perfil",
-  seccion: "Mi perfil",
+  emprendimientos: "Mis emprendimientos",
   editar: "Editar mis datos",
   privacidad: "Privacidad y seguridad",
   completar: "Completá tu registro",
@@ -21,6 +21,10 @@ function salirA(direccion) {
 async function actualizar() {
   perfil = await Cuenta.perfil();
   if (!perfil) return;
+  const suspension = await Conexion.pedir(Conexion.tabla("suspensiones").select("motivo, hasta").maybeSingle());
+  mostrar("suspension", suspension ? Suspension(suspension) : "");
+  mostrar("panel", Panel(perfil.rol.rol));
+  actualizarContadores();
   mostrar("tarjeta-perfil", TarjetaPerfil(perfil, Boolean(usuario.email_confirmed_at)));
   mostrar("foto-actual", FotoPerfil(perfil));
   mostrar("campos-perfil", CamposPerfil(perfil));
@@ -59,11 +63,17 @@ async function mostrarVista(alNavegar) {
     mostrarSeccion("completar", alNavegar);
     return;
   }
-  const [pedida, dato] = location.hash.slice(1).split("/");
-  const pendiente = pedida === "seccion" && buscarPendiente(dato);
-  const vista = pendiente || ["editar", "privacidad"].includes(pedida) ? pedida : "resumen";
-  if (pendiente) mostrar("seccion-pendiente", SeccionPendiente(pendiente));
+  const pedida = location.hash.slice(1);
+  const vista = ["emprendimientos", "editar", "privacidad"].includes(pedida) ? pedida : "resumen";
   mostrarSeccion(vista, alNavegar);
+  if (vista === "emprendimientos") {
+    try {
+      const emprendimientos = await Conexion.llamar("mis_emprendimientos");
+      mostrar("mis-emprendimientos", emprendimientos.map(MiEmprendimiento).join("") || "<li>Todavía no administrás ninguno.</li>");
+    } catch (error) {
+      mostrar("mis-emprendimientos", `<li>${texto(error.message)}</li>`);
+    }
+  }
   if (vista === "privacidad") {
     try {
       await mostrarVistasDeOtros();
@@ -116,7 +126,7 @@ alEnviar("form-contrasena", async (datos, formulario) => {
 
 alEnviar("form-eliminar", async (datos) => {
   await Cuenta.eliminar(usuario.id, usuario.email, datos.get("actual"));
-  document.getElementById("motivo-no-disponible").textContent = "Borramos tu cuenta, tu perfil, tu foto y tus datos privados.";
+  document.getElementById("motivo-no-disponible").textContent = "Borramos tu cuenta, tu perfil, tus datos privados y todo lo que publicaste.";
   document.querySelector('[data-vista="no-disponible"] h1').textContent = "Eliminamos tu cuenta";
   mostrar("encabezado", Encabezado());
   mostrarSeccion("no-disponible", true);
@@ -202,7 +212,6 @@ async function iniciar() {
       salirA(enlaceCuenta("ingresar", direccionActual()));
       return;
     }
-    mostrar("panel", Panel());
     mostrar("campos-completar", CamposNombre("completar") + CampoZona("completar-zona") + CasillasRegistro());
     mostrar("campos-contrasena", CampoContrasena({ id: "contrasena-actual", nombre: "actual", etiqueta: "Contraseña actual" })
       + CampoContrasena({ id: "contrasena-nueva", etiqueta: "Contraseña nueva", nueva: true }));

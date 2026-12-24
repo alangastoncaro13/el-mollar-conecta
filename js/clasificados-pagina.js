@@ -1,8 +1,7 @@
 // Arma clasificados.html: vistas, filtros, formulario, detalle y gestión.
 //
-// Las vistas comparten una sola página para que las pruebas sigan en memoria al
-// pasar de una a otra: #publicar, #editar/id, #publicacion/id, #guardados,
-// #mis-clasificados y #condiciones.
+// Las vistas comparten una sola página: #publicar, #editar/id, #publicacion/id,
+// #guardados, #mis-clasificados y #condiciones.
 
 const filtrosClasificados = document.getElementById("filtros-clasificados");
 const formularioClasificado = document.getElementById("formulario-clasificado");
@@ -19,6 +18,8 @@ const TITULOS_CLASIFICADOS = {
 let idAbierto = null;
 let idEnEdicion = "";
 let fotosElegidas = [];
+let fotosAnteriores = [];
+let clasificadoAbierto = null;
 
 document.querySelectorAll("[data-icono]").forEach((lugar) => { lugar.innerHTML = Icono(lugar.dataset.icono); });
 mostrar("campos-clasificado", CamposClasificado());
@@ -47,7 +48,10 @@ async function mostrarListado() {
 
   mostrar("lista-clasificados", visibles.length
     ? visibles.map(TarjetaClasificado).join("")
-    : SinClasificados("No encontramos publicaciones con esa búsqueda.", '<button class="boton boton--secundario" type="button" data-limpiar-clasificados>Quitar filtros</button>'));
+    : (hayFiltros
+      ? SinClasificados("No encontramos publicaciones con esa búsqueda.", '<button class="boton boton--secundario" type="button" data-limpiar-clasificados>Quitar filtros</button>')
+      : SinClasificados("Todavía no hay clasificados. El primero puede ser el tuyo.", EnlaceDemo("clasificados.html"))));
+  mostrarPorPartes(document.getElementById("lista-clasificados"));
   document.getElementById("titulo-listado").textContent = hayFiltros || orden !== "recientes" ? "Resultados" : "Publicaciones recientes";
   document.getElementById("cantidad-clasificados").textContent = plural(visibles.length, "publicación", "publicaciones");
   document.getElementById("cantidad-filtros").textContent = enPanel ? ` (${enPanel})` : "";
@@ -76,7 +80,7 @@ filtrosClasificados.addEventListener("input", ({ target }) => {
   } else if (!moneda.value && (minimo.value || maximo.value || orden.value !== "recientes")) {
     moneda.value = "ARS";
   }
-  mostrarListado();
+  intentar(mostrarListado);
 });
 filtrosClasificados.addEventListener("submit", (evento) => {
   evento.preventDefault();
@@ -86,7 +90,7 @@ filtrosClasificados.addEventListener("submit", (evento) => {
 document.addEventListener("click", (evento) => {
   if (!evento.target.closest("[data-limpiar-clasificados]")) return;
   filtrosClasificados.reset();
-  mostrarListado();
+  intentar(mostrarListado);
   document.getElementById("buscar-clasificados").focus();
 });
 
@@ -107,17 +111,19 @@ async function mostrarPropios() {
     : SinClasificados("Todavía no publicaste nada."));
 }
 
-document.addEventListener("click", async (evento) => {
+document.addEventListener("click", (evento) => {
   const boton = evento.target.closest("[data-guardar]");
   if (!boton) return;
-  const guardado = await RepositorioClasificados.alternarFavorito(boton.dataset.guardar);
-  mostrarAviso(guardado ? "Guardado hasta que recargues la página" : "Lo quitaste de guardados");
-  boton.setAttribute("aria-pressed", guardado);
-  if (boton.closest("#lista-guardados")) {
-    await mostrarGuardados();
-    document.querySelector('[data-vista="guardados"] h1').focus();
-  }
-  mostrarCantidades(await RepositorioClasificados.listar());
+  ocupar(boton, async () => {
+    const guardado = await RepositorioClasificados.alternarFavorito(boton.dataset.guardar, boton.getAttribute("aria-pressed") === "true");
+    mostrarAviso(guardado ? "Lo guardaste en favoritos" : "Lo quitaste de favoritos");
+    boton.setAttribute("aria-pressed", guardado);
+    if (boton.closest("#lista-guardados")) {
+      await mostrarGuardados();
+      document.querySelector('[data-vista="guardados"] h1').focus();
+    }
+    mostrarCantidades(await RepositorioClasificados.listar());
+  });
 });
 
 // Formulario
@@ -131,6 +137,7 @@ function reiniciarFormulario() {
   formularioClasificado.reset();
   idEnEdicion = "";
   fotosElegidas = [];
+  fotosAnteriores = [];
   mostrarFotos();
   mostrarError("");
 }
@@ -147,7 +154,7 @@ document.getElementById("clasificado-fotos").addEventListener("change", ({ targe
   const lugares = LIMITES_CLASIFICADOS.fotos - fotosElegidas.length;
   const mensajes = archivos.map(errorDeImagen).filter(Boolean);
   if (validos.length > lugares) mensajes.push(`Podés sumar hasta ${LIMITES_CLASIFICADOS.fotos} fotos. Las demás no se agregaron.`);
-  fotosElegidas.push(...validos.slice(0, lugares).map((archivo) => ({ src: URL.createObjectURL(archivo) })));
+  fotosElegidas.push(...validos.slice(0, lugares).map((archivo) => ({ archivo, src: URL.createObjectURL(archivo) })));
   target.value = "";
   mostrarFotos([...new Set(mensajes)].join(" "));
 });
@@ -168,19 +175,16 @@ formularioClasificado.addEventListener("input", () => {
   actualizarCondicionales(formularioClasificado);
 });
 
-formularioClasificado.addEventListener("submit", async (evento) => {
+formularioClasificado.addEventListener("submit", (evento) => {
   evento.preventDefault();
   if (!validarClasificado(formularioClasificado)) return;
-  const datos = leerClasificado(formularioClasificado, fotosElegidas);
-  try {
-    let id = idEnEdicion;
-    if (id) await RepositorioClasificados.editar(id, datos);
-    else ({ id } = await RepositorioClasificados.publicar(datos));
+  ocupar(document.getElementById("enviar-clasificado"), async () => {
+    const edicion = idEnEdicion;
+    const id = await RepositorioClasificados.publicar(leerClasificado(formularioClasificado, fotosElegidas), { id: edicion || null, anteriores: fotosAnteriores });
     reiniciarFormulario();
     location.hash = `publicacion/${id}`;
-  } catch (error) {
-    mostrarError(error.message);
-  }
+    mostrarAviso(edicion ? "Guardamos los cambios" : "Ya está publicado");
+  }, formularioClasificado);
 });
 
 // Al volver de las condiciones, lo escrito sigue en el formulario.
@@ -191,89 +195,61 @@ async function prepararFormulario(id) {
     if (clasificado?.propia) {
       idEnEdicion = id;
       fotosElegidas = clasificado.fotos;
+      fotosAnteriores = clasificado.fotos.map(({ ruta }) => ruta);
       completarFormulario(formularioClasificado, clasificado);
       mostrarFotos();
     }
   }
   actualizarCondicionales(formularioClasificado);
   document.getElementById("titulo-formulario").textContent = idEnEdicion ? "Editar clasificado" : "Publicar un clasificado";
-  document.getElementById("enviar-clasificado").textContent = idEnEdicion ? "Guardar cambios de prueba" : "Probar publicación";
+  document.getElementById("enviar-clasificado").textContent = idEnEdicion ? "Guardar cambios" : "Publicar";
 }
 
 // Detalle y gestión
 
 async function mostrarDetalle() {
-  const clasificado = await RepositorioClasificados.obtener(idAbierto);
-  const disponible = clasificado && (clasificado.propia || estadoDeClasificado(clasificado) !== "pausado");
-  detalleClasificado.innerHTML = disponible
-    ? DetalleClasificado(clasificado)
-    : `<div class="sin-resultados"><h1>No encontramos esta publicación</h1>
-       <p>Las publicaciones de prueba se borran al recargar la página.</p>
-       <a class="boton" href="#lista">Ver clasificados</a></div>`;
+  clasificadoAbierto = await RepositorioClasificados.obtener(idAbierto);
+  detalleClasificado.innerHTML = clasificadoAbierto
+    ? DetalleClasificado(clasificadoAbierto)
+    : PublicacionNoEncontrada("#lista", "Ver clasificados");
 }
 
-async function compartir() {
-  const { titulo, propia } = await RepositorioClasificados.obtener(idAbierto);
-  if (propia) {
-    mostrarAviso("Es una prueba: solo se ve en esta pestaña y no se puede compartir");
-    return;
-  }
-  const datos = { title: `${titulo} (ejemplo)`, text: "Publicación de ejemplo en Clasificados, El Mollar Conecta", url: location.href };
-  try {
-    if (navigator.share) {
-      await navigator.share(datos);
-    } else {
-      await navigator.clipboard.writeText(datos.url);
-      mostrarAviso("Enlace copiado");
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") mostrarAviso("No se pudo compartir. Copiá la dirección del navegador");
-  }
-}
-
-async function elegirFoto(boton) {
-  const { fotos, titulo } = await RepositorioClasificados.obtener(idAbierto);
+function elegirFoto(boton) {
+  const { fotos, titulo } = clasificadoAbierto;
   const i = Number(boton.dataset.foto);
   const principal = document.getElementById("foto-principal");
   principal.src = direccionFoto(fotos[i], 1000, 1000);
   principal.alt = `Foto ${i + 1} de ${fotos.length}: ${titulo}`;
-  mostrar("credito-foto", CreditoFoto(fotos[i]));
+  if (ES_DEMO) mostrar("credito-foto", CreditoFoto(fotos[i]));
   detalleClasificado.querySelectorAll("[data-foto]").forEach((otro) => otro.setAttribute("aria-pressed", otro === boton));
 }
 
 // Hace el cambio, vuelve a dibujar el detalle y lo anuncia.
-async function administrar(cambio, mensaje) {
-  try {
+function administrar(boton, cambio, mensaje) {
+  ocupar(boton, async () => {
     await cambio();
     await mostrarDetalle();
     mostrarAviso(mensaje);
     const titulo = document.getElementById("titulo-administrar");
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll: true });
-  } catch (error) {
-    mostrarAviso(error.message);
-  }
+  });
 }
 
-detalleClasificado.addEventListener("click", async ({ target }) => {
+detalleClasificado.addEventListener("click", ({ target }) => {
   const foto = target.closest("[data-foto]");
-  const flujo = target.closest("[data-flujo]")?.dataset.flujo;
-  if (foto) await elegirFoto(foto);
-  if (target.closest("[data-compartir]")) await compartir();
-  if (flujo === "eliminar") {
-    await RepositorioClasificados.eliminar(idAbierto);
-    location.hash = "mis-clasificados";
-    mostrarAviso("Publicación eliminada");
-  } else if (flujo) {
-    await administrar(() => RepositorioClasificados.cambiarEstado(idAbierto, flujo), `Estado: ${ESTADOS_CLASIFICADO[flujo].nombre}`);
-  }
+  const boton = target.closest("[data-flujo]");
+  if (foto) elegirFoto(foto);
+  if (!boton) return;
+  const { flujo } = boton.dataset;
+  administrar(boton, () => RepositorioClasificados.cambiarEstado(idAbierto, flujo), `Estado: ${ESTADOS_CLASIFICADO[flujo].nombre}`);
 });
 
 detalleClasificado.addEventListener("submit", (evento) => {
-  evento.preventDefault();
   if (!evento.target.matches("[data-precio-rapido]")) return;
+  evento.preventDefault();
   const { precio, precioMoneda } = evento.target.elements;
-  administrar(() => RepositorioClasificados.cambiarPrecio(idAbierto, { precio: Number(precio.value), moneda: precioMoneda.value }), "Precio actualizado");
+  administrar(evento.target.querySelector('[type="submit"]'), () => RepositorioClasificados.cambiarPrecio(idAbierto, { precio: Number(precio.value), moneda: precioMoneda.value }), "Precio actualizado");
 });
 
 // Vistas
@@ -313,6 +289,6 @@ document.getElementById("volver-condiciones").addEventListener("click", (evento)
 });
 window.addEventListener("hashchange", () => {
   vinoDeOtraVista = true;
-  mostrarVista(true);
+  intentar(() => mostrarVista(true));
 });
-mostrarVista(false);
+intentar(() => mostrarVista(false));

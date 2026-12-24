@@ -17,7 +17,7 @@ const REGISTRO_ABIERTO = false;
 
 // Versión publicada de terminos.html y privacidad.html. Si cambian, hay que
 // sumar la misma versión en la tabla documentos_legales.
-const VERSION_DOCUMENTOS = { terminos: "2026-12-23", privacidad: "2026-12-23" };
+const VERSION_DOCUMENTOS = { terminos: "2026-12-24", privacidad: "2026-12-24" };
 
 // Opciones de "Barrio o zona". No incluyas direcciones.
 const ZONAS = ["El Mollar", "Cerrillos", "Otra localidad"];

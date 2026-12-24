@@ -44,7 +44,7 @@ function CamposActividad() {
     </div>
     <div data-si="repite=si">${Campo({ id: "actividad-fin", etiqueta: "Se repite hasta", opcional: true, control: `<input id="actividad-fin" name="fin" type="date" min="${hoy}">` })}</div>
 
-    ${CampoTexto({ nombre: "zona", etiqueta: "Lugar o zona aproximada", ayuda: "Por ejemplo, cerca de la plaza. El punto exacto se comparte después, solo con quienes participan.", maximo: 60 })}
+    ${CampoTexto({ nombre: "zona", etiqueta: "Lugar o zona aproximada", ayuda: "Por ejemplo, cerca de la plaza. El punto exacto lo cargás después y lo ven solo quienes participan.", maximo: 60 })}
     <div data-si="modalidad=encuentro|organizada">${Campo({ id: "actividad-cupo", etiqueta: "Cantidad máxima de participantes", opcional: true, control: '<input id="actividad-cupo" name="cupo" type="number" inputmode="numeric" min="1" max="500" step="1">' })}</div>
     ${CampoLista({ nombre: "publico", etiqueta: "¿Para quién es?", ayuda: "Los menores participan con autorización y acompañados por un adulto responsable.", lista: Object.entries(PUBLICOS) })}
     ${CampoTexto({ nombre: "requisitos", etiqueta: "Requisitos para participar", maximo: 300, filas: 2, opcional: true })}
@@ -58,7 +58,8 @@ function CamposActividad() {
     <p class="nota" data-si="${CON_ARANCEL}">${Icono("store")}<span>Se va a mostrar como actividad <strong>comercial</strong>. El pago es directo entre las partes: El Mollar Conecta no cobra ni pide comisión.</span></p>
 
     ${CampoTexto({ nombre: "organizador", etiqueta: "Quién organiza", ayuda: "Tu nombre de pila o el nombre del grupo.", maximo: 40 })}
-    <div data-si="modalidad=organizada">${CampoLista({ nombre: "emprendimiento", etiqueta: "¿La organiza un emprendimiento del directorio?", ayuda: "Se vincula con su ficha y se muestra como comercial. Más adelante, solo lo va a poder elegir su responsable.", lista: [["", "No"], ...filtrarEmprendimientos().map(({ id, nombre }) => [id, nombre])] })}</div>
+    <div data-si="modalidad=organizada">${CampoLista({ nombre: "emprendimiento", etiqueta: "¿La organiza un emprendimiento del directorio?", ayuda: "Solo aparecen los que administrás. Se vincula con su ficha y se muestra como comercial.", lista: [["", "No"]] })}</div>
+    <div id="grupo-proximamente"><div data-si="modalidad=encuentro|organizada">${Casilla({ nombre: "proximamente", etiqueta: "Mostrarla como próximamente y abrir las inscripciones más adelante." })}</div></div>
     ${Casilla({ nombre: "condiciones", etiqueta: 'Leí las <a class="enlace" href="#condiciones">condiciones de uso</a>. La actividad es legal y segura, y me hago responsable de organizarla.', requerida: true })}`;
 }
 
@@ -95,6 +96,7 @@ function leerActividad(formulario, imagen) {
     cupo: Number(leer("cupo")) || null,
     recurrencia: recurrencia.frecuencia ? recurrencia : null,
     arancel: leer("costo") === "arancelada" ? { precio: Number(leer("precio")), por: leer("por") } : null,
+    proximamente: datos.has("proximamente"),
     organizador: { nombre: leer("organizador"), ...(emprendimiento && { emprendimiento }) },
     imagen,
   };

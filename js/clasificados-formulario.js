@@ -47,9 +47,6 @@ function CamposClasificado() {
     <fieldset data-si="${siHayProducto}"><legend>Entrega o retiro</legend>
       ${Object.entries(ENTREGAS).map(([valor, etiqueta]) => Casilla({ nombre: "entregas", valor, etiqueta })).join("")}
     </fieldset>
-    <div data-si="tipo=regalo">
-      ${Casilla({ nombre: "enAyuda", etiqueta: "Mostrar también en las donaciones de Ayuda vecinal. Es la misma publicación, no se duplica (próximamente)." })}
-    </div>
     ${Casilla({ nombre: "condiciones", etiqueta: 'Leí las <a class="enlace" href="#condiciones">condiciones de uso</a>. No es un producto prohibido y puedo ofrecerlo.', requerida: true })}`;
 }
 
@@ -79,7 +76,6 @@ function leerClasificado(formulario, fotos) {
     aCambio: leer("aCambio"),
     zona: leer("zona"),
     entregas: datos.getAll("entregas"),
-    enAyuda: datos.has("enAyuda"),
     detalles: Object.fromEntries(Object.keys(CAMPOS_CLASIFICADO).map((campo) => [campo, leer(campo)]).filter(([, valor]) => valor)),
     fotos,
   };
@@ -93,7 +89,6 @@ function completarFormulario(formulario, clasificado) {
   elements.aCambio.value = clasificado.aCambio || "";
   elements.negociable.checked = Boolean(clasificado.negociable);
   elements.condiciones.checked = true;
-  elements.enAyuda.checked = Boolean(clasificado.enAyuda);
   elements.entregas.forEach((casilla) => { casilla.checked = clasificado.entregas.includes(casilla.value); });
   Object.keys(CAMPOS_CLASIFICADO).forEach((campo) => { elements[campo].value = clasificado.detalles[campo] || ""; });
   const importe = clasificado.tipo === "busco" ? "presupuesto" : "precio";

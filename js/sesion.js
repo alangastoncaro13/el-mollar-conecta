@@ -5,6 +5,10 @@
 
 const CLAVE_SESION = "mollar-sesion";
 
+// Con ?demo se ven ejemplos inventados (js/demo.js) en lugar de las
+// publicaciones reales. No necesita una cuenta.
+const ES_DEMO = new URLSearchParams(location.search).has("demo");
+
 function cuentasActivas() {
   return Boolean(SUPABASE.url && SUPABASE.clave);
 }

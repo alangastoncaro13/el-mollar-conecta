@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
   <title>El Mollar Conecta</title>
   <meta name="description" content="Encontrá soluciones y conectá con tus vecinos. El Mollar, Cerrillos, Salta.">
   <meta name="theme-color" content="#fdfaf5">
@@ -14,14 +16,19 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
   <script src="js/components.js" defer></script>
   <script src="js/emprendimientos.js" defer></script>
   <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
   <script src="js/comun.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body data-pagina="Inicio">
@@ -52,6 +59,15 @@
           <span class="estado">Pronto</span>
         </button>
       </div>
+    </section>
+
+    <section class="seccion" id="comunicados-inicio" aria-labelledby="titulo-comunicados" hidden>
+      <div class="titulo-seccion">
+        <span id="comunicados-icono"></span>
+        <div><h2 id="titulo-comunicados">Comunicados</h2></div>
+        <a class="ver-todos" href="notificaciones.html#comunicados">Ver todos <span id="ver-comunicados-icono"></span></a>
+      </div>
+      <ul class="comunicados" id="comunicados"></ul>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-herramientas">

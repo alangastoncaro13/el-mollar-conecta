@@ -1,5 +1,29 @@
-// Consultas del directorio. La interfaz pide los datos solo a través de estas
-// funciones: al sumar una base de datos, se reemplaza su contenido.
+// Consultas del directorio. Los datos vienen de la base; los de
+// js/emprendimientos.js quedan como respaldo para cuando no responde.
+
+const Directorio = {
+  // Reemplaza las listas por las de la base. Nunca falla: sin conexión, el sitio
+  // sigue mostrando el respaldo.
+  async cargar() {
+    if (ES_DEMO) return;
+    try {
+      const [categorias, emprendimientos] = await Promise.all([
+        Conexion.pedir(Conexion.tabla("categorias").select("id, nombre, icono, color, activa").eq("modulo", "emprendimientos").order("nombre")),
+        Conexion.llamar("emprendimientos_publicos"),
+      ]);
+      CATEGORIAS.splice(0, CATEGORIAS.length, ...categorias);
+      EMPRENDIMIENTOS.splice(0, EMPRENDIMIENTOS.length, ...emprendimientos.map((ficha) => this.aEmprendimiento(ficha)));
+    } catch (error) {
+      console.error(error);
+    }
+  },
+
+  // De los nombres de la base a los de la página. Lo vacío se quita.
+  aEmprendimiento({ proxima_apertura: proximaApertura, recibe_consultas: recibeConsultas, portada, ...datos }) {
+    const emprendimiento = { ...datos, proximaApertura, recibeConsultas, portada: portada && fotoGuardada(portada).src };
+    return Object.fromEntries(Object.entries(emprendimiento).filter(([, valor]) => valor !== null));
+  },
+};
 
 // Pasa a minúsculas y quita acentos: "Hidroponía" y "hidroponia" son iguales.
 function normalizar(valor) {

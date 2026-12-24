@@ -1,10 +1,8 @@
-// Datos del directorio de emprendimientos. Acá no hay nada de diseño.
+// Respaldo del directorio, para cuando la base de datos no responde.
 //
-// Cada bloque equivale a un registro de una futura base de datos: "id" es su
-// clave y "categoria" apunta al id de una categoría.
-//
-// Para sumar una categoría, agregá un bloque a CATEGORIAS. El filtro y el
-// formulario la toman solos.
+// Los datos que valen están en la base: se cambian desde el panel de
+// administración (admin.html). Si cambia algo importante, conviene copiarlo acá.
+// "id" es la clave y "categoria" apunta al id de una categoría.
 
 const CATEGORIAS = [
   { id: "gastronomia", nombre: "Gastronomía y alimentos", icono: "utensils", color: "terracota" },

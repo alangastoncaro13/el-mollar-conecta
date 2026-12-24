@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
   <title>Ayuda vecinal | El Mollar Conecta</title>
   <meta name="description" content="Pedí u ofrecé ayuda entre vecinos de El Mollar, Cerrillos, Salta. Voluntaria y sin pagos.">
   <meta name="theme-color" content="#fdfaf5">
@@ -16,17 +18,23 @@
   <link rel="stylesheet" href="css/directorio.css">
   <link rel="stylesheet" href="css/viajes.css">
   <link rel="stylesheet" href="css/ayuda.css">
+  <link rel="stylesheet" href="css/clasificados.css">
   <link rel="stylesheet" href="css/cuenta.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
   <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
   <script src="js/directorio.js" defer></script>
   <script src="js/componentes-directorio.js" defer></script>
   <script src="js/comun.js" defer></script>
   <script src="js/acceso.js" defer></script>
   <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/coordinacion.js" defer></script>
   <script src="js/ayuda-datos.js" defer></script>
   <script src="js/ayuda-logica.js" defer></script>
   <script src="js/ayuda-repositorio.js" defer></script>
@@ -56,10 +64,6 @@
         </div>
       </div>
 
-      <p class="nota">
-        <span data-icono="info"></span>
-        <span><strong>Versión de demostración.</strong> Las publicaciones son ejemplos inventados. Podés probar todo, pero nada se publica ni le llega a otra persona.</span>
-      </p>
 
       <form class="filtros-viajes" id="filtros-ayuda" aria-label="Filtrar publicaciones">
         <div class="campo">
@@ -108,21 +112,17 @@
 
     <div class="vista-angosta" data-vista="publicar" hidden>
       <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Ayuda vecinal</a>
-      <h1>Nueva publicación</h1>
-      <p class="nota">
-        <span data-icono="info"></span>
-        <span><strong>Es una prueba.</strong> Lo que escribas y la imagen quedan solo en esta pestaña y se borran al recargar.</span>
-      </p>
+      <h1 id="titulo-formulario">Nueva publicación</h1>
       <form class="formulario" id="formulario-ayuda">
         <div class="campos-viaje" id="campos-ayuda"></div>
-        <button class="boton boton--grande" type="submit">Probar publicación</button>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" id="enviar-ayuda" type="submit">Publicar</button>
       </form>
     </div>
 
     <div class="vista-angosta" data-vista="publicacion" hidden>
       <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Ayuda vecinal</a>
       <div id="detalle-ayuda"></div>
-      <p class="solo-lector" id="anuncio-ayuda" role="status"></p>
     </div>
 
     <div class="vista-angosta condiciones" data-vista="condiciones" hidden>
@@ -143,7 +143,7 @@
         <li>No se permite contenido ilegal o peligroso, como armas, drogas o medicamentos.</li>
         <li>Una colaboración queda confirmada solo cuando quien publicó acepta la respuesta.</li>
         <li>Podés cancelar una publicación o una respuesta. Avisá lo antes posible.</li>
-        <li>Se van a poder reportar publicaciones y personas. El envío de reportes todavía no está habilitado.</li>
+        <li>Podés reportar publicaciones y personas. Lo lee solo la administración y te avisa cuando lo revisa.</li>
       </ul>
 
       <h2>Tus datos</h2>
@@ -152,8 +152,7 @@
         <li>No publiques teléfonos, domicilios exactos ni documentos.</li>
         <li>Nunca te vamos a pedir datos bancarios. No los compartas con nadie.</li>
         <li>No publiques datos ni fotos de otra persona sin su consentimiento.</li>
-        <li>Los detalles se van a acordar en privado, después de aceptar.</li>
-        <li>En esta demostración, lo que escribís y las imágenes no salen de tu navegador.</li>
+        <li>Los detalles se acuerdan por mensaje privado, después de aceptar.</li>
       </ul>
 
       <h2>Recomendaciones</h2>

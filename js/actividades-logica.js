@@ -1,5 +1,6 @@
 // Reglas de Actividades. Son funciones puras: no tocan la página ni guardan
-// nada. La futura base de datos debe aplicar estas mismas reglas.
+// nada. Sirven para mostrar; la base de datos aplica las mismas y es la que
+// decide (supabase/migrations).
 
 function categoriaActividad(id) {
   return CATEGORIAS_ACTIVIDADES.find((categoria) => categoria.id === id);
@@ -15,10 +16,6 @@ function esComercial({ arancel, organizador }) {
 }
 
 // Fechas
-
-function numeroDeDia(fecha) {
-  return new Date(`${fecha}T12:00:00Z`).getUTCDay();
-}
 
 function diasEntre(desde, hasta) {
   return Math.round((new Date(`${hasta}T12:00:00Z`) - new Date(`${desde}T12:00:00Z`)) / 86400000);
@@ -42,13 +39,13 @@ function ocurreEl(actividad, fecha) {
   const { fecha: inicio, recurrencia, suspendidas = [] } = actividad;
   if (!inicio || fecha < inicio || fecha > ultimaFechaPosible(actividad) || suspendidas.includes(fecha)) return false;
   if (!recurrencia) return true;
-  const mismoDia = numeroDeDia(fecha) === numeroDeDia(inicio);
+  const mismoDia = diaDeLaSemana(fecha) === diaDeLaSemana(inicio);
   switch (recurrencia.frecuencia) {
     case "diaria": return true;
     case "semanal": return mismoDia;
     case "quincenal": return mismoDia && diasEntre(inicio, fecha) % 14 === 0;
     case "mensual": return mismoDia && (semanaDelMes(inicio) === 5 ? esUltimaSemana(fecha) : semanaDelMes(fecha) === semanaDelMes(inicio));
-    case "personalizada": return recurrencia.dias.includes(numeroDeDia(fecha));
+    case "personalizada": return recurrencia.dias.includes(diaDeLaSemana(fecha));
     default: return fecha === inicio;
   }
 }
@@ -66,13 +63,8 @@ function proximaFecha(actividad, ahora = ahoraEnSalta()) {
 
 // Cupos
 
-function solicitudesEn({ solicitudes }, estado) {
-  return solicitudes.filter((solicitud) => solicitud.estado === estado);
-}
-
 function cantidadDePersonas(actividad) {
-  return solicitudesEn(actividad, esGrupo(actividad) ? "interesada" : "aceptada")
-    .reduce((total, { personas }) => total + personas, 0);
+  return actividad.cantidades[esGrupo(actividad) ? "interesada" : "aceptada"] || 0;
 }
 
 function lugaresDisponibles(actividad) {
@@ -81,7 +73,7 @@ function lugaresDisponibles(actividad) {
 
 // Va a la lista de espera si no entra o si ya hay otros esperando.
 function vaAListaDeEspera(actividad, personas = 1) {
-  return personas > lugaresDisponibles(actividad) || solicitudesEn(actividad, "espera").length > 0;
+  return personas > lugaresDisponibles(actividad) || Boolean(actividad.cantidades.espera);
 }
 
 // Estados
@@ -102,13 +94,14 @@ function estadosDeActividad(actividad, ahora = ahoraEnSalta()) {
   return [...estados, lugaresDisponibles(actividad) ? "abierta" : "completa"];
 }
 
+// Terminó o la archivó quien organiza.
 function estaArchivada(actividad) {
-  return estadosDeActividad(actividad).some((estado) => ["finalizada", "cancelada", "inactivo"].includes(estado));
+  return actividad.archivada || estadosDeActividad(actividad).some((estado) => ["finalizada", "cancelada", "inactivo"].includes(estado));
 }
 
 // Con el cupo completo también recibe: van a la lista de espera.
 function recibeParticipantes(actividad) {
-  if (estaArchivada(actividad) || actividad.proximamente) return false;
+  if (estaArchivada(actividad) || actividad.oculta || actividad.proximamente) return false;
   return esGrupo(actividad) || Boolean(actividad.recurrencia) || !enCurso(actividad);
 }
 
@@ -123,7 +116,7 @@ function enumerar(palabras) {
 function recurrenciaLegible({ fecha, recurrencia }) {
   if (!recurrencia) return "";
   const { frecuencia, dias = [], fin } = recurrencia;
-  const dia = fecha && DIAS[numeroDeDia(fecha)];
+  const dia = fecha && DIAS[diaDeLaSemana(fecha)];
   const semana = fecha && ["primer", "segundo", "tercer", "cuarto", "último"][semanaDelMes(fecha) - 1];
   // La semana empieza el lunes.
   const elegidos = [...dias].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((numero) => enPlural(DIAS[numero]));
@@ -144,7 +137,7 @@ function costoLegible({ arancel }) {
 
 // Listado y calendario
 
-// Sin elegir un estado quedan afuera las archivadas. El orden es por fecha y
+// Sin elegir un estado quedan afuera las terminadas. El orden es por fecha y
 // después alfabético: ningún organizador tiene prioridad.
 function filtrarActividades(actividades, {
   busqueda = "", categoria = "", modalidad = "", costo = "", organiza = "", dias = "", estado = "", emprendimiento = "",
@@ -158,6 +151,7 @@ function filtrarActividades(actividades, {
   };
 
   return actividades
+    .filter(({ archivada, oculta }) => !archivada && !oculta)
     .filter((actividad) => (estado ? estadosDeActividad(actividad).includes(estado) : !estaArchivada(actividad)))
     .filter(coincide)
     .filter((actividad) => !categoria || actividad.categoria === categoria)

@@ -6,34 +6,37 @@ const DOCUMENTOS = {
   privacidad: { nombre: "Política de privacidad", enlace: "privacidad.html" },
 };
 
-// demo: la herramienta existe, pero todavía no guarda datos en la cuenta.
-// pendiente: todavía no existe; "explica" dice qué va a mostrar.
+// contador: muestra lo que falta leer (js/comun.js).
 const PANEL_PERFIL = [
   {
     titulo: "Lo que hago en el barrio",
     accesos: [
-      { id: "publicaciones", nombre: "Mis publicaciones", icono: "list-checks", pendiente: true, explica: "Acá vas a ver juntos tus viajes, pedidos de ayuda, clasificados y actividades." },
-      { nombre: "Mis viajes", icono: "car-front", enlace: "viajes.html", demo: true },
-      { nombre: "Mis colaboraciones", icono: "handshake", enlace: "ayuda.html", demo: true },
-      { nombre: "Mis clasificados", icono: "tag", enlace: "clasificados.html#mis-clasificados", demo: true },
-      { nombre: "Mis actividades", icono: "calendar", enlace: "actividades.html#mis-actividades", demo: true },
-      { nombre: "Mis favoritos", icono: "heart", enlace: "clasificados.html#guardados", demo: true },
-      { id: "emprendimientos", nombre: "Mis emprendimientos", icono: "store", pendiente: true, explica: "Acá vas a poder administrar la ficha de tu emprendimiento cuando la administración la apruebe." },
+      { nombre: "Mis publicaciones", icono: "list-checks", enlace: "publicaciones.html" },
+      { nombre: "Mis clasificados", icono: "tag", enlace: "clasificados.html#mis-clasificados" },
+      { nombre: "Mis actividades", icono: "calendar", enlace: "actividades.html#mis-actividades" },
+      { nombre: "Mis favoritos", icono: "heart", enlace: "clasificados.html#guardados" },
+      { nombre: "Mis emprendimientos", icono: "store", enlace: "#emprendimientos" },
     ],
   },
   {
     titulo: "Mi cuenta",
     accesos: [
-      { id: "notificaciones", nombre: "Notificaciones", icono: "bell", pendiente: true, explica: "Acá te vamos a avisar cuando alguien responda a tus publicaciones." },
+      { nombre: "Mensajes", icono: "message-circle", enlace: "mensajes.html", contador: "mensajes" },
+      { nombre: "Notificaciones", icono: "bell", enlace: "notificaciones.html", contador: "notificaciones" },
       { nombre: "Configuración", icono: "settings", enlace: "#editar" },
       { nombre: "Privacidad y seguridad", icono: "shield", enlace: "#privacidad" },
     ],
   },
 ];
+const PANEL_ADMINISTRACION = { titulo: "Administración", accesos: [{ nombre: "Panel de administración", icono: "shield", enlace: "admin.html" }] };
 
-function buscarPendiente(id) {
-  return PANEL_PERFIL.flatMap(({ accesos }) => accesos).find((acceso) => acceso.pendiente && acceso.id === id);
-}
+const ESTADOS_FICHA = {
+  pendiente: { nombre: "En revisión", tono: "arena" },
+  cambios_solicitados: { nombre: "Te pidieron cambios", tono: "terracota" },
+  aprobado: { nombre: "Publicado", tono: "salvia" },
+  rechazado: { nombre: "No aprobado", tono: "marron" },
+  suspendido: { nombre: "Suspendido", tono: "marron" },
+};
 
 function FotoPerfil({ direccionFoto: foto, nombre_visible: nombre }) {
   return foto
@@ -63,7 +66,7 @@ function Identificacion({ residencia_verificada_en: verificada }, correoConfirma
     <li${correoConfirmado ? ' class="identificacion--si"' : ""}>${Icono(correoConfirmado ? "check" : "clock")}<span>${correoConfirmado ? "Correo confirmado" : "Correo sin confirmar"}</span></li>
     <li${verificada ? ' class="identificacion--si"' : ""}>${Icono(verificada ? "check" : "info")}<span>${verificada
       ? "Vecino verificado"
-      : "Residencia sin verificar: todavía no hay un procedimiento para hacerlo"}</span></li>
+      : "Residencia sin verificar"}</span></li>
   </ul>`;
 }
 
@@ -83,28 +86,33 @@ function TarjetaPerfil(perfil, correoConfirmado) {
   </article>`;
 }
 
-function AccesoPanel({ id, nombre, icono, enlace, demo, pendiente }) {
-  const etiqueta = pendiente ? "Pendiente" : (demo ? "Demostración" : "");
-  return `<li><a href="${pendiente ? `#seccion/${id}` : enlace}">
-    ${Icono(icono)}<span>${nombre}</span>
-    ${etiqueta ? `<span class="estado">${etiqueta}</span>` : ""}
-    ${Icono("chevron-right")}
-  </a></li>`;
+function AccesoPanel({ nombre, icono, enlace, contador }) {
+  return `<li><a href="${enlace}">${Icono(icono)}<span>${nombre}</span>${Contador(contador)}${Icono("chevron-right")}</a></li>`;
 }
 
-function Panel() {
-  return PANEL_PERFIL.map(({ titulo, accesos }) => `<section class="panel">
+function Panel(rol) {
+  return [...PANEL_PERFIL, ...(rol === "usuario" ? [] : [PANEL_ADMINISTRACION])].map(({ titulo, accesos }) => `<section class="panel">
     <h2>${titulo}</h2>
     <ul>${accesos.map(AccesoPanel).join("")}</ul>
-  </section>`).join("") + '<p class="campo__ayuda">Demostración: podés probar la herramienta, pero lo que hagas todavía no se guarda en tu cuenta.</p>';
+  </section>`).join("");
 }
 
-function SeccionPendiente({ nombre, icono, explica }) {
-  return `<div class="sin-resultados">
-    <span class="cuenta__icono">${Icono(icono)}</span>
-    <h1>${nombre}</h1>
-    <p><strong>Pendiente.</strong> ${explica} Todavía no está conectado a la base de datos.</p>
-  </div>`;
+function Suspension({ motivo, hasta }) {
+  return `<p class="nota">${Icono("lock")}<span><strong>Tu cuenta está suspendida ${hasta ? `hasta: ${momentoLegible(hasta)}` : "sin fecha de fin"}.</strong>
+    Podés mirar, pero no publicar ni escribir. Motivo: ${texto(motivo)}</span></p>`;
+}
+
+function MiEmprendimiento({ id, nombre, estado, motivo_estado: motivo, propuesta }) {
+  const clave = encodeURIComponent(id);
+  return `<li class="tarjeta-admin">
+    <div class="administrar__titulo"><h2>${texto(nombre)}</h2>${Estado(ESTADOS_FICHA[estado])}</div>
+    ${propuesta ? "<p>Tus últimos cambios están en revisión.</p>" : ""}
+    ${motivo ? `<p><strong>Mensaje de la administración:</strong> ${texto(motivo)}</p>` : ""}
+    <div class="botones-viaje">
+      ${estado === "suspendido" ? "" : `<a class="boton boton--secundario" href="publicar-emprendimiento.html?id=${clave}">${Icono("pencil")}Editar</a>`}
+      ${estado === "aprobado" ? `<a class="boton boton--secundario" href="emprendimiento.html?id=${clave}">Ver ficha</a>` : ""}
+    </div>
+  </li>`;
 }
 
 function CamposPerfil({ nombre_visible: visible, zona, presentacion, privados }) {

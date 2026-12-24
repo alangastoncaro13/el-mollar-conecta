@@ -1,8 +1,7 @@
 // Arma actividades.html: vistas, filtros, calendario, formulario y detalle.
 //
-// Las vistas comparten una sola página para que las pruebas sigan en memoria al
-// pasar de una a otra: #calendario, #proponer, #editar/id, #actividad/id,
-// #mis-actividades y #condiciones.
+// Las vistas comparten una sola página: #calendario, #proponer, #editar/id,
+// #actividad/id, #mis-actividades y #condiciones.
 
 const filtrosActividades = document.getElementById("filtros-actividades");
 const formularioActividad = document.getElementById("formulario-actividad");
@@ -24,6 +23,8 @@ let diaElegido = "";
 let idAbierto = null;
 let idEnEdicion = "";
 let imagenElegida = null;
+let fotosAnteriores = [];
+let actividadAbierta = null;
 
 document.querySelectorAll("[data-icono]").forEach((lugar) => { lugar.innerHTML = Icono(lugar.dataset.icono); });
 mostrar("campos-actividad", CamposActividad());
@@ -39,7 +40,8 @@ mostrar("filtro-estado", `${opciones([["", "Vigentes"]])}
 // listado filtrado.
 const parametros = new URLSearchParams(location.search);
 if (categoriaActividad(parametros.get("categoria"))) filtrosActividades.elements.categoria.value = parametros.get("categoria");
-let emprendimientoElegido = buscarEmprendimiento(parametros.get("emprendimiento"));
+let emprendimientoElegido;
+const directorioListo = Directorio.cargar().then(() => { emprendimientoElegido = buscarEmprendimiento(parametros.get("emprendimiento")); });
 
 // Listado y calendario
 
@@ -60,6 +62,7 @@ function dibujarCalendario(actividades) {
 }
 
 async function mostrarListado() {
+  await directorioListo;
   const filtros = Object.fromEntries(new FormData(filtrosActividades));
   const actividades = await RepositorioActividades.listar();
   const visibles = filtrarActividades(actividades, { ...filtros, emprendimiento: emprendimientoElegido?.id });
@@ -74,8 +77,11 @@ async function mostrarListado() {
     resultados.innerHTML = SeccionActividades("Próximas actividades", "Encuentros y talleres de una sola vez.", conFecha.filter(({ recurrencia }) => !recurrencia))
       + SeccionActividades("Actividades recurrentes", "Se repiten: podés sumarte cuando quieras, si hay lugar.", conFecha.filter(({ recurrencia }) => recurrencia))
       + SeccionActividades("Grupos de interés", "Vecinos que buscan con quién hacer algo seguido.", grupos);
+    resultados.querySelectorAll("section > ul").forEach(mostrarPorPartes);
   } else {
-    resultados.innerHTML = SinActividades("No encontramos actividades con esa búsqueda.", BOTON_QUITAR_FILTROS);
+    resultados.innerHTML = hayFiltros
+      ? SinActividades("No encontramos actividades con esa búsqueda.", BOTON_QUITAR_FILTROS)
+      : SinActividades("Todavía no hay actividades. ¿Proponés la primera?", EnlaceDemo("actividades.html"));
   }
 
   document.getElementById("cantidad-actividades").textContent = plural(visibles.length, "actividad", "actividades");
@@ -90,7 +96,7 @@ async function mostrarListado() {
   });
 }
 
-filtrosActividades.addEventListener("input", mostrarListado);
+filtrosActividades.addEventListener("input", () => intentar(mostrarListado));
 filtrosActividades.addEventListener("submit", (evento) => {
   evento.preventDefault();
   document.activeElement.blur();
@@ -101,7 +107,7 @@ document.addEventListener("click", (evento) => {
   filtrosActividades.reset();
   emprendimientoElegido = undefined;
   history.replaceState(null, "", location.pathname + location.hash);
-  mostrarListado();
+  intentar(mostrarListado);
   document.getElementById("buscar-actividades").focus();
 });
 
@@ -120,8 +126,8 @@ resultados.addEventListener("click", async ({ target }) => {
 
 // Mis actividades
 
-function participo({ propia, solicitudes }) {
-  return !propia && solicitudes.some(({ nombre, estado }) => nombre === "Vos" && !["cancelada", "rechazada"].includes(estado));
+function participo(actividad) {
+  return !actividad.propia && Boolean(solicitudActiva(actividad));
 }
 
 async function mostrarMisActividades() {
@@ -132,10 +138,10 @@ async function mostrarMisActividades() {
   const enQueParticipo = actividades.filter((actividad) => participo(actividad) && !estaArchivada(actividad));
 
   const pendientes = (actividad) => {
-    const cantidad = solicitudesEn(actividad, "pendiente").length;
+    const cantidad = actividad.solicitudes.filter(({ estado }) => estado === "pendiente").length;
     return `${ParticipantesLegible(actividad)}${cantidad ? ` · <strong>${plural(cantidad, "solicitud pendiente", "solicitudes pendientes")}</strong>` : ""}`;
   };
-  const miEstado = ({ solicitudes }) => `Tu solicitud: ${ESTADOS_PARTICIPACION[solicitudes.findLast(({ nombre }) => nombre === "Vos").estado].nombre}`;
+  const miEstado = (actividad) => `Tu solicitud: ${ESTADOS_PARTICIPACION[solicitudActiva(actividad).estado].nombre}`;
   const seccion = (titulo, lista, vacio, detalle) => `<section class="seccion-actividades"><h2>${titulo}</h2>
     ${lista.length ? `<ul class="filas-actividades">${lista.map((actividad) => FilaActividad(actividad, { detalle: detalle?.(actividad) })).join("")}</ul>` : `<p class="campo__ayuda">${vacio}</p>`}
   </section>`;
@@ -167,6 +173,7 @@ function reiniciarFormulario() {
   fecha.dataset.original = "";
   idEnEdicion = "";
   imagenElegida = null;
+  fotosAnteriores = [];
   mostrarImagen();
   mostrarError("");
 }
@@ -174,7 +181,7 @@ function reiniciarFormulario() {
 document.getElementById("actividad-imagen").addEventListener("change", ({ target }) => {
   const [archivo] = target.files;
   const mensaje = errorDeImagen(archivo);
-  if (archivo && !mensaje) imagenElegida = { src: URL.createObjectURL(archivo) };
+  if (archivo && !mensaje) imagenElegida = { archivo, src: URL.createObjectURL(archivo) };
   target.value = "";
   mostrarImagen(mensaje);
 });
@@ -192,30 +199,36 @@ formularioActividad.addEventListener("input", () => {
   ajustarFormulario(formularioActividad);
 });
 
-formularioActividad.addEventListener("submit", async (evento) => {
+formularioActividad.addEventListener("submit", (evento) => {
   evento.preventDefault();
   if (!validarActividad(formularioActividad)) return;
-  const datos = leerActividad(formularioActividad, imagenElegida);
-  try {
-    let id = idEnEdicion;
-    if (id) await RepositorioActividades.editar(id, datos);
-    else ({ id } = await RepositorioActividades.publicar(datos));
+  ocupar(document.getElementById("enviar-actividad"), async () => {
+    const edicion = idEnEdicion;
+    const id = await RepositorioActividades.publicar(leerActividad(formularioActividad, imagenElegida), { id: edicion || null, anteriores: fotosAnteriores });
     reiniciarFormulario();
     location.hash = `actividad/${id}`;
-  } catch (error) {
-    mostrarError(error.message);
-  }
+    mostrarAviso(edicion ? "Guardamos los cambios" : "Ya está publicada");
+  }, formularioActividad);
 });
+
+// Solo se puede vincular un emprendimiento propio y aprobado.
+async function mostrarMisEmprendimientos() {
+  if (ES_DEMO || !hayIngreso()) return;
+  const propios = await Conexion.llamar("mis_emprendimientos");
+  mostrar("actividad-emprendimiento", opciones([["", "No"], ...propios.filter(({ estado }) => estado === "aprobado").map(({ id, nombre }) => [id, nombre])]));
+}
 
 // Al volver de las condiciones, lo escrito sigue en el formulario.
 async function prepararFormulario(id) {
   if (id !== idEnEdicion) {
     reiniciarFormulario();
+    await mostrarMisEmprendimientos();
     const actividad = id && await RepositorioActividades.obtener(id);
     if (actividad?.propia) {
       const { fecha } = formularioActividad.elements;
       idEnEdicion = id;
       imagenElegida = actividad.imagen;
+      fotosAnteriores = actividad.fotos.map(({ ruta }) => ruta);
       if (actividad.fecha && actividad.fecha < fecha.min) fecha.min = actividad.fecha;
       fecha.dataset.original = actividad.fecha;
       completarActividad(formularioActividad, actividad);
@@ -225,92 +238,73 @@ async function prepararFormulario(id) {
   ajustarFormulario(formularioActividad);
   // La modalidad no cambia una vez publicada: ya puede haber participantes.
   document.getElementById("grupo-modalidad").hidden = Boolean(idEnEdicion);
+  document.getElementById("grupo-proximamente").hidden = Boolean(idEnEdicion);
   document.getElementById("titulo-formulario").textContent = idEnEdicion ? "Editar actividad" : "Proponer una actividad";
-  document.getElementById("enviar-actividad").textContent = idEnEdicion ? "Guardar cambios de prueba" : "Probar publicación";
+  document.getElementById("enviar-actividad").textContent = idEnEdicion ? "Guardar cambios" : "Publicar";
 }
 
 // Detalle, participación y organización
 
 async function mostrarDetalle() {
-  const actividad = await RepositorioActividades.obtener(idAbierto);
-  detalleActividad.innerHTML = actividad
-    ? DetalleActividad(actividad)
-    : `<div class="sin-resultados"><h1>No encontramos esta actividad</h1>
-       <p>Las actividades de prueba se borran al recargar la página.</p>
-       <a class="boton" href="#lista">Ver actividades</a></div>`;
-}
-
-async function compartir() {
-  const { titulo, propia } = await RepositorioActividades.obtener(idAbierto);
-  if (propia) {
-    mostrarAviso("Es una prueba: solo se ve en esta pestaña y no se puede compartir");
-    return;
-  }
-  const datos = { title: `${titulo} (ejemplo)`, text: "Actividad de ejemplo en El Mollar Conecta", url: location.href };
-  try {
-    if (navigator.share) {
-      await navigator.share(datos);
-    } else {
-      await navigator.clipboard.writeText(datos.url);
-      mostrarAviso("Enlace copiado");
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") mostrarAviso("No se pudo compartir. Copiá la dirección del navegador");
-  }
+  await directorioListo;
+  actividadAbierta = await RepositorioActividades.obtener(idAbierto);
+  detalleActividad.innerHTML = actividadAbierta ? DetalleActividad(actividadAbierta) : PublicacionNoEncontrada("#lista", "Ver actividades");
 }
 
 // Hace el cambio, vuelve a dibujar el detalle, lo anuncia y lleva el foco al
 // título de la parte que cambió.
-async function cambiar(cambio, mensaje, idTitulo = "titulo-organizacion") {
-  try {
+function cambiar(boton, cambio, mensaje, idTitulo = "titulo-organizacion") {
+  ocupar(boton, async () => {
     await cambio();
     await mostrarDetalle();
     mostrarAviso(mensaje);
-    const titulo = document.getElementById(idTitulo) || document.getElementById("titulo-organizacion");
+    const titulo = document.getElementById(idTitulo) || detalleActividad.querySelector("h1");
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll: true });
-  } catch (error) {
-    mostrarAviso(error.message);
-  }
+  });
 }
 
 const FLUJOS = {
-  "cancelar-participacion": [(id, solicitud) => RepositorioActividades.cancelarParticipacion(id, solicitud), "Cancelaste tu participación de prueba", "tu-participacion"],
-  aceptar: [(id, solicitud) => RepositorioActividades.aceptar(id, solicitud), "Lugar confirmado"],
-  rechazar: [(id, solicitud) => RepositorioActividades.rechazar(id, solicitud), "Solicitud no aceptada"],
-  "pasar-a-espera": [(id, solicitud) => RepositorioActividades.pasarAEspera(id, solicitud), "Pasó a la lista de espera"],
-  simular: [(id) => RepositorioActividades.participar(id, { nombre: "Vecino de prueba" }), "Solicitud simulada"],
+  "cancelar-participacion": [(id, solicitud) => RepositorioActividades.cancelarParticipacion(solicitud), "Cancelaste tu participación", "tu-participacion"],
+  aceptar: [(id, solicitud) => RepositorioActividades.aceptar(solicitud), "Lugar confirmado"],
+  rechazar: [(id, solicitud) => RepositorioActividades.rechazar(solicitud), "Solicitud no aceptada"],
+  "pasar-a-espera": [(id, solicitud) => RepositorioActividades.pasarAEspera(solicitud), "Pasó a la lista de espera"],
   "abrir-inscripciones": [(id) => RepositorioActividades.abrirInscripciones(id), "Inscripciones abiertas"],
-  "suspender-proxima": [(id) => RepositorioActividades.suspenderProxima(id), "Se suspendió la próxima fecha"],
-  finalizar: [(id) => RepositorioActividades.cerrar(id, "finalizada"), "Actividad finalizada y archivada"],
-  cancelar: [(id) => RepositorioActividades.cerrar(id, "cancelada"), "Actividad cancelada"],
+  "suspender-proxima": [(id) => RepositorioActividades.suspenderFecha(id, proximaFecha(actividadAbierta)), "Se suspendió la próxima fecha"],
+  finalizar: [(id) => RepositorioActividades.cambiarEstado(id, "finalizada"), "Actividad finalizada"],
+  cancelar: [(id) => RepositorioActividades.cambiarEstado(id, "cancelada"), "Actividad cancelada"],
   ...Object.fromEntries(Object.entries(ESTADOS_GRUPO).map(([estado, { nombre }]) => [
-    `grupo-${estado}`, [(id) => RepositorioActividades.cambiarGrupo(id, estado), `Estado: ${nombre}`],
+    `grupo-${estado}`, [(id) => RepositorioActividades.cambiarEstado(id, estado), `Estado: ${nombre}`],
   ])),
 };
 
-detalleActividad.addEventListener("click", async ({ target }) => {
-  if (target.closest("[data-compartir]")) await compartir();
+detalleActividad.addEventListener("click", ({ target }) => {
   const boton = target.closest("[data-flujo]");
   if (!boton) return;
   const [accion, mensaje, idTitulo] = FLUJOS[boton.dataset.flujo];
-  await cambiar(() => accion(idAbierto, boton.dataset.solicitud), mensaje, idTitulo);
+  cambiar(boton, () => accion(idAbierto, boton.dataset.solicitud), mensaje, idTitulo);
 });
 
 detalleActividad.addEventListener("input", ({ target }) => target.setCustomValidity?.(""));
 
-detalleActividad.addEventListener("submit", async (evento) => {
-  evento.preventDefault();
+detalleActividad.addEventListener("submit", (evento) => {
   const formulario = evento.target;
+  if (!formulario.matches("[data-participar], [data-comunicar], [data-punto]")) return;
+  evento.preventDefault();
+  const boton = formulario.querySelector('[type="submit"]');
   if (formulario.matches("[data-participar]")) {
     const personas = Number(formulario.elements.personas?.value || 1);
-    await cambiar(() => RepositorioActividades.participar(idAbierto, { nombre: "Vos", personas }), "Es una prueba: nadie recibió tu solicitud", "tu-participacion");
+    const responsable = Boolean(formulario.elements.responsable?.checked);
+    cambiar(boton, () => RepositorioActividades.participar(idAbierto, { personas, responsable }), "Listo, le avisamos a quien organiza", "tu-participacion");
   }
   if (formulario.matches("[data-comunicar]")) {
     const { mensaje } = formulario.elements;
     mensaje.setCustomValidity(mensaje.value.trim() ? datoPersonal(mensaje.value) : "Completá este campo.");
     if (!formulario.reportValidity()) return;
-    await cambiar(() => RepositorioActividades.comunicar(idAbierto, mensaje.value.trim()), "Novedad agregada de prueba");
+    cambiar(boton, () => RepositorioActividades.comunicar(idAbierto, mensaje.value.trim()), "Publicamos la novedad");
+  }
+  if (formulario.matches("[data-punto]")) {
+    cambiar(boton, () => RepositorioActividades.definirPunto(idAbierto, formulario.elements.detalle.value.trim()), "Guardamos el punto de encuentro");
   }
 });
 
@@ -358,6 +352,6 @@ document.querySelectorAll("[data-volver]").forEach((enlace) => enlace.addEventLi
 }));
 window.addEventListener("hashchange", () => {
   vinoDeOtraVista = true;
-  mostrarVista(true);
+  intentar(() => mostrarVista(true));
 });
-mostrarVista(false);
+intentar(() => mostrarVista(false));

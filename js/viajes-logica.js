@@ -1,9 +1,6 @@
 // Reglas de Viajes compartidos. Son funciones puras: no tocan la página ni
-// guardan nada. La futura base de datos debe aplicar estas mismas reglas.
-
-function diaDeLaSemana(fecha) {
-  return new Date(`${fecha}T12:00:00Z`).getUTCDay();
-}
+// guardan nada. Sirven para mostrar; la base de datos aplica las mismas y es la
+// que decide (supabase/migrations).
 
 function esRecurrente(viaje) {
   return Boolean(viaje.dias?.length);
@@ -29,35 +26,31 @@ function proximaSalida(viaje, ahora = ahoraEnSalta()) {
   return null;
 }
 
-function solicitudesCon(viaje, estado) {
-  return viaje.solicitudes.filter((solicitud) => solicitud.estado === estado);
-}
-
 // Quien necesita un traslado acepta a un solo conductor.
 function lugaresLibres(viaje) {
-  const aceptadas = solicitudesCon(viaje, "aceptada");
-  if (viaje.tipo === "necesita") return aceptadas.length ? 0 : viaje.pasajeros;
-  return viaje.lugares - aceptadas.reduce((total, { lugares }) => total + lugares, 0);
+  const { aceptada = 0 } = viaje.cantidades;
+  if (viaje.tipo === "necesita") return aceptada ? 0 : viaje.pasajeros;
+  return viaje.lugares - aceptada;
 }
 
 // El estado no se guarda: sale del cierre y de las solicitudes.
 function estadoDelViaje(viaje) {
   if (viaje.cierre) return viaje.cierre;
   if (lugaresLibres(viaje) <= 0) return viaje.tipo === "ofrece" ? "completo" : "confirmado";
-  if (solicitudesCon(viaje, "pendiente").length) return "pendiente";
-  return solicitudesCon(viaje, "aceptada").length ? "confirmado" : "disponible";
+  if (viaje.cantidades.pendiente) return "pendiente";
+  return viaje.cantidades.aceptada ? "confirmado" : "disponible";
 }
 
 function recibeSolicitudes(viaje) {
-  return !viaje.cierre && lugaresLibres(viaje) > 0 && proximaSalida(viaje) !== null;
+  return !viaje.cierre && !viaje.archivada && !viaje.oculta && lugaresLibres(viaje) > 0 && proximaSalida(viaje) !== null;
 }
 
-// Quita canceladas, finalizadas y vencidas. Primero las que tienen lugar y,
+// Quita canceladas, finalizadas, vencidas, archivadas y ocultas. Primero las que tienen lugar y,
 // entre ellas, las que salen antes.
 function filtrarViajes(viajes, { fecha = "", destino = "", tipo = "" } = {}) {
   const orden = (viaje) => `${lugaresLibres(viaje) > 0 ? 0 : 1}${fecha || proximaSalida(viaje)}T${viaje.hora}`;
   return viajes
-    .filter((viaje) => !viaje.cierre && proximaSalida(viaje))
+    .filter((viaje) => !viaje.cierre && !viaje.archivada && !viaje.oculta && proximaSalida(viaje))
     .filter((viaje) => !tipo || viaje.tipo === tipo)
     .filter((viaje) => !destino || viaje.destino === destino)
     .filter((viaje) => !fecha || (fecha >= proximaSalida(viaje) && ocurreEl(viaje, fecha)))

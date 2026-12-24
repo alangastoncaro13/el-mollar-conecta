@@ -1,18 +1,32 @@
 // Arma la pantalla principal con los datos (data.js) y los componentes (components.js).
 
 mostrar("herramientas", HERRAMIENTAS.map(TarjetaHerramienta).join(""));
-mostrar("emprendimientos", filtrarEmprendimientos().map((emprendimiento) => {
-  const categoria = buscarCategoria(emprendimiento.categoria);
-  return TarjetaEmprendimiento({
-    nombre: emprendimiento.nombre,
-    detalle: emprendimiento.lema || emprendimiento.resumen,
-    icono: emprendimiento.icono || categoria.icono,
-    color: categoria.color,
-    foto: emprendimiento.portada,
-    enlace: emprendimiento.web || enlaceFicha(emprendimiento),
-  });
-}).join(""));
+function mostrarEmprendimientos() {
+  mostrar("emprendimientos", filtrarEmprendimientos().map((emprendimiento) => {
+    const categoria = buscarCategoria(emprendimiento.categoria);
+    return TarjetaEmprendimiento({
+      nombre: emprendimiento.nombre,
+      detalle: emprendimiento.lema || emprendimiento.resumen,
+      icono: emprendimiento.icono || categoria.icono,
+      color: categoria.color,
+      foto: emprendimiento.portada,
+      enlace: emprendimiento.web || enlaceFicha(emprendimiento),
+    });
+  }).join(""));
+}
+// Primero el respaldo, para no esperar; después lo que diga la base.
+mostrarEmprendimientos();
+Directorio.cargar().then(mostrarEmprendimientos);
 mostrar("buscador-icono", Icono("search"));
 mostrar("herramientas-icono", Icono("users"));
 mostrar("emprendimientos-icono", Icono("store"));
 mostrar("ver-todos-icono", Icono("chevron-right"));
+
+mostrar("comunicados-icono", Icono("megaphone"));
+mostrar("ver-comunicados-icono", Icono("chevron-right"));
+if (Conexion.cliente) {
+  pedirComunicados(2).then((comunicados) => {
+    mostrar("comunicados", comunicados.map(Comunicado).join(""));
+    document.getElementById("comunicados-inicio").hidden = !comunicados.length;
+  }).catch(() => {});
+}

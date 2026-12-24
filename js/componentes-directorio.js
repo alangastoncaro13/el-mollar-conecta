@@ -1,5 +1,5 @@
 // Componentes del directorio: filtros, tarjetas, ficha y campos del formulario.
-// Usan texto() e Icono() de components.js.
+// Usan texto() e Icono() de components.js. La ficha usa además coordinacion.js.
 
 const CONTACTOS = {
   whatsapp: { nombre: "WhatsApp", icono: "message-circle", enlace: (valor) => `https://wa.me/${valor.replace(/\D/g, "")}` },
@@ -9,7 +9,7 @@ const CONTACTOS = {
 };
 
 function OpcionesCategoria(primera) {
-  return `<option value="">${primera}</option>${CATEGORIAS.map(({ id, nombre }) => `<option value="${texto(id)}">${texto(nombre)}</option>`).join("")}`;
+  return `<option value="">${primera}</option>${CATEGORIAS.filter(({ activa = true }) => activa).map(({ id, nombre }) => `<option value="${texto(id)}">${texto(nombre)}</option>`).join("")}`;
 }
 
 function BotonVista(vista, etiqueta, icono) {
@@ -76,7 +76,7 @@ function Contacto({ tipo, valor }) {
 
 // Cada bloque aparece solo si el emprendimiento tiene ese dato.
 function Ficha(emprendimiento) {
-  const { id, nombre, categoria, resumen, descripcion, modalidad, ofrece = [], horarios, zona, contactos = [], proximaApertura } = emprendimiento;
+  const { id, nombre, categoria, resumen, descripcion, modalidad, ofrece = [], horarios, zona, contactos = [], proximaApertura, recibeConsultas } = emprendimiento;
   return `
     <article class="ficha">
       ${Portada(emprendimiento)}
@@ -91,8 +91,10 @@ function Ficha(emprendimiento) {
         ${BloqueFicha("Modalidad", modalidad && `<p>${texto(modalidad)}</p>`)}
         ${BloqueFicha("Horarios", horarios && `<p>${texto(horarios)}</p>`)}
         ${BloqueFicha("Zona de atención", zona && `<p>${texto(zona)}</p>`)}
-        ${BloqueFicha("Actividades", `<a class="contacto" href="actividades.html?emprendimiento=${encodeURIComponent(id)}">${Icono("calendar")}<span>Talleres, clases y encuentros (demostración)</span></a>`)}
+        ${BloqueFicha("Actividades", `<a class="contacto" href="actividades.html?emprendimiento=${encodeURIComponent(id)}">${Icono("calendar")}<span>Talleres, clases y encuentros</span></a>`)}
         ${BloqueFicha("Contacto", contactos.length && `<ul class="contactos">${contactos.map(Contacto).join("")}</ul>`)}
+        ${recibeConsultas ? Escribir({ id: "consulta", etiqueta: "Hacer una consulta", principal: true, destino: { emprendimiento: id }, ayuda: `Le llega en privado a quien administra ${texto(nombre)}. El Mollar Conecta no interviene ni cobra.` }) : ""}
+        ${Reporte({ emprendimiento: id }, [["emprendimiento", "Este emprendimiento"]])}
       </div>
     </article>`;
 }

@@ -2,12 +2,12 @@
 // deja a la persona donde estaba. Mirar sigue siendo libre.
 //
 // Tiene que cargarse antes que el archivo que arma la página, para revisar cada
-// vista antes de que se muestre. Es una ayuda de la interfaz: cuando los
-// módulos usen la base de datos, los permisos los controla ella.
+// vista antes de que se muestre. Es una ayuda de la interfaz: los permisos los
+// controla la base de datos.
 
 const VISTAS_CON_CUENTA = {
-  "viajes.html": { ofrecer: "ofrecer un viaje", solicitar: "solicitar un viaje" },
-  "ayuda.html": { publicar: "publicar en Ayuda vecinal" },
+  "viajes.html": { ofrecer: "ofrecer un viaje", solicitar: "solicitar un viaje", editar: "editar un viaje" },
+  "ayuda.html": { publicar: "publicar en Ayuda vecinal", editar: "editar una publicación" },
   "clasificados.html": {
     publicar: "publicar un clasificado",
     editar: "editar un clasificado",
@@ -25,8 +25,8 @@ const VISTAS_CON_CUENTA = {
 const CLICS_CON_CUENTA = [
   ["[data-guardar]", "guardar favoritos"],
   ["[data-flujo]", "coordinar con otros vecinos"],
-  [".contactar > summary", "contactar a otro vecino"],
-  [".reporte > summary", "reportar una publicación"],
+  [".contactar > summary", "escribir en privado"],
+  [".reporte > summary", "enviar un reporte"],
 ];
 const ENVIOS_CON_CUENTA = [
   ["[data-responder]", "coordinar un viaje"],
@@ -64,7 +64,7 @@ function motivoDeVista(hash) {
 }
 
 function faltaCuenta() {
-  return cuentasActivas() && !hayIngreso();
+  return cuentasActivas() && !hayIngreso() && !ES_DEMO;
 }
 
 const motivoInicial = motivoDeVista(location.hash);

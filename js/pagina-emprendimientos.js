@@ -7,11 +7,9 @@ const parametros = new URLSearchParams(location.search);
 let descendente = parametros.get("orden") === "za";
 let vista = parametros.get("vista") === "lista" ? "lista" : "tarjetas";
 
-mostrar("categoria", OpcionesCategoria("Todas las categorías"));
 mostrar("vistas", BotonVista("tarjetas", "Ver en tarjetas", "layout-grid") + BotonVista("lista", "Ver en lista", "list"));
 
 buscador.value = parametros.get("buscar") || "";
-selector.value = buscarCategoria(parametros.get("categoria")) ? parametros.get("categoria") : "";
 
 function actualizarDirectorio() {
   const busqueda = buscador.value.trim();
@@ -63,4 +61,8 @@ document.addEventListener("click", (evento) => {
   }
 });
 
-actualizarDirectorio();
+Directorio.cargar().then(() => {
+  mostrar("categoria", OpcionesCategoria("Todas las categorías"));
+  selector.value = buscarCategoria(parametros.get("categoria")) ? parametros.get("categoria") : "";
+  actualizarDirectorio();
+});

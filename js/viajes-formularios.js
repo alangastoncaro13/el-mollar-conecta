@@ -110,6 +110,32 @@ function leerViaje(formulario, tipo) {
   };
 }
 
+// Pasa un viaje existente al formulario para editarlo.
+function completarViaje(formulario, viaje) {
+  const { elements } = formulario;
+  ["origen", "destino"].forEach((campo) => {
+    const conocida = LOCALIDADES.includes(viaje[campo]);
+    elements[campo].value = conocida ? viaje[campo] : OTRA_LOCALIDAD;
+    elements[`${campo}Otra`].value = conocida ? "" : viaje[campo];
+  });
+  if (viaje.fecha < elements.fecha.min) elements.fecha.min = viaje.fecha;
+  elements.fecha.value = viaje.fecha;
+  elements.hora.value = viaje.hora;
+  elements.trayecto.value = viaje.idaVuelta ? "vuelta" : "ida";
+  elements.observaciones.value = viaje.observaciones;
+  if (viaje.tipo === "necesita") {
+    elements.flexibilidad.value = viaje.flexibilidad;
+    elements.pasajeros.value = String(viaje.pasajeros);
+    return;
+  }
+  elements.lugares.value = String(viaje.lugares);
+  elements.horaRegreso.value = viaje.horaRegreso;
+  elements.frecuencia.value = viaje.dias.length ? "recurrente" : "ocasional";
+  elements.dias.forEach((dia) => { dia.checked = viaje.dias.includes(Number(dia.value)); });
+  elements.equipaje.value = viaje.equipaje;
+  elements.aceptaMandados.checked = viaje.aceptaMandados;
+}
+
 // Suma las reglas que el navegador no conoce. Devuelve true si está todo bien;
 // si no, el navegador señala el primer campo con error.
 function validarViaje(formulario, tipo) {

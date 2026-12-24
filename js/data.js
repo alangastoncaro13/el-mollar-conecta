@@ -51,7 +51,7 @@ const HERRAMIENTAS = [
 const NAVEGACION = [
   { nombre: "Inicio", icono: "house", enlace: "./" },
   { nombre: "Explorar", icono: "layout-grid", enlace: null },
-  { nombre: "Publicar", icono: "plus", enlace: null, destacado: true },
-  { nombre: "Actividad", icono: "message-circle", enlace: null },
+  { nombre: "Publicar", icono: "plus", enlace: "publicaciones.html#publicar", destacado: true },
+  { nombre: "Mensajes", icono: "message-circle", enlace: "mensajes.html", contador: "mensajes" },
   { nombre: "Perfil", icono: "user", enlace: "perfil.html" },
 ];

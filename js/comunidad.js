@@ -1,5 +1,6 @@
 // Lo que comparten Viajes compartidos, Ayuda vecinal, Clasificados y Actividades:
 // fechas, textos permitidos, imágenes y piezas de las publicaciones y sus formularios.
+// Las acciones sobre la base de datos están en js/publicaciones.js y js/coordinacion.js.
 
 // Fecha y hora de Salta (UTC-3, sin horario de verano): "2026-01-31T08:30".
 function ahoraEnSalta() {
@@ -10,6 +11,11 @@ function sumarDias(fecha, dias) {
   const dia = new Date(`${fecha}T12:00:00Z`);
   dia.setUTCDate(dia.getUTCDate() + dias);
   return dia.toISOString().slice(0, 10);
+}
+
+// 0 es domingo.
+function diaDeLaSemana(fecha) {
+  return new Date(`${fecha}T12:00:00Z`).getUTCDay();
 }
 
 // Busca datos personales que no deben quedar a la vista. Devuelve el motivo o "".
@@ -47,15 +53,16 @@ function errorDeImagen(archivo) {
   return archivo.size > PESO_MAXIMO_IMAGEN ? "La imagen pesa más de 5 MB." : "";
 }
 
-// Las fotos propias son direcciones locales y no se pueden recortar.
+// Las del sitio tienen dos tamaños y las de Unsplash, el que se pida. Las
+// recién elegidas todavía están en el dispositivo.
 function direccionFoto({ src }, ancho, alto) {
-  return src.startsWith("https://images.unsplash.com/") ? `${src}?auto=format&fit=crop&q=65&w=${ancho}&h=${alto}` : src;
+  if (src.startsWith("https://images.unsplash.com/")) return `${src}?auto=format&fit=crop&q=65&w=${ancho}&h=${alto}`;
+  return src.startsWith("https://") && ancho <= LADO_MINIATURA ? src.replace(/\.jpg$/, "-m.jpg") : src;
 }
 
+// Solo los ejemplos de la demostración llevan crédito.
 function CreditoFoto({ pagina, autor }) {
-  return pagina
-    ? `Foto ilustrativa: <a href="${texto(pagina)}" target="_blank" rel="noopener">${texto(autor)}, Unsplash</a>`
-    : "Tu foto, solo visible en esta pestaña";
+  return pagina ? `Foto ilustrativa: <a href="${texto(pagina)}" target="_blank" rel="noopener">${texto(autor)}, Unsplash</a>` : "";
 }
 
 function plural(cantidad, uno, varios) {
@@ -78,6 +85,15 @@ function publicadaLegible(fecha) {
   return `Publicado el ${fechaCorta(fecha)}`;
 }
 
+// Momento exacto que devuelve la base: "Hoy, 14:30" o "3 de enero, 14:30".
+function momentoLegible(momento) {
+  const local = new Date(new Date(momento) - 3 * 60 * 60 * 1000).toISOString();
+  const fecha = local.slice(0, 10);
+  const hoy = ahoraEnSalta().slice(0, 10);
+  const dia = { [hoy]: "Hoy", [sumarDias(hoy, -1)]: "Ayer" }[fecha] || fechaCorta(fecha);
+  return `${dia}, ${local.slice(11, 16)}`;
+}
+
 function fechaCorta(fecha) {
   return new Date(`${fecha}T12:00:00Z`).toLocaleDateString("es-AR", { day: "numeric", month: "long", timeZone: "UTC" });
 }
@@ -90,41 +106,15 @@ function Dato(icono, contenido) {
   return contenido ? `<li>${Icono(icono)}<span>${contenido}</span></li>` : "";
 }
 
-function EtiquetaDemo({ propia }) {
-  return `<p class="viaje__demo">${propia ? "Tu publicación de prueba" : "Ejemplo de publicación"}</p>`;
+// Distingue las propias y, en la demostración, los ejemplos.
+function EtiquetaPublicacion({ propia }) {
+  if (ES_DEMO) return '<p class="viaje__demo">Ejemplo</p>';
+  return `<p class="viaje__demo">${propia ? "Tu publicación" : ""}</p>`;
 }
 
 function BotonFlujo(accion, nombre, { solicitud = "", secundario = false, deshabilitado = false } = {}) {
   return `<button class="boton${secundario ? " boton--secundario" : ""}" type="button" data-flujo="${accion}"
     ${solicitud ? `data-solicitud="${texto(solicitud)}"` : ""}${deshabilitado ? " disabled" : ""}>${nombre}</button>`;
-}
-
-// Mensajes que recibirá cada parte cuando existan las notificaciones.
-function AvisosFuturos(avisos) {
-  if (!avisos.length) return "";
-  return `<section class="ficha__bloque">
-    <h2>Avisos</h2>
-    <p class="campo__ayuda">Así se va a enterar cada parte. Hoy no se envía ninguno.</p>
-    <ul class="avisos">${avisos.map(({ para, mensaje }) => `<li>${Icono("bell")}<span><strong>${para === "publica" ? "A quien publicó" : "A quien respondió"}:</strong> ${texto(mensaje)}</span></li>`).join("")}</ul>
-  </section>`;
-}
-
-// motivos: lista de textos.
-function Reporte(motivos) {
-  return `<details class="reporte">
-    <summary>${Icono("flag")}Reportar</summary>
-    <form class="reporte__formulario">
-      <div class="campo">
-        <label for="reporte-sobre">¿Qué querés reportar?</label>
-        <select id="reporte-sobre"><option>Esta publicación</option><option>A esta persona</option></select>
-      </div>
-      <div class="campo">
-        <label for="reporte-motivo">Motivo</label>
-        <select id="reporte-motivo">${motivos.map((motivo) => `<option>${motivo}</option>`).join("")}</select>
-      </div>
-      <button class="boton" type="submit" disabled>Envío todavía no habilitado</button>
-    </form>
-  </details>`;
 }
 
 function opciones(lista, elegida) {
@@ -155,4 +145,59 @@ function actualizarCondicionales(formulario) {
     bloque.hidden = !visible;
     bloque.querySelectorAll("input, select, textarea").forEach((control) => { control.disabled = !visible; });
   });
+}
+
+// Muestra una lista larga de a CANTIDAD_POR_PARTE. Lo oculto no carga sus fotos.
+const CANTIDAD_POR_PARTE = 24;
+function mostrarPorPartes(lista) {
+  lista.parentElement.querySelector(".ver-mas")?.remove();
+  const ocultos = [...lista.children].slice(CANTIDAD_POR_PARTE);
+  if (!ocultos.length) return;
+  ocultos.forEach((elemento) => { elemento.hidden = true; });
+  lista.insertAdjacentHTML("afterend", '<button class="boton boton--secundario ver-mas" type="button">Ver más</button>');
+  const boton = lista.nextElementSibling;
+  boton.addEventListener("click", () => {
+    ocultos.splice(0, CANTIDAD_POR_PARTE).forEach((elemento, i) => {
+      elemento.hidden = false;
+      if (!i) elemento.querySelector("a, button")?.focus();
+    });
+    if (!ocultos.length) boton.remove();
+  });
+}
+
+const TIPOS_COMUNICADO = {
+  servicios: "Corte de servicio",
+  circulacion: "Circulación",
+  comunidad: "Aviso comunitario",
+  novedades: "Novedad",
+  actividades: "Actividad especial",
+  informacion: "Información",
+};
+
+function Comunicado({ id, tipo, titulo, cuerpo, publica_en: fecha }) {
+  return `<li class="comunicado" id="comunicado-${id}">
+    <p class="comunicado__tipo">${TIPOS_COMUNICADO[tipo]}</p>
+    <h3>${texto(titulo)}</h3>
+    <p class="comunicado__cuerpo">${texto(cuerpo)}</p>
+    <small>Administración de El Mollar Conecta · ${momentoLegible(fecha)}. No es un aviso oficial del barrio ni de una autoridad.</small>
+  </li>`;
+}
+
+function pedirComunicados(cantidad) {
+  return Conexion.pedir(Conexion.tabla("comunicados").select("id, tipo, titulo, cuerpo, publica_en").order("publica_en", { ascending: false }).limit(cantidad));
+}
+
+// Dibuja una vista y, si falla la conexión, lo dice y deja reintentar.
+async function intentar(dibujar) {
+  document.getElementById("problema")?.remove();
+  try {
+    await dibujar();
+  } catch (error) {
+    console.error(error);
+    document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="sin-resultados" id="problema" role="alert">
+      <p>${texto(error.message)}</p>
+      <button class="boton" type="button">Probar otra vez</button>
+    </div>`);
+    document.querySelector("#problema button").addEventListener("click", () => intentar(dibujar));
+  }
 }

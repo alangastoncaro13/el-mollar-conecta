@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
   <title>Actividades y experiencias | El Mollar Conecta</title>
   <meta name="description" content="Encuentros, talleres, deportes y grupos de interés entre vecinos de El Mollar, Cerrillos, Salta. Gratis y sin comisiones.">
   <meta name="theme-color" content="#fdfaf5">
@@ -18,12 +20,14 @@
   <link rel="stylesheet" href="css/viajes.css">
   <link rel="stylesheet" href="css/ayuda.css">
   <link rel="stylesheet" href="css/clasificados.css">
-  <link rel="stylesheet" href="css/actividades.css">
   <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/actividades.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
   <script src="js/components.js" defer></script>
   <script src="js/emprendimientos.js" defer></script>
   <script src="js/directorio.js" defer></script>
@@ -31,6 +35,8 @@
   <script src="js/comun.js" defer></script>
   <script src="js/acceso.js" defer></script>
   <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/coordinacion.js" defer></script>
   <script src="js/actividades-datos.js" defer></script>
   <script src="js/actividades-logica.js" defer></script>
   <script src="js/actividades-repositorio.js" defer></script>
@@ -70,10 +76,6 @@
         <a href="#mis-actividades"><span data-icono="list-checks"></span><span>Mis actividades<span id="cantidad-propias"></span></span></a>
       </nav>
 
-      <p class="nota">
-        <span data-icono="info"></span>
-        <span><strong>Demostración.</strong> Actividades, personas y precios de ejemplo: no son convocatorias reales.</span>
-      </p>
 
       <form class="filtros-clasificados" id="filtros-actividades" role="search" aria-label="Actividades">
         <div class="buscar-clasificados">
@@ -146,14 +148,10 @@
     <div class="vista-angosta" data-vista="proponer" hidden>
       <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Actividades</a>
       <h1 id="titulo-formulario">Proponer una actividad</h1>
-      <p class="nota">
-        <span data-icono="info"></span>
-        <span><strong>Es una prueba.</strong> Los datos y la imagen quedan solo en esta pestaña y se borran al recargar.</span>
-      </p>
       <form class="formulario" id="formulario-actividad">
         <div class="campos-viaje" id="campos-actividad"></div>
-        <p class="error-clasificado" id="error-actividad" role="alert" hidden></p>
-        <button class="boton boton--grande" id="enviar-actividad" type="submit">Probar publicación</button>
+        <p class="error-formulario" id="error-actividad" role="alert" hidden></p>
+        <button class="boton boton--grande" id="enviar-actividad" type="submit">Publicar</button>
       </form>
     </div>
 
@@ -165,7 +163,6 @@
     <div class="vista-angosta" data-vista="mis-actividades" hidden>
       <a class="volver" href="#lista"><span data-icono="arrow-left"></span>Actividades</a>
       <h1>Mis actividades</h1>
-      <p class="campo__ayuda">Incluye dos ejemplos para que pruebes cómo se organizan. Se borra al recargar.</p>
       <div id="lista-mis-actividades"></div>
       <a class="boton boton--grande" href="#proponer"><span data-icono="plus"></span>Proponer una actividad</a>
     </div>
@@ -205,9 +202,9 @@
 
       <h2>Tus datos</h2>
       <ul class="principios">
-        <li>Se muestra una zona aproximada. El punto de encuentro exacto se va a compartir solo con quienes estén confirmados.</li>
+        <li>Se muestra una zona aproximada. El punto de encuentro exacto se comparte solo con quienes estén confirmados.</li>
         <li>No publiques un domicilio particular, el tuyo o el de otra persona, ni teléfonos o documentos.</li>
-        <li>Los nombres de los participantes los va a ver solo quien organiza. El resto ve la cantidad.</li>
+        <li>Los nombres de los participantes los ve solo quien organiza. El resto ve la cantidad.</li>
       </ul>
 
       <h2>Antes de ir</h2>
@@ -215,7 +212,7 @@
         <li>La primera vez, encontrate en un lugar conocido y avisale a alguien adónde vas.</li>
         <li>En actividades físicas, tené en cuenta tu estado de salud.</li>
         <li>Si no podés ir, cancelá: tu lugar le sirve a otra persona.</li>
-        <li>Si algo no está bien, se va a poder reportar para que la administración lo revise. El envío de reportes todavía no está habilitado.</li>
+        <li>Si algo no está bien, reportalo para que la administración lo revise.</li>
       </ul>
     </div>
 

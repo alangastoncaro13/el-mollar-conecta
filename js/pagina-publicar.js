@@ -1,35 +1,143 @@
-// Formulario de solicitud. Solo interfaz: no envía ni guarda ningún dato.
-//
-// Para habilitarlo hace falta un servicio que reciba las solicitudes y las deje
-// pendientes hasta que la administración las apruebe.
+// Solicitud para sumar un emprendimiento, o para cambiar uno propio con
+// publicar-emprendimiento.html?id=... Nada se publica hasta que la
+// administración lo aprueba.
 
-const CAMPOS = [
-  { id: "nombre", etiqueta: "Nombre del emprendimiento", control: '<input id="nombre" name="nombre" required maxlength="80">' },
-  { id: "responsable", etiqueta: "Responsable", ayuda: "Nombre y apellido de quien presenta la solicitud.", control: '<input id="responsable" name="responsable" autocomplete="name" aria-describedby="responsable-ayuda" required maxlength="80">' },
-  { id: "categoria", etiqueta: "Categoría", control: `<select id="categoria" name="categoria" required>${OpcionesCategoria("Elegí una categoría")}</select>` },
-  { id: "descripcion", etiqueta: "Descripción", ayuda: "Contá en pocas líneas qué hacés.", control: '<textarea id="descripcion" name="descripcion" rows="4" aria-describedby="descripcion-ayuda" required maxlength="600"></textarea>' },
-  { id: "ofrece", etiqueta: "Productos o servicios", ayuda: "Escribí uno por línea.", control: '<textarea id="ofrece" name="ofrece" rows="4" aria-describedby="ofrece-ayuda" required maxlength="600"></textarea>' },
-  { id: "contacto", etiqueta: "Teléfono o correo de contacto", control: '<input id="contacto" name="contacto" required maxlength="120">' },
-  { id: "web", etiqueta: "Página web", opcional: true, control: '<input id="web" name="web" type="url" inputmode="url" placeholder="https://">' },
-  { id: "imagen", etiqueta: "Imagen", opcional: true, ayuda: "Una foto propia o que tengas permiso para usar.", control: '<input id="imagen" name="imagen" type="file" accept="image/*" aria-describedby="imagen-ayuda">' },
-];
+const TIPOS_CONTACTO = [["", "Sin publicar"], ...Object.entries(CONTACTOS).map(([tipo, { nombre }]) => [tipo, nombre])];
+const CONTACTOS_PUBLICOS = 2;
+const formularioSolicitud = document.getElementById("solicitud");
+const idEmprendimiento = new URLSearchParams(location.search).get("id");
+let portadaElegida = null;
 
-const DATOS_PUBLICABLES = [
-  { valor: "comerciales", etiqueta: "Nombre, categoría, descripción y productos o servicios" },
-  { valor: "responsable", etiqueta: "Nombre del responsable" },
-  { valor: "contacto", etiqueta: "Teléfono o correo de contacto" },
-  { valor: "web", etiqueta: "Página web" },
-  { valor: "imagen", etiqueta: "Imagen" },
-];
+function CampoSolicitud({ nombre, etiqueta, ayuda, opcional, maximo, filas, atributos = "" }) {
+  const propiedades = `id="${nombre}" name="${nombre}" maxlength="${maximo}"${opcional ? "" : " required"}${ayuda ? ` aria-describedby="${nombre}-ayuda"` : ""} ${atributos}`;
+  return Campo({ id: nombre, etiqueta, ayuda, opcional, control: filas ? `<textarea ${propiedades} rows="${filas}"></textarea>` : `<input ${propiedades}>` });
+}
+
+function CamposPublicos() {
+  return `
+    ${CampoSolicitud({ nombre: "nombre", etiqueta: "Nombre del emprendimiento", maximo: 80, atributos: 'minlength="2"' })}
+    ${Campo({ id: "categoria", etiqueta: "Categoría", control: `<select id="categoria" name="categoria" required>${OpcionesCategoria("Elegí una categoría")}</select>` })}
+    ${CampoSolicitud({ nombre: "resumen", etiqueta: "En una frase", ayuda: "Se ve en la tarjeta del directorio.", maximo: 200, atributos: 'minlength="10"' })}
+    ${CampoSolicitud({ nombre: "descripcion", etiqueta: "Descripción", opcional: true, maximo: 1200, filas: 4 })}
+    ${CampoSolicitud({ nombre: "ofrece", etiqueta: "Productos o servicios", ayuda: "Escribí uno por línea, hasta 20.", opcional: true, maximo: 1200, filas: 4 })}
+    ${CampoSolicitud({ nombre: "modalidad", etiqueta: "Cómo trabajás", ayuda: "Por ejemplo, con turno previo.", opcional: true, maximo: 300 })}
+    ${CampoSolicitud({ nombre: "horarios", etiqueta: "Horarios", opcional: true, maximo: 120 })}
+    ${CampoSolicitud({ nombre: "zona", etiqueta: "Zona de atención", opcional: true, maximo: 80 })}
+    ${CampoSolicitud({ nombre: "web", etiqueta: "Página web", opcional: true, maximo: 300, atributos: 'type="url" inputmode="url" pattern="https://.+" title="Tiene que empezar con https://" placeholder="https://"' })}
+    <div>
+      ${Campo({ id: "imagen", etiqueta: "Imagen", opcional: true, ayuda: "JPG, PNG o WebP de hasta 5 MB. Propia o con permiso para usarla.", control: `<input id="imagen" type="file" accept="${TIPOS_IMAGEN.join(",")}" aria-describedby="imagen-ayuda">` })}
+      <p class="campo__ayuda" id="mensaje-imagen" role="status"></p>
+      <div class="vista-previa" id="vista-previa"></div>
+    </div>
+    <fieldset>
+      <legend>Contacto público <span class="campo__opcional">(opcional)</span></legend>
+      <p class="campo__ayuda">Cargá solo lo que quieras que vea cualquiera. También te van a poder escribir en privado por acá.</p>
+      ${Array.from({ length: CONTACTOS_PUBLICOS }, (_, i) => `<div class="campos-dobles">
+        ${Campo({ id: `contacto-tipo-${i}`, etiqueta: "Medio", control: `<select id="contacto-tipo-${i}" name="contactoTipo">${opciones(TIPOS_CONTACTO)}</select>` })}
+        ${Campo({ id: `contacto-valor-${i}`, etiqueta: "Número, correo o usuario", control: `<input id="contacto-valor-${i}" name="contactoValor" maxlength="80">` })}
+      </div>`).join("")}
+    </fieldset>`;
+}
+
+function CamposPrivados() {
+  return `
+    ${CampoSolicitud({ nombre: "responsable", etiqueta: "Responsable", ayuda: "Nombre y apellido.", maximo: 80, atributos: 'minlength="3" autocomplete="name"' })}
+    ${CampoSolicitud({ nombre: "contacto", etiqueta: "Teléfono o correo", ayuda: "Para que la administración pueda consultarte.", maximo: 120, atributos: 'minlength="5"' })}`;
+}
 
 mostrar("volver-icono", Icono("arrow-left"));
-mostrar("aviso-envio-icono", Icono("info"));
-mostrar("campos", CAMPOS.map(Campo).join(""));
-mostrar("datos-publicables", DATOS_PUBLICABLES.map((dato) => Casilla({ nombre: "publicar", ...dato })).join(""));
-mostrar("autorizacion", Casilla({
-  nombre: "autorizacion",
-  etiqueta: "Autorizo a El Mollar Conecta a publicar los datos comerciales que seleccioné.",
-  requerida: true,
-}));
 
-document.getElementById("solicitud").addEventListener("submit", (evento) => evento.preventDefault());
+function mostrarPortada(mensaje = "") {
+  mostrar("vista-previa", portadaElegida
+    ? `<img src="${texto(portadaElegida.src)}" alt="Imagen elegida"><button class="enlace" type="button" data-quitar-imagen>Quitar imagen</button>` : "");
+  document.getElementById("mensaje-imagen").textContent = mensaje;
+}
+
+// De la ficha guardada, o de los cambios que están en revisión, al formulario.
+function completarSolicitud(ficha) {
+  const datos = { ...ficha, ...ficha.propuesta };
+  const { elements } = formularioSolicitud;
+  ["nombre", "categoria", "resumen", "descripcion", "modalidad", "horarios", "zona", "web"].forEach((campo) => { elements[campo].value = datos[campo] || ""; });
+  ["responsable", "contacto"].forEach((campo) => { elements[campo].value = ficha[campo] || ""; });
+  elements.ofrece.value = (datos.ofrece || []).join("\n");
+  (datos.contactos || []).slice(0, CONTACTOS_PUBLICOS).forEach(({ tipo, valor }, i) => {
+    elements.contactoTipo[i].value = tipo;
+    elements.contactoValor[i].value = valor;
+  });
+  portadaElegida = datos.portada ? fotoGuardada(datos.portada) : null;
+  mostrarPortada();
+}
+
+function leerSolicitud(portada) {
+  const datos = new FormData(formularioSolicitud);
+  const leer = (campo) => (datos.get(campo) || "").trim();
+  const valores = datos.getAll("contactoValor");
+  return {
+    ...Object.fromEntries(["nombre", "categoria", "resumen", "descripcion", "modalidad", "horarios", "zona", "web", "responsable", "contacto"].map((campo) => [campo, leer(campo)])),
+    ofrece: leer("ofrece").split("\n").map((item) => item.trim()).filter(Boolean).slice(0, 20),
+    contactos: datos.getAll("contactoTipo").map((tipo, i) => ({ tipo, valor: valores[i].trim() })).filter(({ tipo, valor }) => tipo && valor),
+    portada,
+    autorizacion: datos.has("autorizacion"),
+  };
+}
+
+const NOTAS_ESTADO = {
+  pendiente: () => "Está en revisión. Si cambiás algo, revisamos la versión nueva.",
+  cambios_solicitados: (motivo) => `Te pidieron cambios: ${motivo}`,
+  aprobado: (motivo, propuesta) => (propuesta
+    ? "Está publicado y tus últimos cambios están en revisión."
+    : `Está publicado. Los cambios se ven cuando la administración los aprueba.${motivo ? ` La última vez no los aplicamos: ${motivo}` : ""}`),
+  rechazado: (motivo) => `No lo aprobamos. Motivo: ${motivo}. Podés corregirlo y enviarlo otra vez.`,
+  suspendido: (motivo) => `Está suspendido y no se puede editar. Motivo: ${motivo}`,
+};
+
+async function preparar() {
+  await Directorio.cargar();
+  mostrar("campos", CamposPublicos());
+  mostrar("campos-privados", CamposPrivados());
+  mostrar("autorizacion", Casilla({
+    nombre: "autorizacion",
+    etiqueta: "Soy responsable del emprendimiento y autorizo a publicar estos datos en El Mollar Conecta.",
+    requerida: true,
+  }));
+  if (!idEmprendimiento || !hayIngreso()) return;
+  const ficha = (await Conexion.llamar("mis_emprendimientos")).find(({ id }) => id === idEmprendimiento);
+  if (!ficha) return;
+  document.querySelector("h1").textContent = "Editar mi emprendimiento";
+  document.getElementById("enviar-solicitud").textContent = "Enviar cambios";
+  mostrar("estado-solicitud", `<p class="nota">${Icono("info")}<span>${texto(NOTAS_ESTADO[ficha.estado](ficha.motivo_estado, ficha.propuesta))}</span></p>`);
+  completarSolicitud(ficha);
+  document.getElementById("enviar-solicitud").disabled = ficha.estado === "suspendido";
+  formularioSolicitud.dataset.id = ficha.id;
+}
+
+formularioSolicitud.addEventListener("change", ({ target }) => {
+  if (target.id !== "imagen") return;
+  const [archivo] = target.files;
+  const mensaje = errorDeImagen(archivo);
+  if (archivo && !mensaje) portadaElegida = { archivo, src: URL.createObjectURL(archivo) };
+  target.value = "";
+  mostrarPortada(mensaje);
+});
+
+formularioSolicitud.addEventListener("click", ({ target }) => {
+  if (!target.closest("[data-quitar-imagen]")) return;
+  portadaElegida = null;
+  mostrarPortada();
+});
+
+formularioSolicitud.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  ocupar(document.getElementById("enviar-solicitud"), async () => {
+    const [portada = ""] = await Imagenes.subir(portadaElegida ? [portadaElegida] : []);
+    await Conexion.llamar("enviar_emprendimiento", { p_datos: leerSolicitud(portada), p_id: formularioSolicitud.dataset.id || null });
+    document.querySelector("main").innerHTML = `<div class="sin-resultados">
+      <span class="cuenta__icono">${Icono("check")}</span>
+      <h1>Recibimos tu solicitud</h1>
+      <p>La administración la va a revisar. Te avisamos en Notificaciones cuando haya una respuesta.</p>
+      <a class="boton" href="perfil.html#emprendimientos">Ver mis emprendimientos</a></div>`;
+    window.scrollTo(0, 0);
+  }, formularioSolicitud);
+});
+
+intentar(preparar);

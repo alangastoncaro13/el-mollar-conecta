@@ -1,85 +1,47 @@
-// Único acceso a los clasificados y a los favoritos.
-//
-// Hoy es una demostración: todo vive en la memoria de esta pestaña y se borra
-// al recargar. No se envía, no se guarda y nadie más lo ve. Para conectar una
-// base de datos se reemplaza este archivo y se mantienen los nombres de las
-// funciones, que ya son asíncronas. Ver docs/clasificados-base-de-datos.md.
+// Único acceso a los clasificados y a los favoritos. Traduce entre lo que guarda
+// la base de datos y los nombres que usa la página. Ver docs/clasificados-base-de-datos.md.
 
 const RepositorioClasificados = (() => {
-  let contador = 0;
-  const hoy = () => ahoraEnSalta().slice(0, 10);
-  const favoritos = new Set();
+  const aClasificado = (ficha) => ({
+    ...datosComunes(ficha),
+    tipo: ficha.tipo,
+    categoria: ficha.categoria,
+    descripcion: ficha.descripcion,
+    condicion: ficha.condicion || "",
+    precio: ficha.precio,
+    moneda: ficha.moneda,
+    negociable: ficha.negociable,
+    aCambio: ficha.a_cambio || "",
+    zona: ficha.zona,
+    entregas: ficha.entregas,
+    detalles: ficha.detalles,
+    estado: ficha.estado,
+  });
 
-  const clasificados = EJEMPLOS_CLASIFICADOS.map(({ haceDias, ...ejemplo }) => ({
-    estado: "activo",
-    propia: false,
-    ...ejemplo,
-    publicada: sumarDias(hoy(), -haceDias),
-  }));
-
-  // Devuelve copias: la página no puede cambiar los datos por su cuenta.
-  const copia = (clasificado) => (clasificado
-    ? { ...JSON.parse(JSON.stringify(clasificado)), guardado: favoritos.has(clasificado.id) }
-    : null);
-
-  function buscarPropia(id) {
-    const clasificado = clasificados.find((item) => item.id === id);
-    if (!clasificado?.propia) throw new Error("Solo quien publicó puede hacer este cambio.");
-    return clasificado;
-  }
-
-  function controlar(datos) {
-    const motivo = motivoParaNoPublicar(datos, clasificados.filter(({ propia }) => propia));
-    if (motivo) throw new Error(motivo);
-  }
+  const aFicha = ({ aCambio, condicion, moneda, fotos, ...datos }) => ({
+    ...datos, a_cambio: aCambio || null, condicion: condicion || null, moneda: moneda || null,
+  });
 
   return {
     async listar() {
-      return clasificados.map(copia);
+      return (await Publicaciones.listar("clasificados")).map(aClasificado);
     },
 
     async obtener(id) {
-      return copia(clasificados.find((clasificado) => clasificado.id === id));
+      const ficha = await Publicaciones.obtener("clasificados", id);
+      return ficha && aClasificado(ficha);
     },
 
-    async publicar(datos) {
-      controlar(datos);
-      const clasificado = { ...datos, id: `prueba-${contador += 1}`, nombre: "Vos", propia: true, estado: "activo", publicada: hoy() };
-      clasificados.push(clasificado);
-      return copia(clasificado);
+    // Con id, edita. anteriores: rutas de las fotos que tenía. Devuelve el id.
+    publicar(datos, { id, anteriores } = {}) {
+      return Publicaciones.publicar("clasificados", aFicha(datos), { id, fotos: datos.fotos, anteriores });
     },
 
-    async editar(id, datos) {
-      const clasificado = buscarPropia(id);
-      if (esVisible(clasificado)) controlar({ ...datos, id });
-      Object.assign(clasificado, datos);
-    },
-
-    async cambiarPrecio(id, { precio, moneda }) {
-      Object.assign(buscarPropia(id), { precio, moneda });
-    },
-
+    cambiarPrecio: (id, { precio, moneda }) => Publicaciones.cambiarPrecio(id, precio, moneda),
     // estado: activo, reservado, pausado, vendido o resuelto. Al volver a
     // activar una vencida o ya cerrada, la fecha se renueva.
-    async cambiarEstado(id, estado) {
-      const clasificado = buscarPropia(id);
-      if (estado === "activo") {
-        if (!esVisible(clasificado)) controlar(clasificado);
-        const vencida = hoy() > sumarDias(clasificado.publicada, LIMITES_CLASIFICADOS.vigencia);
-        if (vencida || ["vendido", "resuelto"].includes(clasificado.estado)) clasificado.publicada = hoy();
-      }
-      clasificado.estado = estado;
-    },
-
-    async eliminar(id) {
-      clasificados.splice(clasificados.indexOf(buscarPropia(id)), 1);
-      favoritos.delete(id);
-    },
-
+    cambiarEstado: (id, estado) => Publicaciones.cambiarEstado(id, estado),
     // Devuelve true si quedó guardado.
-    async alternarFavorito(id) {
-      if (!favoritos.delete(id)) favoritos.add(id);
-      return favoritos.has(id);
-    },
+    alternarFavorito: (id, guardado) => Publicaciones.alternarFavorito(id, guardado),
   };
 })();

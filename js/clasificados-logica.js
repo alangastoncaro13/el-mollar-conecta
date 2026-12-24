@@ -1,5 +1,6 @@
 // Reglas de Clasificados. Son funciones puras: no tocan la página ni guardan
-// nada. La futura base de datos debe aplicar estas mismas reglas.
+// nada. Sirven para mostrar; la base de datos aplica las mismas y es la que
+// decide (supabase/migrations).
 
 function categoriaClasificado(id) {
   return CATEGORIAS_CLASIFICADOS.find((categoria) => categoria.id === id);
@@ -12,7 +13,7 @@ function estadoDeClasificado({ estado, publicada }, hoy = ahoraEnSalta().slice(0
 }
 
 function esVisible(clasificado) {
-  return ["activo", "reservado"].includes(estadoDeClasificado(clasificado));
+  return ["activo", "reservado"].includes(estadoDeClasificado(clasificado)) && !clasificado.archivada && !clasificado.oculta;
 }
 
 function precioLegible({ tipo, precio, moneda }) {
@@ -74,16 +75,4 @@ const PRODUCTOS_PROHIBIDOS = [
 function productoProhibido(valor) {
   const encontrado = PRODUCTOS_PROHIBIDOS.find(({ patron }) => patron.test(normalizar(valor)));
   return encontrado ? `Parece una publicación de ${encontrado.nombre}, que no están permitidos. Si no lo es, describilo con otras palabras.` : "";
-}
-
-// Repetidos y exceso de publicaciones. Devuelve el motivo o "".
-function motivoParaNoPublicar(datos, propias) {
-  const vigentes = propias.filter((clasificado) => clasificado.id !== datos.id && esVisible(clasificado));
-  if (vigentes.some(({ tipo, titulo }) => tipo === datos.tipo && normalizar(titulo) === normalizar(datos.titulo))) {
-    return "Ya tenés una publicación activa con este título. Podés editarla desde Mis clasificados.";
-  }
-  if (vigentes.length >= LIMITES_CLASIFICADOS.activas) {
-    return `Llegaste a ${LIMITES_CLASIFICADOS.activas} publicaciones activas. Si vendés en forma habitual, tu lugar es el directorio de emprendimientos.`;
-  }
-  return "";
 }
