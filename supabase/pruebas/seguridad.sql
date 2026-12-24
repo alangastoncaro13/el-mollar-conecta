@@ -554,8 +554,56 @@ select set_config('prueba.con_web', public.preparar_emprendimiento(pg_temp.ficha
 reset role;
 select pg_temp.verifica((select web = 'https://ejemplo.invalid/tienda' from public.emprendimientos where id = current_setting('prueba.con_web')), 'un emprendimiento puede enlazar su página');
 
+-- Explorar, Mi actividad y quitar a un participante
+select pg_temp.entrar(pg_temp.dato('gala'));
+set local role authenticated;
+select pg_temp.guardar('explorado', public.publicar('ayuda', pg_temp.ayuda('Préstamo de escaleras')));
+select pg_temp.guardar('grupo_gala', public.publicar('actividades', '{"modalidad": "interes", "categoria": "deportes", "titulo": "Grupo de Gala", "descripcion": "Prueba", "organizador": "Vecinos", "zona": "El Mollar", "publico": "adultos", "frecuencia": "semanal"}'));
+reset role;
+select set_config('request.jwt.claims', '', true), set_config('request.jwt.claim.sub', '', true);
+set local role anon;
+select pg_temp.verifica((select count(*) = 1 and bool_and(e ->> 'modulo' = 'ayuda') from public.explorar('prestamos ESCALERA') e), 'se busca sin acentos ni plural');
+select pg_temp.verifica((select count(*) = 0 from public.explorar('escalera inexistente') e), 'tienen que estar todas las palabras');
+select pg_temp.verifica((select count(*) = 0 from public.explorar('escalera', 'viajes') e), 'se busca en un solo módulo');
+select pg_temp.verifica((select count(*) = 0 from public.explorar('%') e), 'los comodines no traen todo');
+select pg_temp.verifica((select bool_and(not e ?| array['autor_id', 'nombre', 'solicitudes', 'punto_detalle']) from public.explorar() e), 'explorar no trae datos de las personas');
+select pg_temp.rechaza('select public.mis_movimientos()', 'ver movimientos sin cuenta');
+select pg_temp.rechaza('select public.quitar_participante(gen_random_uuid())', 'quitar participantes sin cuenta');
+reset role;
+select pg_temp.soy('a');
+set local role authenticated;
+select public.responder(pg_temp.dato('grupo_gala'), 1, true);
+select public.responder(pg_temp.dato('explorado'));
+select pg_temp.guardar('pedido_a', (select (m ->> 'solicitud')::uuid from public.mis_movimientos() m where m ->> 'publicacion' = current_setting('prueba.explorado')));
+select pg_temp.verifica((select m ->> 'con' like 'Gala%' and m -> 'recibida' = 'false' from public.mis_movimientos() m where m ->> 'publicacion' = current_setting('prueba.explorado')), 'quien pide ve su solicitud');
+select pg_temp.rechaza($$select public.quitar_participante(pg_temp.dato('pedido_a'))$$, 'quitar en una publicación ajena');
+select pg_temp.entrar(pg_temp.dato('gala'));
+select pg_temp.verifica((public.pendientes() ->> 'actividad')::integer = 1, 'cuenta la solicitud que espera respuesta');
+select pg_temp.rechaza($$select public.quitar_participante(pg_temp.dato('pedido_a'))$$, 'quitar a alguien que todavía no fue aceptado');
+select public.resolver_solicitud(pg_temp.dato('pedido_a'), 'aceptada');
+select pg_temp.verifica((public.pendientes() ->> 'actividad')::integer = 0, 'al responder deja de contarse');
+select public.quitar_participante(pg_temp.dato('pedido_a'));
+select public.quitar_participante((select (m ->> 'solicitud')::uuid from public.mis_movimientos() m where m ->> 'publicacion' = current_setting('prueba.grupo_gala')));
+select pg_temp.verifica((select count(*) = 2 and bool_and(m ->> 'estado' = 'rechazada') from public.mis_movimientos() m where m ->> 'publicacion' in (current_setting('prueba.explorado'), current_setting('prueba.grupo_gala'))), 'quien publicó puede quitar a quien aceptó o se sumó');
+reset role;
+select pg_temp.verifica((select count(*) = 2 from public.notificaciones where usuario_id = '00000000-0000-4000-8000-00000000000a' and mensaje like 'Ya no participás en%'), 'se le avisa a quien fue quitado');
+update public.publicaciones set oculta_en = now(), motivo_oculta = 'Prueba' where id = pg_temp.dato('explorado');
+select pg_temp.entrar(pg_temp.dato('gala'));
+set local role authenticated;
+select pg_temp.verifica((select count(*) = 0 from public.explorar('escalera') e), 'una publicación oculta no se encuentra');
+select pg_temp.entrar('00000000-0000-4000-8000-00000000000a');
+select pg_temp.verifica((select count(*) = 0 from public.mis_movimientos() m where m ->> 'publicacion' = current_setting('prueba.explorado')), 'una publicación oculta tampoco figura en los movimientos de otra persona');
+reset role;
+select pg_temp.guardar('vencido', (select id from public.publicaciones where modulo = 'viajes' and autor_id = pg_temp.dato('gala') limit 1));
+update public.viajes set fecha = current_date - 3 where id = pg_temp.dato('vencido');
+set local role authenticated;
+select pg_temp.verifica((select count(*) = 0 from public.publicaciones_de('viajes') v where v ->> 'id' = current_setting('prueba.vencido')), 'el listado no trae lo vencido de otras personas');
+select pg_temp.entrar(pg_temp.dato('gala'));
+select pg_temp.verifica((select count(*) = 1 from public.publicaciones_de('viajes') v where v ->> 'id' = current_setting('prueba.vencido')), 'quien publicó sí ve lo suyo aunque haya vencido');
+reset role;
+
 -- Ninguna función nueva queda abierta por descuido
-select pg_temp.verifica((select array_agg(proname::text order by proname) = '{emprendimientos_publicos,perfiles_visibles,publicaciones_de}'
+select pg_temp.verifica((select array_agg(proname::text order by proname) = '{emprendimientos_publicos,explorar,perfiles_visibles,publicaciones_de}'
   from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('anon', oid, 'execute')), 'sin cuenta solo se pueden usar las funciones de lectura');
 select pg_temp.verifica((select bool_and(relrowsecurity) from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r'), 'todas las tablas públicas tienen RLS');
 
