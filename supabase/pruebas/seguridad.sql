@@ -325,6 +325,143 @@ select pg_temp.verifica((select count(*) = 0 from public.publicaciones_de('ayuda
 select pg_temp.soy('f');
 select public.reactivar_cuenta('00000000-0000-4000-8000-00000000000c', 'Fin de la prueba');
 
+-- Correcciones de la auditoría. Ana y Dani administran, Fede modera con todos los
+-- permisos, Caro publica y Eva participa.
+reset role;
+update public.roles_usuario set rol = 'administrador' where usuario_id = '00000000-0000-4000-8000-00000000000d';
+update public.roles_usuario set rol = 'moderador', permisos = enum_range(null::public.permiso_moderacion) where usuario_id = '00000000-0000-4000-8000-00000000000f';
+delete from public.bloqueos where usuario_id = '00000000-0000-4000-8000-00000000000e';
+create function pg_temp.ayuda(titulo text) returns jsonb language sql as $$
+  select jsonb_build_object('tipo', 'ofrece', 'categoria', 'otras', 'titulo', titulo, 'descripcion', 'Prueba', 'zona', 'El Mollar');
+$$;
+
+-- Responsables y conversaciones
+select pg_temp.soy('a');
+set local role authenticated;
+select public.asignar_responsable('envios-el-mollar', '00000000-0000-4000-8000-00000000000c');
+select pg_temp.soy('e');
+select pg_temp.guardar('consulta', public.iniciar_conversacion('Consulta de prueba', null, 'envios-el-mollar'));
+select pg_temp.soy('c');
+select pg_temp.verifica((select count(*) = 1 from public.mensajes_de(pg_temp.dato('consulta'))), 'el responsable recibe las consultas');
+select pg_temp.soy('a');
+select public.asignar_responsable('envios-el-mollar', '00000000-0000-4000-8000-00000000000c', false);
+select pg_temp.soy('e');
+select pg_temp.rechaza($$select public.enviar_mensaje(pg_temp.dato('consulta'), 'Hola')$$, 'escribirle a un emprendimiento que se quedó sin responsable');
+select pg_temp.soy('a');
+select public.asignar_responsable('envios-el-mollar', '00000000-0000-4000-8000-00000000000f');
+select pg_temp.soy('e');
+select public.enviar_mensaje(pg_temp.dato('consulta'), 'Para el responsable nuevo');
+select pg_temp.soy('c');
+select pg_temp.rechaza($$select * from public.mensajes_de(pg_temp.dato('consulta'))$$, 'leer las consultas después de dejar de ser responsable');
+select pg_temp.rechaza($$select public.enviar_mensaje(pg_temp.dato('consulta'), 'Hola')$$, 'responder por un emprendimiento que ya no es propio');
+select pg_temp.verifica((select count(*) = 0 from public.notificaciones where enlace like '%' || current_setting('prueba.consulta')), 'los avisos de esas consultas también se van');
+select pg_temp.soy('f');
+select pg_temp.verifica((select count(*) = 2 from public.mensajes_de(pg_temp.dato('consulta'))), 'el responsable nuevo recibe las consultas anteriores');
+select pg_temp.soy('e');
+select pg_temp.verifica((select count(*) = 2 from public.mensajes_de(pg_temp.dato('consulta'))), 'quien consultó conserva su conversación');
+
+-- Moderar sin conflictos de interés
+select pg_temp.soy('f');
+select pg_temp.guardar('de_f', public.publicar('ayuda', pg_temp.ayuda('De quien modera')));
+select pg_temp.soy('a');
+select pg_temp.guardar('de_a', public.publicar('ayuda', pg_temp.ayuda('De la administración')));
+select public.moderar_publicacion(pg_temp.dato('de_f'), 'ocultar', 'Prueba de moderación');
+select pg_temp.soy('f');
+select pg_temp.rechaza($$select public.moderar_publicacion(pg_temp.dato('de_f'), 'restaurar', 'Me la restauro')$$, 'restaurar lo propio siendo moderador');
+select pg_temp.rechaza($$select public.moderar_publicacion(pg_temp.dato('de_a'), 'ocultar', 'Porque sí')$$, 'ocultar algo de la administración siendo moderador');
+select pg_temp.rechaza($$select public.revisar_emprendimiento('envios-el-mollar', 'suspender', 'Porque sí')$$, 'decidir sobre el propio emprendimiento siendo moderador');
+select pg_temp.rechaza($$select public.editar_ficha('envios-el-mollar', '{"nombre": "Otro", "categoria": "logistica", "resumen": "Resumen de prueba"}', 'Porque sí')$$, 'corregir la propia ficha sin aprobación');
+select public.moderar_publicacion(pg_temp.dato('aviso'), 'restaurar', 'Prueba de moderación');
+select pg_temp.soy('e');
+select public.reportar('emprendimiento', 'enganosa', 'Prueba', null, 'envios-el-mollar');
+select pg_temp.soy('a');
+select pg_temp.guardar('reporte', (select max((r ->> 'id')::bigint) from public.admin_reportes() r where r ->> 'emprendimiento_id' = 'envios-el-mollar'));
+select pg_temp.rechaza($$select public.moderar_publicacion(pg_temp.dato('de_a'), 'ocultar', 'Porque sí')$$, 'moderar lo propio habiendo otra persona en la administración');
+select pg_temp.soy('f');
+select pg_temp.verifica((select count(*) = 0 from public.admin_reportes() r where r ->> 'id' = current_setting('prueba.reporte')), 'quien modera no ve quién reportó su emprendimiento');
+select pg_temp.rechaza($$select public.atender_reporte(current_setting('prueba.reporte')::bigint, 'desestimado', 'Porque sí')$$, 'atender un reporte sobre el propio emprendimiento');
+reset role;
+update public.roles_usuario set rol = 'usuario' where rol = 'administrador' and usuario_id <> '00000000-0000-4000-8000-00000000000a';
+select pg_temp.soy('a');
+set local role authenticated;
+select public.asignar_responsable('envios-el-mollar', '00000000-0000-4000-8000-00000000000a');
+select public.atender_reporte(current_setting('prueba.reporte')::bigint, 'desestimado', 'Única administración');
+select pg_temp.verifica((select count(*) = 1 from public.admin_registro() r where r ->> 'accion' = 'reporte_desestimado' and r ->> 'motivo' = 'Única administración'), 'la única persona de la administración puede resolver, y queda registrado');
+
+-- Puntos de encuentro en los grupos
+select pg_temp.soy('c');
+select pg_temp.guardar('grupo', public.publicar('actividades', '{"modalidad": "interes", "categoria": "deportes", "titulo": "Grupo de prueba", "descripcion": "Prueba", "organizador": "Vecinos", "zona": "El Mollar", "publico": "adultos", "frecuencia": "semanal"}'));
+select pg_temp.rechaza($$select public.definir_punto_encuentro(pg_temp.dato('grupo'), 'Casa de Caro')$$, 'mostrar un punto exacto a quien se suma a un grupo sin aprobación');
+
+-- Aceptar solicitudes
+select pg_temp.guardar('viaje_2', public.publicar('viajes', pg_temp.viaje(3)));
+select pg_temp.soy('d');
+select pg_temp.guardar('pedido_2', public.responder(pg_temp.dato('viaje_2')));
+select pg_temp.soy('e');
+select pg_temp.guardar('pedido_3', public.responder(pg_temp.dato('viaje_2')));
+reset role;
+insert into public.suspensiones (usuario_id, motivo) values ('00000000-0000-4000-8000-00000000000d', 'Prueba');
+select pg_temp.soy('c');
+set local role authenticated;
+select pg_temp.rechaza($$select public.resolver_solicitud(pg_temp.dato('pedido_2'), 'aceptada')$$, 'aceptar a una cuenta suspendida');
+reset role;
+delete from public.suspensiones where usuario_id = '00000000-0000-4000-8000-00000000000d';
+update public.viajes set fecha = current_date - 3 where id = pg_temp.dato('viaje_2');
+set local role authenticated;
+select pg_temp.rechaza($$select public.resolver_solicitud(pg_temp.dato('pedido_3'), 'aceptada')$$, 'aceptar una solicitud de un viaje vencido');
+select public.resolver_solicitud(pg_temp.dato('pedido_3'), 'rechazada');
+
+-- Renovar clasificados
+reset role;
+update public.publicaciones set publicada_en = now() - interval '10 days' where id = pg_temp.dato('aviso');
+set local role authenticated;
+select public.cambiar_estado(pg_temp.dato('aviso'), 'vendido');
+select public.cambiar_estado(pg_temp.dato('aviso'), 'activo');
+reset role;
+select pg_temp.verifica((select publicada_en < now() - interval '9 days' from public.publicaciones where id = pg_temp.dato('aviso')), 'reactivar un clasificado vigente no lo pone primero');
+update public.publicaciones set publicada_en = now() - interval '40 days' where id = pg_temp.dato('aviso');
+set local role authenticated;
+select public.cambiar_estado(pg_temp.dato('aviso'), 'activo');
+reset role;
+select pg_temp.verifica((select publicada_en = now() from public.publicaciones where id = pg_temp.dato('aviso')), 'uno vencido sí se renueva');
+
+-- Cambios repetidos
+select pg_temp.soy('e');
+set local role authenticated;
+select public.responder(pg_temp.dato('grupo'));
+select pg_temp.soy('c');
+select public.cambiar_estado(pg_temp.dato('grupo'), case when i % 2 = 0 then 'formado' else 'activo' end) from generate_series(1, 10) i;
+select pg_temp.soy('e');
+select pg_temp.verifica((select count(*) = 1 from public.notificaciones where enlace like '%' || current_setting('prueba.grupo')), 'los avisos iguales sin leer no se repiten');
+select pg_temp.soy('c');
+select pg_temp.rechaza($$select public.cambiar_estado(pg_temp.dato('grupo'), case when i % 2 = 0 then 'formado' else 'activo' end) from generate_series(1, 60) i$$, 'hacer cambios sin límite');
+select pg_temp.rechaza($$select public.publicar('viajes', pg_temp.viaje(3), pg_temp.dato('viaje_2')) from generate_series(1, 60)$$, 'editar sin límite');
+
+-- Términos vigentes
+reset role;
+delete from public.aceptaciones where usuario_id = '00000000-0000-4000-8000-00000000000e' and documento = 'terminos';
+select pg_temp.soy('e');
+set local role authenticated;
+select pg_temp.rechaza($$select public.publicar('ayuda', pg_temp.ayuda('Sin aceptar'))$$, 'publicar sin aceptar los términos vigentes');
+select pg_temp.rechaza($$select public.enviar_mensaje(pg_temp.dato('consulta'), 'Hola')$$, 'escribir sin aceptar los términos vigentes');
+select pg_temp.rechaza($$select public.responder(pg_temp.dato('de_a'))$$, 'responder sin aceptar los términos vigentes');
+select public.aceptar_documentos('2026-12-24', '2026-12-24');
+select public.enviar_mensaje(pg_temp.dato('consulta'), 'Ya los acepté');
+
+-- Fotos de perfil
+insert into storage.objects (bucket_id, name) select 'avatares', auth.uid() || '/' || gen_random_uuid() || '.jpg' from generate_series(1, 1);
+reset role;
+insert into storage.objects (bucket_id, name) select 'avatares', auth.uid() || '/' || gen_random_uuid() || '.jpg' from generate_series(1, 4);
+set local role authenticated;
+select pg_temp.rechaza($$insert into storage.objects (bucket_id, name) values ('avatares', auth.uid() || '/' || gen_random_uuid() || '.jpg')$$, 'guardar fotos de perfil sin límite');
+
+-- Comunicados
+set local role anon;
+select pg_temp.verifica((select count(titulo) >= 1 from public.comunicados), 'sin cuenta se leen los comunicados');
+select pg_temp.rechaza('select autor_id from public.comunicados', 'ver qué cuenta publicó un comunicado');
+reset role;
+set local role authenticated;
+
 -- Eliminar una cuenta con publicaciones, mensajes y un emprendimiento
 select pg_temp.soy('c');
 select public.eliminar_mi_cuenta();
