@@ -18,6 +18,21 @@ Después de aplicar las migraciones en Supabase se compararon las dos bases: fun
 | Recorridos con una vecina, la administración y una visita | 31 de 31 |
 | 24 vistas en celular sin cuenta y 42 en computadora con administración | Sin errores ni contenido desbordado |
 
+## Repetición en la auditoría
+
+El mismo día, sobre el commit `3fef818` y otra copia local creada desde cero:
+
+| Prueba | Resultado |
+| --- | --- |
+| `seguridad.sql` | 153 de 153 |
+| `simultaneas.sh` | 4 de 4 |
+| 21 vistas sin cuenta, en celular y en computadora | Sin errores ni contenido desbordado |
+| Recorrido con dos vecinos, una visita y la administración: publicar, solicitar, aceptar, avisar, escribir en privado y abrir el panel | 9 de 9 |
+| Archivos publicados comparados con el repositorio | 100 de 100 iguales |
+| Lectura de datos privados sin cuenta, en el proyecto publicado | Rechazada |
+
+Las 153 comprobaciones no cubren todo: cada corrección tiene que sumar su caso. Ver [Seguridad](SECURITY.md#riesgos-abiertos).
+
 ## Resultado de cada punto
 
 | Qué se probó | Cómo | Resultado |

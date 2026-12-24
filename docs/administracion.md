@@ -57,7 +57,7 @@ Un correo confirmado no prueba quién es alguien ni dónde vive. La marca de res
 
 ## Abrir el registro a los vecinos
 
-Hoy está cerrado. Para abrirlo hace falta:
+Hoy está en prueba. Para abrirlo hace falta:
 
 1. configurar un servicio de correo, como explica [Cuentas y seguridad](cuentas-y-seguridad.md);
 2. que un profesional revise los términos y la política de privacidad;
