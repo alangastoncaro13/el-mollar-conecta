@@ -44,7 +44,7 @@ function CamposActividad() {
     </div>
     <div data-si="repite=si">${Campo({ id: "actividad-fin", etiqueta: "Se repite hasta", opcional: true, control: `<input id="actividad-fin" name="fin" type="date" min="${hoy}">` })}</div>
 
-    ${CampoTexto({ nombre: "zona", etiqueta: "Lugar o zona aproximada", ayuda: "Por ejemplo, cerca de la plaza. El punto exacto lo cargás después y lo ven solo quienes participan.", maximo: 60 })}
+    ${CampoTexto({ nombre: "zona", etiqueta: "Lugar o zona aproximada", ayuda: "Por ejemplo, cerca de la plaza. El punto exacto no va acá.", maximo: 60 })}
     <div data-si="modalidad=encuentro|organizada">${Campo({ id: "actividad-cupo", etiqueta: "Cantidad máxima de participantes", opcional: true, control: '<input id="actividad-cupo" name="cupo" type="number" inputmode="numeric" min="1" max="500" step="1">' })}</div>
     ${CampoLista({ nombre: "publico", etiqueta: "¿Para quién es?", ayuda: "Los menores participan con autorización y acompañados por un adulto responsable.", lista: Object.entries(PUBLICOS) })}
     ${CampoTexto({ nombre: "requisitos", etiqueta: "Requisitos para participar", maximo: 300, filas: 2, opcional: true })}

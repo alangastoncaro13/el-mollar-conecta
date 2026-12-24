@@ -21,7 +21,7 @@ const Conexion = (() => {
   const MENSAJES = {
     invalid_credentials: "El correo o la contraseña no coinciden.",
     email_not_confirmed: "Falta confirmar tu correo. Buscá el mensaje que te enviamos.",
-    email_address_not_authorized: "El registro todavía está en prueba y no puede enviar correos a esa dirección.",
+    email_address_not_authorized: "Todavía no podemos enviar correos a esa dirección.",
     email_address_invalid: "Revisá el correo: no parece válido.",
     over_email_send_rate_limit: "Se enviaron muchos correos seguidos. Esperá un rato y probá otra vez.",
     over_request_rate_limit: "Hubo muchos intentos seguidos. Esperá unos minutos.",

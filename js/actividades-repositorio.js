@@ -1,5 +1,5 @@
 // Único acceso a las actividades y los grupos. Traduce entre lo que guarda la
-// base de datos y los nombres que usa la página. Ver docs/actividades-base-de-datos.md.
+// base de datos y los nombres que usa la página. Ver docs/base-de-datos.md.
 
 const RepositorioActividades = (() => {
   const aActividad = (ficha) => {

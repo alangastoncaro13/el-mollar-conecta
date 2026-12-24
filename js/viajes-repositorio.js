@@ -1,5 +1,5 @@
 // Único acceso a los viajes. Traduce entre lo que guarda la base de datos y los
-// nombres que usa la página. Ver docs/viajes-base-de-datos.md.
+// nombres que usa la página. Ver docs/base-de-datos.md.
 
 const RepositorioViajes = (() => {
   const aViaje = (ficha) => ({

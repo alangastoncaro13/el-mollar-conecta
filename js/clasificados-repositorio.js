@@ -1,5 +1,5 @@
 // Único acceso a los clasificados y a los favoritos. Traduce entre lo que guarda
-// la base de datos y los nombres que usa la página. Ver docs/clasificados-base-de-datos.md.
+// la base de datos y los nombres que usa la página. Ver docs/base-de-datos.md.
 
 const RepositorioClasificados = (() => {
   const aClasificado = (ficha) => ({

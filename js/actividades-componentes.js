@@ -236,10 +236,10 @@ function Organizar(actividad) {
       <div class="parte">
         <h3>Administrar</h3>
         ${cierre ? "" : `<div class="botones-viaje">${AccionesOrganizador(actividad)}</div>
-        <form class="comunicar" data-punto>
-          ${Campo({ id: "punto", etiqueta: "Punto de encuentro exacto", opcional: true, ayuda: `Lo ven solo ${grupo ? "las personas interesadas" : "las personas confirmadas"}. Si es una casa, pedí permiso antes.`, control: `<input id="punto" name="detalle" maxlength="200" value="${texto(puntoEncuentro || "")}" aria-describedby="punto-ayuda">` })}
+        ${grupo ? '<p class="campo__ayuda">Al grupo se suma cualquiera con una cuenta. Pasá el punto de encuentro exacto por mensaje privado, a quien vos decidas.</p>' : `<form class="comunicar" data-punto>
+          ${Campo({ id: "punto", etiqueta: "Punto de encuentro exacto", opcional: true, ayuda: "Lo ven solo las personas confirmadas. Si es una casa, pedí permiso antes.", control: `<input id="punto" name="detalle" maxlength="200" value="${texto(puntoEncuentro || "")}" aria-describedby="punto-ayuda">` })}
           <button class="boton boton--secundario" type="submit">${Icono("map-pin")}Guardar punto de encuentro</button>
-        </form>
+        </form>`}
         <form class="comunicar" data-comunicar>
           ${Campo({ id: "novedad", etiqueta: "Comunicar una novedad", ayuda: "La ven todos y les avisamos a quienes participan.", control: '<textarea id="novedad" name="mensaje" rows="2" maxlength="200" required data-publico aria-describedby="novedad-ayuda"></textarea>' })}
           <button class="boton boton--secundario" type="submit">${Icono("megaphone")}Publicar novedad</button>

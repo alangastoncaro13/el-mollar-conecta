@@ -4,15 +4,17 @@
 // clave: SOLO la "publishable key" (empieza con sb_publishable_). Nunca pongas
 // acá la "secret key" ni la "service_role": dan acceso a todo.
 //
-// Con url o clave vacías, el sitio funciona sin cuentas.
+// Con url o clave vacías, el sitio funciona sin cuentas. Si cambia la url, hay que
+// cambiarla también en la política de contenido (CSP) de cada página.
 
 const SUPABASE = {
   url: "https://izitkcaqguolexbjskbm.supabase.co",
   clave: "sb_publishable_XyNXQadW2YDK2qVot2poAQ_4ELaXzFH",
 };
 
-// false: el registro avisa que está en prueba. Pasalo a true cuando los correos
-// salgan con un servicio propio (docs/cuentas-y-seguridad.md).
+// false: la página avisa que el registro está cerrado y no muestra el formulario.
+// Lo que de verdad impide crear cuentas es el ajuste de Supabase. Para abrirlo hay
+// que cambiar los dos (docs/administracion.md).
 const REGISTRO_ABIERTO = false;
 
 // Versión publicada de terminos.html y privacidad.html. Si cambian, hay que

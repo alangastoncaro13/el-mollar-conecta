@@ -19,7 +19,8 @@ mostrar("campos-crear", CamposNombre("crear") + CampoCorreo("crear-correo")
   + CampoContrasena({ id: "crear-contrasena", nueva: true }) + CampoZona("crear-zona") + CasillasRegistro());
 mostrar("campos-recuperar", CampoCorreo("recuperar-correo"));
 mostrar("campos-nueva", CampoContrasena({ id: "nueva-contrasena", etiqueta: "Contraseña nueva", nueva: true }));
-document.getElementById("nota-prueba").hidden = REGISTRO_ABIERTO;
+document.getElementById("nota-cerrado").hidden = REGISTRO_ABIERTO;
+document.getElementById("form-crear").hidden = !REGISTRO_ABIERTO;
 
 function mostrarVista(alNavegar) {
   const pedida = location.hash.slice(1);

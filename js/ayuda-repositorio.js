@@ -1,5 +1,5 @@
 // Único acceso a las publicaciones de Ayuda vecinal. Traduce entre lo que guarda
-// la base de datos y los nombres que usa la página. Ver docs/ayuda-base-de-datos.md.
+// la base de datos y los nombres que usa la página. Ver docs/base-de-datos.md.
 
 const RepositorioAyuda = (() => {
   const aPublicacion = (ficha) => ({
