@@ -22,6 +22,7 @@ body {
 
 h1,
 h2,
+h3,
 p,
 ul {
   margin: 0;
@@ -67,6 +68,32 @@ h1 {
 h2 {
   font-size: clamp(1.125rem, 2.6vw, 2rem);
   line-height: 1.2;
+}
+
+.enlace {
+  color: var(--color-principal-oscuro);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Un enlace suelto se toca con el dedo: necesita más alto que uno dentro de un texto. */
+.pagina > .enlace,
+[data-vista] > .enlace,
+[data-con-cuenta] > .enlace,
+.categoria-explorar > h3 .enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .seccion {

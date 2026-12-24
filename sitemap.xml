@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solo las páginas públicas. Las privadas llevan "noindex". -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/explorar.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/viajes.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/ayuda.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/clasificados.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/actividades.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/emprendimientos.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/publicar-emprendimiento.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/instalar.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/terminos.html</loc></url>
+  <url><loc>https://alangastoncaro13.github.io/el-mollar-conecta/privacidad.html</loc></url>
+</urlset>

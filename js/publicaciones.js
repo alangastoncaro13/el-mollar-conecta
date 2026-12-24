@@ -66,6 +66,7 @@ const Publicaciones = (() => {
   const PEDIDOS_MAXIMOS = 5;
   const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
   const listados = new Map();
+  let ultimaAbierta = "";
 
   function cargarDemo() {
     return new Promise((listo, error) => {
@@ -112,8 +113,15 @@ const Publicaciones = (() => {
     async obtener(modulo, id) {
       if (ES_DEMO) return (await ejemplos)[modulo].find((ficha) => ficha.id === id) || null;
       if (!ID.test(id)) return null;
-      const [ficha] = await Conexion.llamar("publicaciones_de", { p_modulo: modulo, p_id: id });
-      return ficha || null;
+      const [ficha = null] = await Conexion.llamar("publicaciones_de", { p_modulo: modulo, p_id: id });
+      ultimaAbierta = JSON.stringify(ficha);
+      return ficha;
+    },
+
+    // Si la publicación abierta ya no es como la que se está mostrando.
+    async cambioLaAbierta(modulo, id) {
+      const mostrada = ultimaAbierta;
+      return JSON.stringify(await this.obtener(modulo, id)) !== mostrada;
     },
 
     mias() {
@@ -137,6 +145,8 @@ const Publicaciones = (() => {
     responder: (id, cantidad = 1, adulto = false) => cambiar("responder", { p_publicacion: id, p_cantidad: cantidad, p_adulto: adulto }),
     // estado: "aceptada", "rechazada" o "espera".
     resolver: (solicitud, estado) => cambiar("resolver_solicitud", { p_solicitud: solicitud, p_estado: estado }),
+    // Saca a alguien que ya había sido aceptado.
+    quitarParticipante: (solicitud) => cambiar("quitar_participante", { p_solicitud: solicitud }),
     cancelarSolicitud: (solicitud) => cambiar("cancelar_solicitud", { p_solicitud: solicitud }),
     cambiarEstado: (id, estado) => cambiar("cambiar_estado", { p_id: id, p_estado: estado }),
     cambiarPrecio: (id, precio, moneda) => cambiar("cambiar_precio", { p_id: id, p_precio: precio, p_moneda: moneda }),

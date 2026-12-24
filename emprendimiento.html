@@ -4,14 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Emprendimiento | El Mollar Conecta</title>
   <meta name="description" content="Ficha de un emprendimiento de El Mollar, Cerrillos, Salta.">
   <meta name="theme-color" content="#fdfaf5">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="El Mollar Conecta">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Emprendimiento">
+  <meta property="og:description" content="Ficha de un emprendimiento de El Mollar, Cerrillos, Salta.">
+  <meta property="og:image" content="https://alangastoncaro13.github.io/el-mollar-conecta/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Mollar Conecta. Tu barrio, más conectado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://izitkcaqguolexbjskbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
@@ -20,7 +32,7 @@
   <link rel="stylesheet" href="css/ayuda.css">
   <link rel="stylesheet" href="css/clasificados.css">
   <link rel="stylesheet" href="css/cuenta.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+  <script src="js/externo/supabase-2.121.0.js" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -36,6 +48,7 @@
   <script src="js/publicaciones.js" defer></script>
   <script src="js/coordinacion.js" defer></script>
   <script src="js/pagina-emprendimiento.js" defer></script>
+  <script src="js/aplicacion.js" defer></script>
 </head>
 <body>
   <header class="encabezado" id="encabezado"></header>

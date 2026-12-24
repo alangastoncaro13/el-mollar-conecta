@@ -18,6 +18,14 @@ function mostrarEmprendimientos() {
 mostrarEmprendimientos();
 Directorio.cargar().then(mostrarEmprendimientos);
 mostrar("buscador-icono", Icono("search"));
+document.getElementById("buscador-inicio").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const busqueda = new FormData(evento.target).get("buscar").trim();
+  location.href = `explorar.html${busqueda ? `?buscar=${encodeURIComponent(busqueda)}` : ""}`;
+});
+mostrar("instalar-icono", Icono("smartphone"));
+mostrar("ver-instalar-icono", Icono("chevron-right"));
+mostrar("pie", `${EN_PRUEBA ? "En prueba con un grupo reducido de vecinos." : ""} <a class="enlace" href="terminos.html">Términos</a> <a class="enlace" href="privacidad.html">Privacidad</a>`);
 mostrar("herramientas-icono", Icono("users"));
 mostrar("emprendimientos-icono", Icono("store"));
 mostrar("ver-todos-icono", Icono("chevron-right"));

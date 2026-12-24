@@ -39,10 +39,15 @@ dialogoCuenta.className = "dialogo-cuenta";
 dialogoCuenta.setAttribute("aria-labelledby", "titulo-dialogo-cuenta");
 document.body.append(dialogoCuenta);
 
+// Con el registro cerrado no se ofrece algo que no se puede hacer.
+const EXPLICACION_CUENTA = REGISTRO_ABIERTO
+  ? "Es gratis."
+  : "Estamos en prueba con un grupo reducido de vecinos: por ahora las cuentas se crean con una invitación.";
+
 function OpcionesDeCuenta(volver) {
   return `<div class="dialogo-cuenta__acciones">
     <a class="boton" href="${texto(enlaceCuenta("ingresar", volver))}">Ingresar</a>
-    <a class="boton boton--secundario" href="${texto(enlaceCuenta("crear", volver))}">Crear cuenta</a>
+    ${REGISTRO_ABIERTO ? `<a class="boton boton--secundario" href="${texto(enlaceCuenta("crear", volver))}">Crear cuenta</a>` : ""}
   </div>`;
 }
 
@@ -50,7 +55,7 @@ function pedirCuenta(accion, volver, selector = "") {
   sessionStorage.setItem(CLAVE_ACCION, JSON.stringify({ volver, selector }));
   dialogoCuenta.innerHTML = `
     <h2 id="titulo-dialogo-cuenta">Para ${texto(accion)} necesitás una cuenta</h2>
-    <p>Es gratis. Cuando ingreses, volvés a este mismo lugar.</p>
+    <p>${EXPLICACION_CUENTA} Cuando ingreses, volvés a este mismo lugar.</p>
     ${OpcionesDeCuenta(volver)}
     <form method="dialog"><button class="enlace" type="submit">Seguir mirando</button></form>`;
   dialogoCuenta.showModal();
@@ -108,9 +113,10 @@ document.addEventListener("submit", (evento) => frenar(evento, ENVIOS_CON_CUENTA
 document.querySelectorAll("[data-con-cuenta]").forEach((bloque) => {
   if (!faltaCuenta()) return;
   bloque.hidden = true;
+  const nivel = document.querySelector("main > h1") ? "h2" : "h1";
   bloque.insertAdjacentHTML("beforebegin", `<section class="aviso-cuenta">
-    <h2>Para ${texto(bloque.dataset.conCuenta)} necesitás una cuenta</h2>
-    <p>Es gratis. Cuando ingreses, volvés a esta página.</p>
+    <${nivel}>Para ${texto(bloque.dataset.conCuenta)} necesitás una cuenta</${nivel}>
+    <p>${EXPLICACION_CUENTA} Cuando ingreses, volvés a esta página.</p>
     ${OpcionesDeCuenta(direccionActual())}
   </section>`);
 });

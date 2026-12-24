@@ -202,6 +202,7 @@ function SolicitudActividad(solicitud, actividad) {
     detalle: esGrupo(actividad) ? "" : plural(cantidad, "persona", "personas"),
     estados: ESTADOS_PARTICIPACION,
     acciones: botones.join(""),
+    puedeQuitar: !estaArchivada(actividad),
     puedeEscribir: !["rechazada", "cancelada"].includes(estado),
   });
 }

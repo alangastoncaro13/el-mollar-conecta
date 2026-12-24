@@ -26,13 +26,13 @@ function Contador(clave) {
   return clave ? `<span class="contador" data-contador="${clave}" hidden></span>` : "";
 }
 
-function BotonIcono({ nombre, icono, enlace, destacado, contador }) {
+function BotonIcono({ nombre, icono, enlace, destacado, contador, actual }) {
   return Accion({
     nombre,
     enlace,
     clase: `boton-icono${destacado ? " boton-icono--destacado" : ""}`,
     contenido: `${Icono(icono)}${Contador(contador)}`,
-    atributos: `title="${texto(nombre)}" aria-label="${texto(nombre)}${enlace ? "" : " (próximamente)"}"`,
+    atributos: `title="${texto(nombre)}" aria-label="${texto(nombre)}${enlace ? "" : " (próximamente)"}"${actual ? ' aria-current="page"' : ""}`,
   });
 }
 
@@ -45,7 +45,7 @@ function Encabezado() {
     <p class="ubicacion">${Icono("map-pin")}<span>El Mollar, Cerrillos<br>Salta, Argentina</span></p>
     <div class="encabezado__acciones">
       ${BotonIcono({ nombre: "Notificaciones", icono: "bell", enlace: "notificaciones.html", contador: "notificaciones" })}
-      ${BotonIcono({ nombre: hayIngreso() ? "Mi perfil" : "Ingresar", icono: "user", enlace: "perfil.html", destacado: true })}
+      ${BotonIcono({ nombre: hayIngreso() ? "Mi perfil" : "Ingresar", icono: "user", enlace: "perfil.html", destacado: true, actual: document.body.dataset.pagina === "Perfil" })}
     </div>`;
 }
 

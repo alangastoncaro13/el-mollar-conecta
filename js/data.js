@@ -50,8 +50,20 @@ const HERRAMIENTAS = [
 // destacado: true lo muestra como botón principal.
 const NAVEGACION = [
   { nombre: "Inicio", icono: "house", enlace: "./" },
-  { nombre: "Explorar", icono: "layout-grid", enlace: null },
+  { nombre: "Explorar", icono: "layout-grid", enlace: "explorar.html" },
   { nombre: "Publicar", icono: "plus", enlace: "publicaciones.html#publicar", destacado: true },
+  { nombre: "Actividad", icono: "list-checks", enlace: "mi-actividad.html", contador: "actividad" },
   { nombre: "Mensajes", icono: "message-circle", enlace: "mensajes.html", contador: "mensajes" },
-  { nombre: "Perfil", icono: "user", enlace: "perfil.html" },
 ];
+
+// Módulos con publicaciones de vecinos. detalle: la vista de una publicación.
+const MODULOS = {
+  viajes: { nombre: "Viaje", varios: "Viajes", icono: "car-front", color: "oliva", pagina: "viajes.html", detalle: "publicacion" },
+  ayuda: { nombre: "Ayuda vecinal", varios: "Ayuda vecinal", icono: "handshake", color: "verde", pagina: "ayuda.html", detalle: "publicacion" },
+  clasificados: { nombre: "Clasificado", varios: "Clasificados", icono: "tag", color: "salvia", pagina: "clasificados.html", detalle: "publicacion" },
+  actividades: { nombre: "Actividad", varios: "Actividades", icono: "calendar", color: "marron", pagina: "actividades.html", detalle: "actividad" },
+};
+
+function enlacePublicacion(modulo, id) {
+  return `${MODULOS[modulo].pagina}#${MODULOS[modulo].detalle}/${id}`;
+}

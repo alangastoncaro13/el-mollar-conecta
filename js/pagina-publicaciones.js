@@ -1,13 +1,6 @@
 // publicaciones.html: todo lo que publicó la persona, y #publicar para elegir
 // qué publicar.
 
-const MODULOS = {
-  viajes: { nombre: "Viaje", icono: "car-front", color: "oliva", pagina: "viajes.html", detalle: "publicacion" },
-  ayuda: { nombre: "Ayuda vecinal", icono: "handshake", color: "verde", pagina: "ayuda.html", detalle: "publicacion" },
-  clasificados: { nombre: "Clasificado", icono: "tag", color: "salvia", pagina: "clasificados.html", detalle: "publicacion" },
-  actividades: { nombre: "Actividad", icono: "calendar", color: "marron", pagina: "actividades.html", detalle: "actividad" },
-};
-
 const OPCIONES_PUBLICAR = [
   { nombre: "Ofrecer un viaje", detalle: "Tenés lugar en el auto", icono: "car-front", color: "oliva", enlace: "viajes.html#ofrecer" },
   { nombre: "Pedir un viaje", detalle: "Necesitás que te lleven", icono: "map-pin", color: "oliva", enlace: "viajes.html#solicitar" },
@@ -40,7 +33,7 @@ function FilaPublicacion(publicacion) {
   return `<li class="fila">
     <span class="fila__icono tono-${modulo.color}">${Icono(modulo.icono)}</span>
     <div class="fila__datos">
-      <h3><a href="${modulo.pagina}#${modulo.detalle}/${id}">${texto(titulo)}</a></h3>
+      <h3><a href="${enlacePublicacion(publicacion.modulo, id)}">${texto(titulo)}</a></h3>
       <p>${modulo.nombre} · ${publicadaLegible(publicada)}</p>
       <p>${Estado(estadoVisible(publicacion))}${pendientes ? ` <strong>${plural(pendientes, "solicitud pendiente", "solicitudes pendientes")}</strong>` : ""}</p>
     </div>

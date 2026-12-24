@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Mi actividad | El Mollar Conecta</title>
+  <meta name="description" content="Tus solicitudes y participaciones en El Mollar Conecta.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://izitkcaqguolexbjskbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <script src="js/externo/supabase-2.121.0.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/acceso.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/pagina-actividad.js" defer></script>
+  <script src="js/aplicacion.js" defer></script>
+</head>
+<body data-pagina="Actividad">
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina pagina--cuenta">
+    <h1>Mi actividad</h1>
+    <p class="cuenta__bajada">Lo que pediste, lo que te pidieron y en qué participás.</p>
+    <div data-con-cuenta="ver tu actividad">
+      <section class="seccion-panel" aria-labelledby="titulo-por-responder">
+        <h2 id="titulo-por-responder">Esperan tu respuesta</h2>
+        <ul class="filas" id="por-responder"></ul>
+      </section>
+      <section class="seccion-panel" aria-labelledby="titulo-en-curso">
+        <h2 id="titulo-en-curso">En curso</h2>
+        <ul class="filas" id="en-curso"></ul>
+      </section>
+      <details class="copia">
+        <summary>Anteriores</summary>
+        <ul class="filas" id="anteriores"></ul>
+      </details>
+      <a class="enlace" href="publicaciones.html">Ver mis publicaciones</a>
+    </div>
+
+    <noscript>Para ver tu actividad, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

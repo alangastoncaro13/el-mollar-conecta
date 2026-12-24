@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Explorar | El Mollar Conecta</title>
+  <meta name="description" content="Buscá entre los viajes, pedidos de ayuda, clasificados, actividades y emprendimientos de El Mollar, Cerrillos, Salta.">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://alangastoncaro13.github.io/el-mollar-conecta/explorar.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="El Mollar Conecta">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://alangastoncaro13.github.io/el-mollar-conecta/explorar.html">
+  <meta property="og:title" content="Explorar">
+  <meta property="og:description" content="Buscá entre los viajes, pedidos de ayuda, clasificados, actividades y emprendimientos de El Mollar, Cerrillos, Salta.">
+  <meta property="og:image" content="https://alangastoncaro13.github.io/el-mollar-conecta/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Mollar Conecta. Tu barrio, más conectado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://izitkcaqguolexbjskbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/explorar.css">
+  <script src="js/externo/supabase-2.121.0.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/ayuda-datos.js" defer></script>
+  <script src="js/clasificados-datos.js" defer></script>
+  <script src="js/clasificados-logica.js" defer></script>
+  <script src="js/actividades-datos.js" defer></script>
+  <script src="js/pagina-explorar.js" defer></script>
+  <script src="js/aplicacion.js" defer></script>
+</head>
+<body data-pagina="Explorar">
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina">
+    <a class="volver" href="./"><span data-icono="arrow-left"></span>Inicio</a>
+    <h1>Explorar</h1>
+
+    <form class="buscador buscador--pagina" id="form-explorar" role="search">
+      <span data-icono="search"></span>
+      <label class="solo-lector" for="buscar">Buscar en todo el sitio</label>
+      <input id="buscar" name="buscar" type="search" maxlength="80" placeholder="¿Qué necesitás hoy?" autocomplete="off" enterkeyhint="search">
+    </form>
+
+    <fieldset class="categorias-rapidas" id="secciones-explorar">
+      <legend class="solo-lector">Dónde buscar</legend>
+      <div id="opciones-explorar"></div>
+    </fieldset>
+
+    <section id="seccion-publicaciones" aria-labelledby="titulo-resultados">
+      <div class="resumen-viajes">
+        <h2 id="titulo-resultados">Publicaciones</h2>
+        <p id="cantidad-explorar" role="status"></p>
+      </div>
+      <ul class="resultados" id="resultados"></ul>
+      <button class="boton boton--secundario ver-mas" id="ver-mas-resultados" type="button" hidden>Ver más</button>
+    </section>
+
+    <section class="seccion-explorar" id="seccion-emprendimientos" aria-labelledby="titulo-emprendimientos" hidden>
+      <div class="titulo-seccion">
+        <div><h2 id="titulo-emprendimientos">Emprendimientos</h2></div>
+        <a class="ver-todos" id="ver-directorio" href="emprendimientos.html">Ver todos <span data-icono="chevron-right"></span></a>
+      </div>
+      <ul class="resultados" id="resultados-emprendimientos"></ul>
+    </section>
+
+    <section class="seccion-explorar" aria-labelledby="titulo-categorias">
+      <h2 id="titulo-categorias">Categorías</h2>
+      <div id="categorias-explorar"></div>
+    </section>
+
+    <noscript>Para explorar las publicaciones, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

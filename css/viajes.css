@@ -16,44 +16,15 @@ html {
   outline: 0;
 }
 
-.enlace {
-  color: var(--color-principal-oscuro);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
 .nota .icono {
   color: var(--color-principal-oscuro);
 }
 
 /* Portada */
 
-.barra-viajes {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin: -0.75rem 0 0.75rem;
-  color: var(--color-principal-oscuro);
-}
-
-.barra-viajes h1 {
-  flex: 1;
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-}
-
-.barra-viajes__volver {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-left: -0.625rem;
-  border-radius: 50%;
-}
-
 .foto-viajes {
   position: relative;
-  margin: 0;
+  margin: 1rem 0 0;
 }
 
 .foto-viajes img {

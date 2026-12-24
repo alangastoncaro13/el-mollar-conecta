@@ -11,8 +11,6 @@ let ultimoMensaje = 0;
 
 document.querySelectorAll("[data-icono]").forEach((lugar) => { lugar.innerHTML = Icono(lugar.dataset.icono); });
 
-const PAGINAS_MODULO = { viajes: "viajes.html#publicacion/", ayuda: "ayuda.html#publicacion/", clasificados: "clasificados.html#publicacion/", actividades: "actividades.html#actividad/" };
-
 function FilaConversacion({ id, asunto, con, ultimo, ultimo_en: fecha, pendientes }) {
   return `<li class="fila${pendientes ? " fila--nueva" : ""}">
     <a class="fila__enlace" href="#conversacion/${id}">
@@ -44,7 +42,7 @@ async function mostrarBandeja() {
 }
 
 function EncabezadoConversacion({ asunto, con, modulo, publicacion_id: publicacion, emprendimiento_id: emprendimiento, bloqueada, personas, id }) {
-  const enlace = publicacion ? `${PAGINAS_MODULO[modulo]}${publicacion}` : (emprendimiento && `emprendimiento.html?id=${encodeURIComponent(emprendimiento)}`);
+  const enlace = publicacion ? enlacePublicacion(modulo, publicacion) : (emprendimiento && `emprendimiento.html?id=${encodeURIComponent(emprendimiento)}`);
   return `<h1>${texto(con)}</h1>
     <p>${enlace ? `<a class="enlace" href="${texto(enlace)}">${texto(asunto)}</a>` : `${texto(asunto)} <span class="campo__ayuda">(ya no está publicado)</span>`}</p>
     ${personas.length ? `<div class="conversacion__acciones">

@@ -4,19 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; base-uri 'none'; form-action 'none'">
-  <title>El Mollar Conecta</title>
-  <meta name="description" content="Encontrá soluciones y conectá con tus vecinos. El Mollar, Cerrillos, Salta.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>El Mollar Conecta | Vecinos de Cerrillos, Salta</title>
+  <meta name="description" content="Viajes compartidos, ayuda vecinal, clasificados, actividades y emprendimientos de los vecinos de El Mollar, Cerrillos, Salta. Gratis y sin comisiones.">
   <meta name="theme-color" content="#fdfaf5">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://alangastoncaro13.github.io/el-mollar-conecta/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="El Mollar Conecta">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://alangastoncaro13.github.io/el-mollar-conecta/">
+  <meta property="og:title" content="El Mollar Conecta | Vecinos de Cerrillos, Salta">
+  <meta property="og:description" content="Viajes compartidos, ayuda vecinal, clasificados, actividades y emprendimientos de los vecinos de El Mollar, Cerrillos, Salta. Gratis y sin comisiones.">
+  <meta property="og:image" content="https://alangastoncaro13.github.io/el-mollar-conecta/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Mollar Conecta. Tu barrio, más conectado.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+  <link rel="preconnect" href="https://izitkcaqguolexbjskbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+  <script src="js/externo/supabase-2.121.0.js" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -30,6 +44,7 @@
   <script src="js/comunidad.js" defer></script>
   <script src="js/publicaciones.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/aplicacion.js" defer></script>
 </head>
 <body data-pagina="Inicio">
   <header class="encabezado" id="encabezado"></header>
@@ -43,31 +58,22 @@
       <!-- Foto ilustrativa. Para usar una propia: guardala en assets/fotos, poné su
            ruta en src, borrá srcset y sizes, y actualizá el crédito de abajo. -->
       <img class="bienvenida__foto" alt="" width="1600" height="1067" fetchpriority="high"
-        src="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=1600"
-        srcset="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=900 900w,
-                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=1600 1600w,
-                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=65&amp;w=2200 2200w"
+        src="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=1200"
+        srcset="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=750 750w,
+                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=1200 1200w,
+                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=2000 2000w"
         sizes="max(100vw, 40rem)">
       <p class="bienvenida__credito">Foto ilustrativa: <a href="https://unsplash.com/photos/-ZDjf8Dg1po">thomas henke, Unsplash</a></p>
       <div class="bienvenida__contenido">
         <h1>Tu barrio,<br>más conectado.</h1>
         <p>Encontrá soluciones, compartí recursos y conectá con tus vecinos.</p>
-        <!-- Buscador solo visual: la búsqueda se incorpora en otra etapa. -->
-        <button class="buscador" type="button" data-pendiente="Buscador">
+        <form class="buscador" id="buscador-inicio" role="search">
           <span id="buscador-icono"></span>
-          <span class="buscador__texto">¿Qué necesitás hoy?</span>
-          <span class="estado">Pronto</span>
-        </button>
+          <label class="solo-lector" for="buscar">Buscar en todo el sitio</label>
+          <input id="buscar" name="buscar" type="search" maxlength="80" placeholder="¿Qué necesitás hoy?" autocomplete="off" enterkeyhint="search">
+          <button class="buscador__boton" type="submit">Buscar</button>
+        </form>
       </div>
-    </section>
-
-    <section class="seccion" id="comunicados-inicio" aria-labelledby="titulo-comunicados" hidden>
-      <div class="titulo-seccion">
-        <span id="comunicados-icono"></span>
-        <div><h2 id="titulo-comunicados">Comunicados</h2></div>
-        <a class="ver-todos" href="notificaciones.html#comunicados">Ver todos <span id="ver-comunicados-icono"></span></a>
-      </div>
-      <ul class="comunicados" id="comunicados"></ul>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-herramientas">
@@ -79,6 +85,15 @@
         </div>
       </div>
       <ul class="cuadricula-herramientas" id="herramientas"></ul>
+    </section>
+
+    <section class="seccion" id="comunicados-inicio" aria-labelledby="titulo-comunicados" hidden>
+      <div class="titulo-seccion">
+        <span id="comunicados-icono"></span>
+        <div><h2 id="titulo-comunicados">Comunicados</h2></div>
+        <a class="ver-todos" href="notificaciones.html#comunicados">Ver todos <span id="ver-comunicados-icono"></span></a>
+      </div>
+      <ul class="comunicados" id="comunicados"></ul>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-emprendimientos">
@@ -93,6 +108,15 @@
         </a>
       </div>
       <ul class="cuadricula-emprendimientos" id="emprendimientos"></ul>
+    </section>
+
+    <section class="seccion" aria-label="Más">
+      <a class="acceso-instalar" href="instalar.html" data-invita-instalar hidden>
+        <span id="instalar-icono"></span>
+        <span><strong>Llevala en tu teléfono</strong>Instalala gratis en tu pantalla de inicio</span>
+        <span id="ver-instalar-icono"></span>
+      </a>
+      <p class="pie" id="pie"></p>
     </section>
 
     <noscript>Para ver las herramientas y los emprendimientos, activá JavaScript en tu navegador.</noscript>

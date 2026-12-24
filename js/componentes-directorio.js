@@ -94,6 +94,7 @@ function Ficha(emprendimiento) {
         ${BloqueFicha("Actividades", `<a class="contacto" href="actividades.html?emprendimiento=${encodeURIComponent(id)}">${Icono("calendar")}<span>Talleres, clases y encuentros</span></a>`)}
         ${BloqueFicha("Contacto", contactos.length && `<ul class="contactos">${contactos.map(Contacto).join("")}</ul>`)}
         ${recibeConsultas ? Escribir({ id: "consulta", etiqueta: "Hacer una consulta", principal: true, destino: { emprendimiento: id }, ayuda: `Le llega en privado a quien administra ${texto(nombre)}. El Mollar Conecta no interviene ni cobra.` }) : ""}
+        ${BotonCompartir()}
         ${Reporte({ emprendimiento: id }, [["emprendimiento", "Este emprendimiento"]])}
       </div>
     </article>`;

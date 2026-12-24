@@ -17,6 +17,9 @@ const SUPABASE = {
 // que cambiar los dos (docs/administracion.md).
 const REGISTRO_ABIERTO = false;
 
+// Mientras dure la prueba piloto, el sitio lo aclara en el inicio y al ingresar.
+const EN_PRUEBA = true;
+
 // Versión publicada de terminos.html y privacidad.html. Si cambian, hay que
 // sumar la misma versión en la tabla documentos_legales.
 const VERSION_DOCUMENTOS = { terminos: "2026-12-24", privacidad: "2026-12-24" };

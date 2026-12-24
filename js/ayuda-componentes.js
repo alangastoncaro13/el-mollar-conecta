@@ -64,6 +64,7 @@ function RespuestaAyuda(respuesta, publicacion) {
     publicacion: publicacion.id,
     detalle: publicacion.tipo === "necesita" ? "ofrece ayuda" : "pide colaboración",
     estados: ESTADOS_RESPUESTA,
+    puedeQuitar: !publicacion.cierre,
     acciones: pendiente
       ? BotonFlujo("aceptar", "Aceptar", { solicitud: respuesta.id, deshabilitado: Boolean(publicacion.cantidades.aceptada) })
         + BotonFlujo("rechazar", "Rechazar", { solicitud: respuesta.id, secundario: true })

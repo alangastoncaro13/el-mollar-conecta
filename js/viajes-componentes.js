@@ -76,6 +76,7 @@ function SolicitudViaje(solicitud, viaje) {
     publicacion: viaje.id,
     detalle: viaje.tipo === "ofrece" ? plural(solicitud.cantidad, "lugar", "lugares") : "ofrece traslado",
     estados: ESTADOS_SOLICITUD,
+    puedeQuitar: !viaje.cierre,
     nota: pendiente && sinLugar ? "No quedan lugares suficientes para aceptarla." : "",
     acciones: pendiente
       ? BotonFlujo("aceptar", "Aceptar", { solicitud: solicitud.id, deshabilitado: sinLugar }) + BotonFlujo("rechazar", "Rechazar", { solicitud: solicitud.id, secundario: true })

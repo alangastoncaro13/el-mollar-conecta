@@ -626,6 +626,10 @@
   height: 1.125rem;
 }
 
+.solicitud .eliminar {
+  flex-basis: 100%;
+}
+
 .eliminar p {
   margin-bottom: 0.75rem;
 }

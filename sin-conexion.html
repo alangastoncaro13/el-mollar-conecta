@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Sin conexión | El Mollar Conecta</title>
+  <meta name="description" content="No hay conexión a internet.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/pagina-documento.js" defer></script>
+  <script src="js/aplicacion.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina pagina--angosta">
+    <div class="sin-resultados sin-conexion">
+      <span data-icono="wifi-off"></span>
+      <h1>No hay conexión</h1>
+      <p>Para ver publicaciones y mensajes hace falta internet. No se perdió nada de lo que ya habías guardado.</p>
+      <button class="boton" type="button" id="reintentar">Probar otra vez</button>
+      <p>Mientras tanto podés leer los <a class="enlace" href="terminos.html">términos</a> y la <a class="enlace" href="privacidad.html">política de privacidad</a>.</p>
+    </div>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

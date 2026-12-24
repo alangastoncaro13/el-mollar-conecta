@@ -69,13 +69,18 @@ function GestionPropia({ archivada, oculta }) {
 }
 
 // Una solicitud, vista por quien publicó. detalle: HTML con lo que pide.
-function SolicitudRecibida({ id, nombre, autor, estado }, { publicacion, detalle, estados, acciones, nota = "", puedeEscribir = estado === "aceptada" }) {
+function SolicitudRecibida({ id, nombre, autor, estado }, { publicacion, detalle, estados, acciones, nota = "", puedeQuitar = false, puedeEscribir = estado === "aceptada" }) {
   return `<li class="solicitud">
     <p><strong>${texto(nombre)}</strong>${detalle ? ` · ${detalle}` : ""}</p>
     ${Estado(estados[estado])}
     ${acciones ? `<div class="botones-viaje">${acciones}</div>` : ""}
     ${nota ? `<p class="campo__ayuda">${nota}</p>` : ""}
     ${puedeEscribir ? Escribir({ id: `mensaje-${id}`, etiqueta: "Escribirle", destino: { publicacion, con: autor } }) : ""}
+    ${puedeQuitar && ["aceptada", "interesada"].includes(estado) ? `<details class="eliminar">
+      <summary>Quitar<span class="solo-lector"> a ${texto(nombre)}</span></summary>
+      <p>Deja de participar y le avisamos. Si querés explicarle el motivo, escribile antes.</p>
+      <button class="boton" type="button" data-quitar-participante="${texto(id)}">Sí, quitar</button>
+    </details>` : ""}
   </li>`;
 }
 
@@ -149,7 +154,9 @@ async function ocupar(boton, accion, formulario) {
 }
 
 async function compartir(titulo) {
-  const datos = { title: `${titulo}${ES_DEMO ? " (ejemplo)" : ""}`, url: location.href };
+  const nombre = `${titulo}${ES_DEMO ? " (ejemplo)" : ""}`;
+  // text: WhatsApp lo pone delante del enlace, que solo muestra datos generales.
+  const datos = { title: nombre, text: `${nombre}, en El Mollar Conecta`, url: location.href };
   try {
     if (navigator.share) {
       await navigator.share(datos);
@@ -170,6 +177,14 @@ const GESTIONES = {
 
 document.addEventListener("click", ({ target }) => {
   if (target.closest("[data-compartir]")) compartir(document.querySelector("[data-vista]:not([hidden]) h1, main h1").textContent.trim());
+  const quitar = target.closest("[data-quitar-participante]");
+  if (quitar) {
+    ocupar(quitar, async () => {
+      await Publicaciones.quitarParticipante(quitar.dataset.quitarParticipante);
+      await mostrarDetalle();
+      mostrarAviso("Ya no participa. Le avisamos");
+    });
+  }
   const boton = target.closest("[data-gestion]");
   if (!boton) return;
   const { gestion } = boton.dataset;
@@ -200,3 +215,28 @@ document.addEventListener("submit", (evento) => {
     }
   }, formulario);
 });
+
+// La publicación abierta se pone al día sola: al volver a la página y cada
+// minuto. No se toca si la persona está haciendo algo en ella.
+
+const INTERVALO_DETALLE = 60000;
+
+function detalleQuieto() {
+  const vista = document.querySelector('[data-vista="publicacion"]:not([hidden]), [data-vista="actividad"]:not([hidden])');
+  if (!vista || document.hidden || !navigator.onLine) return null;
+  const enUso = vista.querySelector('details[open], [aria-busy], [data-foto][aria-pressed="true"]:not([data-foto="0"])')
+    || document.activeElement.matches("input, select, textarea")
+    || [...vista.querySelectorAll("textarea, input[type=number]")].some((campo) => campo.value !== campo.defaultValue);
+  return enUso ? null : location.hash;
+}
+
+async function ponerAlDia() {
+  const modulo = Object.keys(MODULOS).find((id) => location.pathname.endsWith(`/${MODULOS[id].pagina}`));
+  const abierta = detalleQuieto();
+  if (ES_DEMO || !modulo || !abierta) return;
+  const cambio = await Publicaciones.cambioLaAbierta(modulo, decodeURIComponent(abierta.split("/")[1]));
+  if (cambio && detalleQuieto() === abierta) await mostrarDetalle();
+}
+
+setInterval(() => ponerAlDia().catch(() => {}), INTERVALO_DETALLE);
+document.addEventListener("visibilitychange", () => ponerAlDia().catch(() => {}));
