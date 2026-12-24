@@ -1,0 +1,65 @@
+# Guía de administración
+
+El panel está en `admin.html`. Se llega desde **Mi perfil** y solo funciona con una cuenta de administración o de moderación. Quien modera ve únicamente las secciones que tiene permitidas.
+
+## Antes de empezar
+
+1. Ingresá al sitio y aceptá en **Mi perfil** la versión nueva de los términos y la política.
+2. En **Panel > Emprendimientos**, buscá cada negocio tuyo, tocá **Asignar responsable** y elegí tu cuenta. Desde ahí vas a recibir las consultas y vas a poder proponer cambios en su ficha.
+
+## Tareas habituales
+
+| Quiero | Dónde |
+| --- | --- |
+| Ver cuántas personas y publicaciones hay | Resumen |
+| Aprobar, pedir cambios, rechazar o suspender un emprendimiento | Emprendimientos |
+| Corregir una ficha o cambiar una categoría del directorio | Emprendimientos |
+| Atender un reporte | Reportes |
+| Ocultar una publicación, volver a mostrarla o pedir cambios | Publicaciones, o desde el reporte |
+| Suspender o reactivar una cuenta | Usuarios |
+| Sumar a alguien a la moderación | Usuarios > Cambiar rol |
+| Publicar un corte de agua u otra novedad | Comunicados |
+| Cambiar límites, por ejemplo publicaciones por día | Ajustes |
+| Liberar espacio borrando imágenes sin uso | Ajustes |
+| Ver quién hizo qué y cuándo | Registro |
+
+## Reportes
+
+1. **Tomar** el reporte avisa al resto que lo estás mirando.
+2. Decidí la medida: nada, pedir cambios, ocultar o suspender. Casi todas piden un motivo, que recibe la persona afectada.
+3. **Resolver** o **desestimar**, con una explicación. Quien reportó recibe un aviso sin detalles.
+
+Los ocho motivos son información engañosa, spam, contenido inapropiado, posible estafa, acoso, datos personales, artículos prohibidos y otro.
+
+Si el reporte es sobre una conversación, los mensajes no se ven de entrada. Hay que escribir para qué se necesitan, y eso queda registrado. Nadie puede revisar un reporte del que forma parte.
+
+## Comunicados
+
+Llevan fecha de publicación y de vencimiento, y se muestran y se ocultan solos. Aparecen siempre firmados por la administración de El Mollar Conecta, con la aclaración de que no son avisos oficiales del barrio ni de una autoridad. Si repetís un aviso de otra fuente, por ejemplo un corte de servicio, decí de dónde salió.
+
+## Verificación de vecinos
+
+Un correo confirmado no prueba quién es alguien ni dónde vive. La marca de residencia verificada se pone a mano, después de comprobarlo por un medio que decidas, y explicando cómo se comprobó. No copies números de documento en esa explicación.
+
+## Roles
+
+- La moderación recibe permisos de a uno: ver reportes, ocultar publicaciones, suspender cuentas y revisar emprendimientos.
+- Solo la administración asigna roles. Siempre tiene que quedar al menos una persona con ese rol.
+- Quien modera no puede tomar medidas sobre la administración ni sobre otras personas que moderan.
+- Conviene que haya una segunda persona de confianza en la administración: si perdés el acceso a tu cuenta, puede devolvértelo.
+
+## Mantenimiento
+
+- **Pausa.** Con el plan gratuito, Supabase pausa el proyecto después de una semana sin uso. Se reactiva desde su panel con **Restore project**. Mientras tanto el sitio abre, pero no muestra publicaciones ni permite ingresar.
+- **Copias de seguridad.** El plan gratuito no las hace. Antes del lanzamiento conviene descargar una cada tanto, con la herramienta de Supabase: `supabase db dump --data-only -f copia.sql`. Ese archivo tiene datos personales y nunca va al repositorio.
+- **Espacio.** Una vez por mes, mirá en el panel de Supabase cuánto se usa. Ver [Costos y límites](costos.md).
+- **Cambios en la base.** Siempre con una migración nueva, probada antes en una copia local.
+
+## Abrir el registro a los vecinos
+
+Hoy está cerrado. Para abrirlo hace falta:
+
+1. configurar un servicio de correo, como explica [Cuentas y seguridad](cuentas-y-seguridad.md);
+2. que un profesional revise los términos y la política de privacidad;
+3. publicar un correo de contacto;
+4. cambiar `REGISTRO_ABIERTO` a `true` en `js/config.js`.

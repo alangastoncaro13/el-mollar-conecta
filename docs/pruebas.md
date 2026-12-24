@@ -1,0 +1,67 @@
+# Pruebas
+
+Resultados del 24 de diciembre de 2026.
+
+## Dónde se probó
+
+Las pruebas con varias cuentas se hicieron en una **copia local**, no en el proyecto publicado, para no crear personas falsas ni usar la cuenta real. La copia usa el mismo código del sitio y las mismas migraciones, con PostgreSQL 16 y PostgREST. El ingreso y el depósito de archivos se reemplazaron por un servidor de prueba que respeta las mismas políticas de la base.
+
+Después de aplicar las migraciones en Supabase se compararon las dos bases: funciones, permisos de ejecución, columnas, restricciones, políticas, permisos por tabla y por columna, índices y disparadores, límites, categorías y emprendimientos. **Son idénticas.**
+
+## Resumen
+
+| Prueba | Resultado |
+| --- | --- |
+| Permisos y reglas de la base (`supabase/pruebas/seguridad.sql`) | 153 de 153 |
+| Pedidos simultáneos (`supabase/pruebas/simultaneas.sh`) | 4 de 4 |
+| Recorridos en el navegador con dos vecinos, una visita y dos dispositivos | 26 de 26 |
+| Recorridos con una vecina, la administración y una visita | 31 de 31 |
+| 24 vistas en celular sin cuenta y 42 en computadora con administración | Sin errores ni contenido desbordado |
+
+## Resultado de cada punto
+
+| Qué se probó | Cómo | Resultado |
+| --- | --- | --- |
+| Publicar en un dispositivo y verlo en otro | Ana publica un viaje en la computadora y una visita sin cuenta lo ve en otro navegador | Bien |
+| Solicitudes de viaje | Beto pide dos lugares desde el celular | Bien |
+| Actualización de lugares | Ana acepta y el viaje pasa a "Completo" para todos | Bien |
+| No superar los lugares | 20 personas piden a la vez un viaje de 3 lugares | 3 confirmadas |
+| No superar el cupo | 20 inscripciones a la vez en una actividad de 7 | 7 confirmadas |
+| Un solo colaborador | 20 ofrecimientos aceptados a la vez | 1 confirmado |
+| Doble toque | 15 toques seguidos al mismo botón | 1 solicitud |
+| Colaboraciones | Beto pide ayuda, Ana se ofrece, Beto acepta y la marca como resuelta | Bien |
+| Clasificados | Publicar con foto, editar y guardar en favoritos | Bien |
+| Actividades | Proponer, inscribirse, confirmar y verla en Mis actividades | Bien |
+| Mensajes | Escribir, responder, contador de no leídos. La respuesta aparece sola en el otro dispositivo | Bien |
+| Bloqueos | Bloquear impide escribir de los dos lados y desbloquear lo revierte | Bien |
+| Notificaciones | Llegan, se cuentan, se marcan como leídas y se pueden silenciar | Bien |
+| Imágenes | Suben reducidas, sin datos de cámara ni ubicación, y se ven como miniatura. Un archivo falso se rechaza | Bien |
+| Emprendimientos | Enviar, pedir cambios, corregir, aprobar y ver en el directorio. Los datos privados no aparecen | Bien |
+| Reportes | Llegan al panel, se ocultan o restauran publicaciones, se piden cambios y se resuelve con motivo | Bien |
+| Suspensiones | La cuenta suspendida ve el motivo, no puede publicar y lo suyo deja de mostrarse | Bien |
+| Comunicados | Publicar, programar y retirar. El programado no se ve ni avisa antes de su fecha | Bien |
+| Historial | Cada medida queda con fecha, responsable y motivo | Bien |
+| Datos privados | Leer apellido, teléfono o datos internos de otra persona | Rechazado |
+| Contenido ajeno | Editar, cancelar, archivar o eliminar publicaciones de otra persona | Rechazado |
+| Conversaciones ajenas | Leerlas, escribir en ellas o reportarlas, también con administración | Rechazado |
+| Subir de nivel | Darse un rol, usar funciones del panel o aprobarse un emprendimiento | Rechazado |
+| Código en los textos | Publicar HTML con un script | Se muestra como texto |
+| Persistencia | Cerrar sesión, volver a entrar y encontrar todo | Bien |
+| Eliminar la cuenta | Borra lo publicado y avisa a quienes participaban | Bien |
+
+## Lo que falta probar con cuentas reales
+
+- El registro de un vecino con su correo, porque todavía no hay un servicio de envío.
+- Subir una foto y recuperar una contraseña en el proyecto publicado.
+- El uso en teléfonos reales. Se probó con el tamaño de pantalla de un celular en Chromium.
+
+## Repetirlas
+
+Las dos pruebas de la base se corren en una copia local, después de cada cambio:
+
+```
+psql "$DB" -v ON_ERROR_STOP=1 -f supabase/pruebas/seguridad.sql
+DB="$DB" bash supabase/pruebas/simultaneas.sh
+```
+
+La primera deshace todo al terminar. La segunda crea cuentas de prueba, así que se niega a correr fuera de una base local.

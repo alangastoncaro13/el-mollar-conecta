@@ -1,6 +1,8 @@
 # Cuentas, perfiles y seguridad
 
-El sitio sigue en GitHub Pages. Supabase se ocupa de las cuentas, la base de datos y las fotos de perfil. Las contraseñas las guarda Supabase Auth: este proyecto nunca las ve ni las almacena.
+El sitio sigue en GitHub Pages. Supabase se ocupa de las cuentas, la base de datos y las imágenes. Las contraseñas las guarda Supabase Auth: este proyecto nunca las ve ni las almacena.
+
+Este documento trata de las cuentas. El resto de las tablas, con el diagrama y los permisos de cada módulo, está en [Base de datos](base-de-datos.md).
 
 ## Tablas
 
@@ -19,13 +21,7 @@ El correo no se copia: queda en `auth.users`. Las fotos están en el depósito p
 
 ## Migraciones
 
-Están en `supabase/migrations` y se aplican en orden, una sola vez. No se editan después de aplicarlas: un cambio va en un archivo nuevo.
-
-1. `20261223000100_cuentas_y_perfiles.sql`: tablas, validaciones y alta automática del perfil.
-2. `20261223000200_permisos_y_funciones.sql`: RLS, permisos por columna y funciones.
-3. `20261223000300_fotos_de_perfil.sql`: depósito de fotos y sus políticas.
-
-`supabase/pruebas/seguridad.sql` intenta lo que no debería poder hacerse y deshace todo al final. Conviene correrlo después de cada cambio.
+La lista completa está en [Base de datos](base-de-datos.md#migraciones). `supabase/pruebas/seguridad.sql` intenta lo que no debería poder hacerse y deshace todo al final. Conviene correrlo después de cada cambio, en una copia local.
 
 ## Políticas de seguridad
 
@@ -34,8 +30,9 @@ Están en `supabase/migrations` y se aplican en orden, una sola vez. No se edita
 - **Roles en el servidor.** `asignar_rol()` comprueba en la tabla que quien la usa sea de la administración, y siempre deja al menos una persona con ese rol. Lo que el navegador diga sobre roles se ignora.
 - **Sin listados de vecinos.** `perfiles_visibles()` pide identificadores concretos, hasta 50, y aplica las preferencias de cada persona.
 - **Credencial sin datos personales.** El apellido y el teléfono se quitan de la cuenta de Auth al registrarse, porque si no viajarían en cada credencial.
-- **Página de cuenta.** Tiene una política de contenido (CSP) y carga supabase-js con versión fija y comprobación de integridad.
-- **La interfaz no es seguridad.** `js/acceso.js` pide la cuenta para acompañar a la persona. Los módulos de demostración no guardan nada; al conectarlos, cada tabla necesita sus propias políticas.
+- **Páginas.** Todas tienen una política de contenido (CSP) y cargan supabase-js con versión fija y comprobación de integridad. Lo que escriben las personas se muestra siempre como texto.
+- **La interfaz no es seguridad.** `js/acceso.js` pide la cuenta para acompañar a la persona, pero cada función de la base vuelve a comprobar quién la usa, con qué permiso y dentro de qué límites.
+- **Cuentas suspendidas.** Pueden entrar, mirar y ver el motivo. No pueden publicar, responder, escribir ni cambiar su perfil, y lo que publicaron deja de mostrarse. Una suspensión con fecha termina sola.
 
 ### Claves
 
@@ -56,7 +53,7 @@ La sesión se guarda en el navegador para toda la dirección `alangastoncaro13.g
 | `moderador` | Lo anterior y los permisos asignados: `ver_reportes`, `ocultar_publicaciones`, `suspender_cuentas`, `revisar_emprendimientos` |
 | `administrador` | Todo lo anterior y asignar roles |
 
-Los permisos de moderación ya se pueden asignar y consultar con `tiene_permiso()`, pero todavía no hay pantallas ni reportes que los usen. Ser dueño de un emprendimiento no es un rol: va a ser una relación entre la cuenta y su ficha.
+Los roles se cambian en el panel, en Usuarios, y cada cambio queda en el registro. Ver la [Guía de administración](administracion.md). Ser responsable de un emprendimiento no es un rol: es una relación entre la cuenta y su ficha.
 
 El primer rol de administración se asigna una sola vez en el editor SQL de Supabase, con la cuenta ya creada en el sitio:
 
@@ -69,11 +66,18 @@ where usuario_id = (select id from auth.users where email = 'TU-CORREO');
 
 - **Cuenta registrada:** completó el registro.
 - **Correo confirmado:** abrió el enlace. Solo prueba que recibe correos en esa dirección.
-- **Vecino verificado:** `perfiles.residencia_verificada_en`. Hoy está vacío para todos y nadie lo puede completar desde la página. Cuando se decida un procedimiento, hará falta una función que lo complete y una tabla con quién verificó, cuándo y cómo.
+- **Vecino verificado:** `perfiles.residencia_verificada_en`. Solo la administración lo completa, desde el panel y explicando cómo lo comprobó. Queda registrado quién lo hizo y cuándo.
 
 ## Eliminar una cuenta
 
-La página pide la contraseña, borra la foto y llama a `eliminar_mi_cuenta()`, que solo actúa sobre la cuenta de la sesión y exige que la contraseña se haya escrito hace menos de 5 minutos. Todos los datos dependen de la cuenta y se borran en la misma operación. La confirmación aparece solo si el servidor la terminó. Al conectar los módulos hay que decidir qué pasa con las publicaciones de una cuenta eliminada.
+La página pide la contraseña, borra las imágenes y llama a `eliminar_mi_cuenta()`, que solo actúa sobre la cuenta de la sesión y exige que la contraseña se haya escrito hace menos de 5 minutos. La confirmación aparece solo si el servidor la terminó.
+
+- Se borran su perfil, sus publicaciones, sus solicitudes y los mensajes que escribió.
+- Se avisa a quienes tenían algo acordado con esa persona.
+- La otra parte de una conversación conserva lo que escribió.
+- Un emprendimiento que se queda sin responsable sale del directorio.
+- Los reportes y el registro de moderación se conservan, sin el vínculo con la cuenta.
+- La única persona de la administración no puede eliminar su cuenta sin asignar antes ese rol a otra.
 
 ## Configurar Supabase
 
@@ -108,30 +112,8 @@ Textos en español para las plantillas, si el panel permite editarlas:
 
 ### Plan gratuito
 
-Según la [página de precios](https://supabase.com/pricing) (diciembre de 2026): 50.000 usuarios activos por mes, 500 MB de base de datos y 1 GB de archivos. El proyecto se pausa después de una semana sin actividad y no incluye copias de seguridad automáticas. Si se pausa, el sitio se puede seguir mirando, pero no se puede ingresar hasta reactivarlo desde el panel.
+Los límites y los costos posibles están en [Costos y límites](costos.md).
 
 ### Ingreso con Google, más adelante
 
 Está previsto en la base de datos: una cuenta sin los datos del registro se crea sin perfil y Mi perfil pide completarlos con `completar_registro()`. Falta crear las credenciales en Google, activarlo en Supabase y sumar el botón en `cuenta.html`.
-
-## Conectar los módulos
-
-Cada módulo se conecta reemplazando su `js/*-repositorio.js`. Las tablas se relacionan así:
-
-| Módulo | Relación con la cuenta |
-| --- | --- |
-| Viajes | `viajes.autor_id` y `solicitudes.autor_id` → `perfiles.id` |
-| Ayuda vecinal | `ayudas.autor_id` y `respuestas_ayuda.autor_id` → `perfiles.id` |
-| Clasificados | Autor de la publicación, favoritos y consultas → `perfiles.id` |
-| Actividades | `organizadores.usuario_id` y `participaciones.usuario_id` → `perfiles.id` |
-| Emprendimientos | Una tabla de responsables: `emprendimiento_id` y `usuario_id` → `perfiles.id` |
-| Reportes | `reportes.autor_id` → `perfiles.id`, y lectura con `tiene_permiso('ver_reportes')` |
-
-Los nombres y fotos de los autores se piden siempre con `perfiles_visibles()`, para respetar sus preferencias. Para suspender cuentas falta una columna o tabla de suspensiones que revisen las políticas de cada módulo.
-
-## Revisión previa de esta etapa
-
-- Los cuatro módulos comparten `comunidad.js`, `componentes-directorio.js`, `directorio.css` y `viajes.css`. Un cambio ahí afecta a todos. Cuenta y perfil reutilizan esas mismas piezas.
-- Cada módulo guarda sus ejemplos en `*-datos.js` y los usa solo a través de su `*-repositorio.js`, en memoria.
-- La navegación entre vistas está repetida en las cuatro páginas. Se dejó igual para no arriesgar lo que funciona; conviene unificarla al conectar los módulos.
-- Se corrigió una regla (`[hidden]`) que estaba solo en los estilos de Viajes y hacía falta en todo el sitio.
