@@ -27,6 +27,7 @@ Quedaron en `pruebas/` y se corren con un solo comando. Usan la copia local comp
 | `seguridad.sql`, con 29 comprobaciones nuevas de las invitaciones | 211 de 211 |
 | `simultaneas.sh` | 4 de 4 |
 | Recorridos en el navegador | 18 de 18 |
+| Base publicada comparada con la copia local | Idénticas |
 
 Los recorridos cubren viajes, ayuda, clasificados y actividades de punta a punta, fotos, mensajes, emprendimientos, reportes, suspensiones, comunicados, invitaciones, perfil, privacidad, recuperación de la contraseña desde el enlace del correo, eliminación de la cuenta y todas las vistas en celular y en computadora.
 
