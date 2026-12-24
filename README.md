@@ -9,7 +9,9 @@ Qué funciona hoy y qué falta: [Estado del proyecto](docs/PROJECT_STATUS.md).
 ## Estructura
 
 ```
-index.html                      Pantalla principal y comunicados
+index.html                      Pantalla principal, buscador y comunicados
+explorar.html                   Buscador de publicaciones y emprendimientos, y todas las categorías
+mi-actividad.html               Solicitudes enviadas y recibidas, y participaciones
 emprendimientos.html            Directorio con buscador y filtros
 emprendimiento.html             Ficha de un emprendimiento (?id=...)
 publicar-emprendimiento.html    Sumar un emprendimiento o cambiar uno propio
@@ -25,9 +27,18 @@ cuenta.html                     Ingreso, registro y recuperación de contraseña
 perfil.html                     Mi perfil, panel personal, privacidad y seguridad
 terminos.html                   Términos y condiciones
 privacidad.html                 Política de privacidad
+instalar.html                   Cómo instalarla en Android, iPhone y computadora
+sin-conexion.html, 404.html     Avisos de falta de conexión y de página inexistente
+
+manifest.webmanifest            Nombre, iconos y colores de la aplicación instalada
+sw.js                           Guarda los archivos públicos del sitio y muestra el aviso sin conexión
+sitemap.xml                     Páginas públicas, para los buscadores
+assets/                         Logo, iconos, tipografías e imagen para compartir
 
 css/                            variables, base, componentes y uno por módulo
 
+js/aplicacion.js                Instalación, versiones nuevas y falta de conexión
+js/externo/                     supabase-js, sin cambios
 js/config.js                    Conexión con Supabase (solo datos públicos)
 js/conexion.js                  Único cliente de Supabase
 js/sesion.js                    Si hay una sesión, para la interfaz
@@ -68,6 +79,7 @@ CLAUDE.md                       Contexto, reglas y convenciones para desarrollar
 - [Guía de administración](docs/administracion.md): cómo usar el panel.
 - [Pruebas](docs/pruebas.md): qué se probó y con qué resultado.
 - [Costos y límites](docs/costos.md): plan gratuito y costos posibles.
+- [Prueba piloto](docs/piloto.md): cómo hacerla, con quiénes y qué mirar.
 
 ## Comunidad y comercio
 
@@ -100,11 +112,13 @@ Las localidades, categorías y estados están en `js/*-datos.js`. Una categoría
 
 ## Agregar una herramienta
 
-Abrí `js/data.js`, copiá un bloque de la lista y cambiá sus datos. Con `enlace: null` aparece como "Pronto".
+Abrí `js/data.js`, copiá un bloque de la lista y cambiá sus datos. Con `enlace: null` aparece como "Pronto". Hoy ninguna está así.
 
 ## Fotos
 
-La foto de un emprendimiento la sube su responsable. Las del sitio van en `assets/fotos`, y la de la portada se cambia en `index.html`.
+La foto de un emprendimiento la sube su responsable. Las del sitio van en `assets/fotos`, y la de la portada se cambia en `index.html`, donde un comentario explica cómo.
+
+Para la portada alcanza con una foto apaisada de unos 1600 píxeles de ancho, en WebP o JPG, de menos de 200 KB. En el celular se ve la parte derecha. La imagen que aparece al compartir el sitio por WhatsApp es `assets/compartir.jpg`, de 1200 por 630.
 
 La portada actual es ilustrativa y no muestra el barrio: es una [foto de thomas henke](https://unsplash.com/photos/-ZDjf8Dg1po), de uso gratuito según la [licencia de Unsplash](https://unsplash.com/license).
 
@@ -149,6 +163,14 @@ Queda en `http://127.0.0.1:8000`, y los correos que enviaría se leen en `http:/
 
 El sitio se publica con GitHub Pages desde la rama `main`: lo que se sube ahí queda publicado en unos minutos.
 
+## Después de cambiar un archivo del sitio
+
+```
+node pruebas/version.mjs
+```
+
+Actualiza en `sw.js` la lista de archivos que guarda la aplicación. Sin eso, quienes la tienen instalada siguen viendo la versión anterior. `npm test` avisa si quedó vieja.
+
 ## Recursos externos
 
-Tipografías [Inter](https://rsms.me/inter/) y [Source Serif 4](https://github.com/adobe-fonts/source-serif) desde Google Fonts (licencia OFL), fotos ilustrativas desde Unsplash e iconos de [Lucide](https://lucide.dev) (licencia ISC). Las páginas cargan [supabase-js](https://github.com/supabase/supabase-js) (licencia MIT) desde jsDelivr, con versión fija y comprobación de integridad.
+Tipografías [Inter](https://rsms.me/inter/) y [Source Serif 4](https://github.com/adobe-fonts/source-serif) (licencia OFL), fotos ilustrativas desde Unsplash e iconos de [Lucide](https://lucide.dev) (licencia ISC). [supabase-js](https://github.com/supabase/supabase-js) (licencia MIT) está en `js/externo`, en la versión 2.121.0. Las tipografías y supabase-js se sirven desde este mismo sitio: al abrirlo, lo único que viene de afuera son las fotos de Unsplash y los datos de Supabase.

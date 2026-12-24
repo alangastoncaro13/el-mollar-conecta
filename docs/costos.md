@@ -24,7 +24,8 @@ Otras condiciones: se pausa después de una semana sin actividad y no incluye co
 ## Qué hace el sitio para gastar menos
 
 - Achica las fotos antes de subirlas y usa miniaturas en los listados.
-- Pide las publicaciones de a 100 y las muestra de a 24.
+- Pide las publicaciones de a 100 y las muestra de a 24. No trae las vencidas de otras personas.
+- Guarda los archivos del sitio en el dispositivo: después de la primera visita solo se descargan datos y fotos.
 - No usa tiempo real. Una conversación abierta consulta cada 15 segundos.
 - Pone límites por persona a publicaciones, mensajes, solicitudes e imágenes. Se cambian en el panel.
 - Borra las notificaciones de más de 120 días cuando llega una nueva.

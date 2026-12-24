@@ -54,6 +54,9 @@ El proyecto avanza por etapas chicas que pide la persona responsable. En cada un
 - Colores, tipografías y medidas salen de `css/variables.css`. Se diseña primero para celular.
 - Sin estilos ni scripts dentro del HTML: la política de contenido (CSP) los bloquea.
 - Un icono nuevo se agrega a `js/icons.js`, desde Lucide.
+- Después de cambiar cualquier archivo del sitio, `node pruebas/version.mjs` y subir `sw.js` en el mismo commit. Sin eso, la aplicación instalada no se actualiza.
+- El service worker guarda solo archivos públicos. Nunca respuestas de Supabase, mensajes, sesiones ni fotos de personas, y no se deja nada en cola para enviar después.
+- Una página nueva copia el encabezado de una existente: CSP, manifiesto e iconos. Si es privada lleva `noindex`; si es pública, los datos para compartir y una línea en `sitemap.xml`.
 
 ## Base de datos
 
@@ -93,3 +96,4 @@ Cada tema tiene un solo lugar. Actualizalo en la misma etapa en que cambia:
 | `docs/administracion.md` | Uso del panel |
 | `docs/pruebas.md` | Qué se probó y con qué resultado |
 | `docs/costos.md` | Límites del plan gratuito y costos posibles |
+| `docs/piloto.md` | Cómo hacer la prueba piloto |

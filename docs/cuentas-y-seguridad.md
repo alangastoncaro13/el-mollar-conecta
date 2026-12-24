@@ -30,7 +30,7 @@ La lista completa está en [Base de datos](base-de-datos.md#migraciones). `supab
 - **Roles en el servidor.** `asignar_rol()` comprueba en la tabla que quien la usa sea de la administración, y siempre deja al menos una persona con ese rol. Lo que el navegador diga sobre roles se ignora.
 - **Sin listados de vecinos.** `perfiles_visibles()` pide identificadores concretos, hasta 50, y aplica las preferencias de cada persona.
 - **Credencial sin datos personales.** El apellido y el teléfono se quitan de la cuenta de Auth al registrarse, porque si no viajarían en cada credencial.
-- **Páginas.** Todas tienen una política de contenido (CSP), que permite conectarse solo a este proyecto de Supabase. supabase-js se carga con versión fija y comprobación de integridad. Lo que escriben las personas se muestra siempre como texto.
+- **Páginas.** Todas tienen una política de contenido (CSP), que permite conectarse solo a este proyecto de Supabase. supabase-js se sirve desde el mismo sitio, con versión fija. Lo que escriben las personas se muestra siempre como texto.
 - **La interfaz no es seguridad.** `js/acceso.js` pide la cuenta para acompañar a la persona, pero cada función de la base vuelve a comprobar quién la usa, con qué permiso y dentro de qué límites.
 - **Cuentas suspendidas.** Pueden entrar, mirar y ver el motivo. No pueden publicar, responder, escribir ni cambiar su perfil, y lo que publicaron deja de mostrarse. Una suspensión con fecha termina sola.
 

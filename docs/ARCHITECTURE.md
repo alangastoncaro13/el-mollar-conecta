@@ -6,9 +6,8 @@ Cómo está armado el sitio. Las tablas, los permisos y las migraciones están e
 
 ```mermaid
 flowchart LR
-  N[Navegador] -->|HTML, CSS y JS| P[GitHub Pages, rama main]
-  N -->|supabase-js con versión fija| J[jsDelivr]
-  N -->|tipografías| G[Google Fonts]
+  N[Navegador] <--> W[Service worker: copia de los archivos públicos]
+  W -->|HTML, CSS, JS y tipografías| P[GitHub Pages, rama main]
   N -->|fotos ilustrativas| U[Unsplash]
   N -->|HTTPS y clave publicable| S[Supabase]
   S --> A[Auth: cuentas]
@@ -18,7 +17,7 @@ flowchart LR
   E --> A
 ```
 
-- **Sin servidor propio.** Son 16 páginas estáticas. No hay framework, npm ni compilación. `pruebas/` usa npm, pero no forma parte del sitio.
+- **Sin servidor propio.** Son 21 páginas estáticas. No hay framework, npm ni compilación. `pruebas/` usa npm, pero no forma parte del sitio.
 - **Una sola Edge Function.** `aceptar-invitacion` crea la cuenta de quien recibió una invitación, algo que la página no puede hacer con el registro cerrado. No decide nada: la invitación la valida la base.
 - **Sin procesos programados.** Los vencimientos se calculan al consultar.
 - **Sin tiempo real.** Una conversación abierta consulta cada 15 segundos.
@@ -34,6 +33,8 @@ flowchart LR
 | Piezas comunes | `comun.js`, `comunidad.js`, `components.js`, `icons.js` | Fechas de Salta, escape de texto, controles, encabezado y menú |
 | Módulos | `viajes-*`, `ayuda-*`, `clasificados-*`, `actividades-*` | Ver abajo |
 | Directorio | `directorio.js`, `componentes-directorio.js`, `emprendimientos.js`, `pagina-emprendimiento*.js`, `pagina-publicar.js` | Búsqueda, fichas y solicitudes de alta |
+| Navegación | `pagina-explorar.js`, `pagina-actividad.js`, `data.js` | Buscar en todo, solicitudes propias y recibidas, menú |
+| Aplicación | `aplicacion.js`, `sw.js`, `manifest.webmanifest` | Instalación, versiones nuevas y falta de conexión |
 | Paneles | `admin-*`, `perfil-*`, `pagina-mensajes.js`, `pagina-notificaciones.js`, `pagina-publicaciones.js` | Administración y espacio personal |
 
 Los scripts son clásicos, con `defer`, y comparten el espacio global. El orden en cada HTML importa.
@@ -61,6 +62,14 @@ Cada módulo es un solo HTML con varias vistas, según la parte de la dirección
 
 Casi todas las tablas están cerradas: la API pública solo permite llamar funciones. Algunas reglas están en JavaScript y también en SQL. **La versión que vale es la de SQL**; si cambia una, hay que cambiar la otra.
 
+## Aplicación instalable
+
+`sw.js` guarda una copia de los archivos públicos del sitio, los que figuran en su lista, cada uno con su huella. Así abre rápido y gasta pocos datos: en la segunda visita solo se piden los datos.
+
+- **Lo que no guarda:** publicaciones, mensajes, perfiles, sesiones ni fotos. Van siempre a la red y no pasan por ahí.
+- **Sin conexión** muestra `sin-conexion.html`. Los términos, la privacidad y las instrucciones se pueden leer igual. Los botones de enviar se frenan y no queda nada en cola: algo enviado más tarde podría repetirse o llegar cuando ya no corresponde.
+- **Versiones.** Cada publicación cambia la lista. El navegador baja solo lo que cambió y la persona ve "Hay una versión nueva". Se aplica entera al tocar **Actualizar** o al cerrar el sitio, para no perder un formulario a medio escribir.
+
 ## Decisiones
 
 | Decisión | Motivo | Qué implica |
@@ -69,13 +78,15 @@ Casi todas las tablas están cerradas: la API pública solo permite llamar funci
 | Reglas en la base | La página se puede modificar desde el navegador | Un cambio de reglas necesita una migración |
 | Una tabla `publicaciones` para los cuatro módulos | Mensajes, reportes, favoritos e imágenes funcionan igual en todos | Cada módulo agrega solo lo propio |
 | Comercio separado de comunidad | Los emprendimientos tienen otras reglas y van a tener páginas propias | Tablas `emprendimientos*` aparte |
-| Listados completos filtrados en el navegador | Un barrio genera pocas publicaciones | Se leen hasta 500 por módulo. Si se supera, hay que filtrar en la base |
+| Listados completos filtrados en el navegador | Un barrio genera pocas publicaciones | Se leen hasta 500 por módulo. Si se supera, hay que filtrar en la base. Explorar ya busca en la base, de a 20 |
 | Invitar con un enlace, sin correo | No hay servicio de correo, y con quien se entrevistó se habla por WhatsApp | El correo de esas cuentas queda sin comprobar |
 | Respaldo del directorio en `emprendimientos.js` | El directorio se ve aunque la base esté pausada | Hay que copiar ahí los cambios importantes |
 
 ## Límites conocidos
 
-- La página de detalle abierta no se actualiza sola: hay que recargarla para ver una solicitud aceptada.
+- Una publicación abierta se pone al día cada minuto y al volver a la página, salvo que la persona esté escribiendo en ella.
+- Al compartir una publicación por WhatsApp, la vista previa muestra el módulo, no esa publicación: con páginas estáticas no hay forma de armar una distinta para cada una.
+- `robots.txt` solo vale en la raíz del dominio, que no es de este repositorio. Las páginas privadas se excluyen de los buscadores con `noindex`.
 - Todas las páginas de `alangastoncaro13.github.io` comparten la sesión guardada en el navegador. Ver [Seguridad](SECURITY.md).
 - El sitio no filtra por barrio, aunque los datos ya lo guardan.
 - Con el plan gratuito, Supabase se pausa después de una semana sin uso. Ver [Costos y límites](costos.md).

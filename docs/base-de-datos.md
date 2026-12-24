@@ -110,6 +110,8 @@ erDiagram
 - **Fichas preparadas.** `emprendimientos.preparada` marca las que cargó la administración por otra persona. Un disparador impide aprobarlas hasta que su responsable las autoriza.
 - **Invitaciones.** `invitaciones` guarda la huella del código, el emprendimiento, el vencimiento y qué cuenta la usó. El nombre anotado se borra al usarla.
 
+- **Buscar.** `explorar()` compara cada palabra, sin acentos ni plural, con el contenido de las publicaciones vigentes. No usa un índice: con 1.000 publicaciones tarda menos de 50 milisegundos.
+
 ## Quién puede hacer qué
 
 Todas las tablas tienen RLS y arrancan cerradas. Hay dos formas de llegar a los datos:
@@ -133,11 +135,11 @@ Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, invitacio
 
 | Funciones | Quién las usa |
 | --- | --- |
-| `publicaciones_de`, `emprendimientos_publicos`, `perfiles_visibles` | Todos, también sin cuenta |
+| `publicaciones_de`, `explorar`, `emprendimientos_publicos`, `perfiles_visibles` | Todos, también sin cuenta |
 | `publicar`, `responder`, `iniciar_conversacion`, `enviar_mensaje`, `reportar`, `enviar_emprendimiento` | Cuentas activas, con límites por día o por hora |
-| `resolver_solicitud`, `cambiar_estado`, `cambiar_precio`, `archivar_publicacion`, `eliminar_publicacion`, `comunicar_novedad`, `suspender_fecha`, `definir_punto_encuentro` | Solo quien publicó |
+| `resolver_solicitud`, `cambiar_estado`, `cambiar_precio`, `archivar_publicacion`, `eliminar_publicacion`, `comunicar_novedad`, `suspender_fecha`, `definir_punto_encuentro`, `quitar_participante` | Solo quien publicó |
 | `cancelar_solicitud` | Solo quien la envió |
-| `mis_publicaciones`, `mis_emprendimientos`, `mis_conversaciones`, `mensajes_de`, `pendientes` | Cada persona, sobre lo suyo |
+| `mis_publicaciones`, `mis_emprendimientos`, `mis_conversaciones`, `mensajes_de`, `mis_movimientos`, `pendientes` | Cada persona, sobre lo suyo |
 | `admin_reportes`, `atender_reporte`, `revisar_conversacion` | Permiso `ver_reportes` |
 | `admin_publicaciones`, `moderar_publicacion` | Permiso `ocultar_publicaciones` |
 | `admin_usuarios`, `admin_antecedentes`, `suspender_cuenta`, `reactivar_cuenta` | Permiso `suspender_cuentas` |

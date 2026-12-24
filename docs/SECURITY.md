@@ -61,10 +61,11 @@ Aplicadas el 24 de diciembre de 2026 con la migración `20261224000800_correccio
 | Registro | Cerrado en Supabase y en la página |
 | Direcciones web | No se admiten en las publicaciones, las novedades de una actividad ni los datos visibles del perfil. Sí en la ficha de un emprendimiento, que se revisa antes de publicarse, y en los mensajes privados. Migración `20261224001000_direcciones_web` |
 | Páginas | La CSP permite conectarse solo a este proyecto de Supabase, y ahora también la tienen los términos y la privacidad |
+| Quitar a un participante | Quien publicó puede sacar a alguien ya aceptado. La persona recibe un aviso. Migración `20261224001100_navegacion` |
+| Código de terceros | supabase-js y las tipografías se sirven desde el sitio. La CSP ya no permite ningún script de otro origen |
 
 ## Pendientes
 
-- **Quitar a un participante.** Quien organiza todavía no puede sacar a alguien ya aceptado. Puede bloquearlo, que le impide escribir.
 - **Contraseñas filtradas.** La comprobación de Supabase está en los planes pagos.
 
 Si aparece una falla sin corregir, **no se detalla acá**: el repositorio es público. Se documenta cuando está resuelta.
@@ -72,6 +73,7 @@ Si aparece una falla sin corregir, **no se detalla acá**: el repositorio es pú
 ### Límites conocidos y documentados
 
 - **Sesión compartida.** Cualquier página bajo `alangastoncaro13.github.io` podría leer la sesión de este sitio. No publicar otras ahí, o usar un dominio propio.
+- **Mostrar el sitio dentro de otro.** GitHub Pages no permite enviar el encabezado que lo impide.
 - **Fotos ocultas.** El depósito `publicaciones` es público: una foto de una publicación oculta se abre si se tiene la dirección exacta.
 - **Avisos del asistente de Supabase.** Las funciones `SECURITY DEFINER` y las tablas con RLS y sin políticas son a propósito.
 - **Sin copias de seguridad.** El plan gratuito no las hace. Ver [Guía de administración](administracion.md#mantenimiento).
@@ -82,6 +84,7 @@ Si aparece una falla sin corregir, **no se detalla acá**: el repositorio es pú
 - [ ] Las tablas nuevas tienen RLS y las funciones nuevas comprueban quién las llama.
 - [ ] Hay un caso nuevo en `supabase/pruebas/seguridad.sql` y pasan todos.
 - [ ] Los datos de personas se muestran con `texto()`.
+- [ ] El service worker no guarda nada que dependa de quién mira.
 - [ ] No hay claves ni datos personales en los archivos ni en los commits.
 - [ ] Los avisos de seguridad de Supabase no suman nada inesperado.
 
