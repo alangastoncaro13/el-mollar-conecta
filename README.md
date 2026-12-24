@@ -2,7 +2,9 @@
 
 Plataforma digital comunitaria para los vecinos del barrio El Mollar, en Cerrillos, Salta, Argentina. Busca facilitar la colaboración entre vecinos, resolver necesidades cotidianas y dar visibilidad a los emprendimientos locales. Es gratuita y sin comisiones.
 
-El nombre es provisional y el proyecto se desarrolla por etapas. Ya funcionan con datos reales las cuentas, Viajes compartidos, Ayuda vecinal, Clasificados, Actividades, el directorio de emprendimientos, los mensajes privados, las notificaciones y el panel de administración. **Todavía no está abierto al público:** el registro de vecinos está cerrado hasta configurar el envío de correos.
+El nombre es provisional y el proyecto se desarrolla por etapas. Ya funcionan con datos reales las cuentas, Viajes compartidos, Ayuda vecinal, Clasificados, Actividades, el directorio de emprendimientos, los mensajes privados, las notificaciones y el panel de administración. **Todavía no está abierto al público:** el registro está en prueba y los vecinos no reciben el correo de confirmación hasta configurar el envío.
+
+Qué funciona hoy y qué falta: [Estado del proyecto](docs/PROJECT_STATUS.md).
 
 ## Estructura
 
@@ -49,10 +51,15 @@ js/icons.js                     Iconos de Lucide que usa el sitio
 supabase/migrations/            Migraciones SQL, en orden
 supabase/pruebas/               Pruebas de permisos y de pedidos simultáneos
 docs/                           Documentación
+CLAUDE.md                       Contexto, reglas y convenciones para desarrollar
 ```
 
 ## Documentación
 
+- [Estado del proyecto](docs/PROJECT_STATUS.md): qué funciona, qué falta y problemas abiertos.
+- [Hoja de ruta](docs/ROADMAP.md): etapas y prioridades.
+- [Arquitectura](docs/ARCHITECTURE.md): cómo está armado el sitio.
+- [Seguridad](docs/SECURITY.md): reglas, riesgos abiertos y qué revisar antes de publicar.
 - [Base de datos](docs/base-de-datos.md): diagrama, tablas, permisos y migraciones.
 - [Cuentas y seguridad](docs/cuentas-y-seguridad.md): roles, claves y configuración de Supabase.
 - [Guía de administración](docs/administracion.md): cómo usar el panel.
@@ -100,13 +107,37 @@ La foto de Viajes compartidos también es ilustrativa: es de [Alfred Schrock](ht
 
 Las de Actividades y las de los ejemplos de Clasificados también son ilustrativas y tienen la misma licencia. El autor de cada una figura en la página.
 
-## Ver la página en tu computadora
+## Trabajar en tu computadora
 
-Abrí `index.html` con cualquier navegador. No hace falta instalar nada. Para ingresar o publicar hay que usar la dirección publicada.
+No hay nada que compilar ni dependencias que instalar. Hace falta [Git](https://git-scm.com) y cualquier servidor de archivos, por ejemplo el de [Python](https://www.python.org).
+
+```
+git clone https://github.com/alangastoncaro13/el-mollar-conecta.git
+cd el-mollar-conecta
+python -m http.server 8000
+```
+
+Después abrí `http://localhost:8000`. Para mirar la portada también alcanza con abrir `index.html`.
+
+**Esa copia usa la base real**, la que indica `js/config.js`. Para probar sin guardar nada, usá las páginas con `?demo`. Con `url` y `clave` vacías, el sitio funciona sin cuentas.
+
+### Base de datos local
+
+Se necesita solo para cambiar la base. La forma habitual es la [CLI de Supabase](https://supabase.com/docs/guides/local-development), que usa Docker:
+
+```
+supabase init
+supabase start
+supabase db reset
+```
+
+`supabase init` crea `supabase/config.toml` y `supabase db reset` aplica las migraciones. Con la dirección que muestra `supabase status` se corren las [pruebas](docs/pruebas.md#repetirlas). Para usar el sitio con esa base, cambiá la URL y la clave en `js/config.js`, sin subir ese cambio, y sumá esa dirección a la CSP de las páginas que pruebes.
+
+Este camino con la CLI todavía no se probó en el proyecto: las pruebas se hicieron con PostgreSQL 16 y un reemplazo de Auth y Storage.
 
 ## Publicación
 
-El sitio se publica con GitHub Pages desde la rama `main`.
+El sitio se publica con GitHub Pages desde la rama `main`: lo que se sube ahí queda publicado en unos minutos.
 
 ## Recursos externos
 
