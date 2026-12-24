@@ -3,8 +3,8 @@
 
 const LARGO_CONTRASENA = 8;
 
-function CampoCorreo(id) {
-  return Campo({ id, etiqueta: "Correo electrónico", control: `<input id="${id}" name="correo" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required maxlength="254">` });
+function CampoCorreo(id, { nombre = "correo", etiqueta = "Correo electrónico" } = {}) {
+  return Campo({ id, etiqueta, control: `<input id="${id}" name="${nombre}" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required maxlength="254">` });
 }
 
 // nueva: true al elegir una contraseña; false al escribir la actual.

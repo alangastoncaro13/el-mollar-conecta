@@ -1,11 +1,15 @@
 // Solicitud para sumar un emprendimiento, o para cambiar uno propio con
 // publicar-emprendimiento.html?id=... Nada se publica hasta que la
 // administración lo aprueba.
+//
+// Con ?preparar, la administración deja lista la ficha de otra persona. No la
+// autoriza por ella: eso lo hace su responsable, con este mismo formulario.
 
 const TIPOS_CONTACTO = [["", "Sin publicar"], ...Object.entries(CONTACTOS).map(([tipo, { nombre }]) => [tipo, nombre])];
 const CONTACTOS_PUBLICOS = 2;
 const formularioSolicitud = document.getElementById("solicitud");
 const idEmprendimiento = new URLSearchParams(location.search).get("id");
+const PREPARA = new URLSearchParams(location.search).has("preparar");
 let portadaElegida = null;
 
 function CampoSolicitud({ nombre, etiqueta, ayuda, opcional, maximo, filas, atributos = "" }) {
@@ -91,9 +95,18 @@ const NOTAS_ESTADO = {
   suspendido: (motivo) => `Está suspendido y no se puede editar. Motivo: ${motivo}`,
 };
 
+const NOTA_PREPARADA = "La administración preparó esta ficha con lo que conversaron. Revisala, corregí lo que haga falta y, si estás de acuerdo, autorizá su publicación.";
+
 async function preparar() {
   await Directorio.cargar();
   mostrar("campos", CamposPublicos());
+  if (PREPARA) {
+    document.querySelector("h1").textContent = "Preparar una ficha";
+    document.getElementById("enviar-solicitud").textContent = "Guardar la ficha";
+    document.getElementById("titulo-privados").hidden = true;
+    mostrar("estado-solicitud", `<p class="nota">${Icono("info")}<span>Cargá lo que conversaron. No se publica: después invitás a su responsable, que la revisa y la autoriza.</span></p>`);
+    return;
+  }
   mostrar("campos-privados", CamposPrivados());
   mostrar("autorizacion", Casilla({
     nombre: "autorizacion",
@@ -103,9 +116,9 @@ async function preparar() {
   if (!idEmprendimiento || !hayIngreso()) return;
   const ficha = (await Conexion.llamar("mis_emprendimientos")).find(({ id }) => id === idEmprendimiento);
   if (!ficha) return;
-  document.querySelector("h1").textContent = "Editar mi emprendimiento";
-  document.getElementById("enviar-solicitud").textContent = "Enviar cambios";
-  mostrar("estado-solicitud", `<p class="nota">${Icono("info")}<span>${texto(NOTAS_ESTADO[ficha.estado](ficha.motivo_estado, ficha.propuesta))}</span></p>`);
+  document.querySelector("h1").textContent = ficha.preparada ? "Revisá tu ficha" : "Editar mi emprendimiento";
+  document.getElementById("enviar-solicitud").textContent = ficha.preparada ? "Autorizar y enviar" : "Enviar cambios";
+  mostrar("estado-solicitud", `<p class="nota">${Icono("info")}<span>${texto(ficha.preparada ? NOTA_PREPARADA : NOTAS_ESTADO[ficha.estado](ficha.motivo_estado, ficha.propuesta))}</span></p>`);
   completarSolicitud(ficha);
   document.getElementById("enviar-solicitud").disabled = ficha.estado === "suspendido";
   formularioSolicitud.dataset.id = ficha.id;
@@ -130,6 +143,11 @@ formularioSolicitud.addEventListener("submit", (evento) => {
   evento.preventDefault();
   ocupar(document.getElementById("enviar-solicitud"), async () => {
     const [portada = ""] = await Imagenes.subir(portadaElegida ? [portadaElegida] : []);
+    if (PREPARA) {
+      await Conexion.llamar("preparar_emprendimiento", { p_datos: leerSolicitud(portada) });
+      location.href = "admin.html#invitaciones";
+      return;
+    }
     await Conexion.llamar("enviar_emprendimiento", { p_datos: leerSolicitud(portada), p_id: formularioSolicitud.dataset.id || null });
     document.querySelector("main").innerHTML = `<div class="sin-resultados">
       <span class="cuenta__icono">${Icono("check")}</span>

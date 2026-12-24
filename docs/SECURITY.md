@@ -7,7 +7,7 @@ Reglas vigentes, correcciones y límites conocidos. El detalle de cuentas, roles
 ## Principios
 
 1. **Decide la base, no la página.** Esconder un botón no es un permiso.
-2. **Todo cerrado por defecto.** RLS en las 32 tablas públicas. Se abre solo lo necesario.
+2. **Todo cerrado por defecto.** RLS en las 33 tablas públicas. Se abre solo lo necesario.
 3. **Datos mínimos.** Correo, teléfono y apellido nunca son públicos. No se piden documentos ni domicilios.
 4. **Mensajes privados.** La administración solo puede leer una conversación reportada, con un motivo escrito y registrado.
 5. **Medidas con registro.** Cada acción de moderación guarda quién, cuándo y por qué.
@@ -15,10 +15,21 @@ Reglas vigentes, correcciones y límites conocidos. El detalle de cuentas, roles
 
 ## Autenticación
 
-- La maneja Supabase Auth, con correo y contraseña. El proyecto nunca ve las contraseñas.
-- Hay que confirmar el correo. Eso no prueba identidad ni residencia.
+- La maneja Supabase Auth, con correo y contraseña. El proyecto no guarda ni registra contraseñas. Al aceptar una invitación, la contraseña pasa por la función `aceptar-invitacion` hacia Supabase Auth, y esa función no la escribe en ningún lado.
+- Hay que confirmar el correo. Eso no prueba identidad ni residencia. Las cuentas creadas con una invitación no pasan por ese paso y figuran con el correo **sin confirmar**.
 - No hay ingreso anónimo ni con otros servicios.
 - Eliminar la cuenta exige haber escrito la contraseña hace menos de 5 minutos.
+
+## Invitaciones
+
+- Solo la administración las crea. El registro general sigue cerrado.
+- El código es aleatorio, de 244 bits. La base guarda su huella, no el código: se ve una sola vez.
+- Sirve para una cuenta y vence a los 7 días. Una nueva para el mismo emprendimiento anula la anterior.
+- Se valida y se marca como usada en la misma operación en la que nace la cuenta. Si no vale, la cuenta no se crea.
+- No da ningún rol. Como mucho, deja a la persona a cargo de un emprendimiento que no tenía responsable.
+- Va después del `#` de la dirección, que no viaja al servidor de la página.
+- **Quien tenga el enlace lo puede usar.** Hay que mandarlo solo a esa persona, y anularlo si se perdió.
+- Una ficha preparada por la administración no se puede publicar hasta que su responsable la autorice. Lo impide la base.
 
 ## Claves y secretos
 

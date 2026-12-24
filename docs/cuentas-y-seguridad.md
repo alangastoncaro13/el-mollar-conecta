@@ -1,6 +1,6 @@
 # Cuentas, perfiles y seguridad
 
-El sitio sigue en GitHub Pages. Supabase se ocupa de las cuentas, la base de datos y las imágenes. Las contraseñas las guarda Supabase Auth: este proyecto nunca las ve ni las almacena.
+El sitio sigue en GitHub Pages. Supabase se ocupa de las cuentas, la base de datos y las imágenes. Las contraseñas las guarda Supabase Auth: este proyecto no las almacena.
 
 Este documento trata de las cuentas. Los principios y las correcciones están en [Seguridad](SECURITY.md). El resto de las tablas, con el diagrama y los permisos de cada módulo, está en [Base de datos](base-de-datos.md).
 
@@ -65,7 +65,7 @@ where usuario_id = (select id from auth.users where email = 'TU-CORREO');
 ## Identificación
 
 - **Cuenta registrada:** completó el registro.
-- **Correo confirmado:** abrió el enlace. Solo prueba que recibe correos en esa dirección.
+- **Correo confirmado:** abrió el enlace. Solo prueba que recibe correos en esa dirección. Quien se sumó con una invitación no abrió ninguno, así que figura **sin confirmar**.
 - **Vecino verificado:** `perfiles.residencia_verificada_en`. Solo la administración lo completa, desde el panel y explicando cómo lo comprobó. Queda registrado quién lo hizo y cuándo.
 
 ## Eliminar una cuenta
@@ -89,10 +89,22 @@ La página pide la contraseña, borra las imágenes y llama a `eliminar_mi_cuent
 4. En **Authentication > Sign In / Providers > Email**: dejar activado **Confirm email** y poner 8 como largo mínimo de contraseña.
 5. Copiar la URL del proyecto y la publishable key en `js/config.js`.
 6. Crear una cuenta en el sitio y darle el rol de administración.
+7. Publicar la función de las invitaciones, sin verificación de sesión porque la autoriza el código: `supabase functions deploy aceptar-invitacion --no-verify-jwt`. Las claves las pone Supabase.
 
 ### Correos
 
 El correo incluido en Supabase es solo para pruebas: envía dos mensajes por hora y [únicamente a quienes integran la organización del proyecto](https://supabase.com/docs/guides/auth/auth-smtp). Para que se registren los vecinos hay que cargar un servicio de correo (SMTP) en **Authentication > Emails > SMTP Settings**. Los demás pasos para abrir el registro, que hoy está cerrado, están en la [Guía de administración](administracion.md#abrir-el-registro-a-los-vecinos).
+
+Mientras no haya uno, quien olvide su contraseña no la puede recuperar. Las invitaciones no lo necesitan: van por WhatsApp.
+
+Dos opciones sin costo, consultadas el 24 de diciembre de 2026. No hay ninguna contratada:
+
+| Opción | A favor | En contra |
+| --- | --- | --- |
+| Una cuenta de Gmail nueva, solo para el proyecto | No hace falta un dominio, y sirve como correo de contacto. Permite [hasta 500 correos por día](https://support.google.com/mail/answer/22839) | Pide verificación en dos pasos y una [contraseña de aplicación](https://support.google.com/mail/answer/185833), que se pierde si se cambia la de la cuenta |
+| Un servicio como Brevo | Está hecho para esto y muestra qué correos llegaron | Sin un dominio propio [reemplaza la dirección de quien envía](https://help.brevo.com/hc/en-us/articles/14925263522578-Comply-with-Gmail-Yahoo-and-Microsoft-s-requirements-for-email-senders), y puede caer en spam |
+
+Para empezar conviene la primera. Con un dominio propio, la segunda.
 
 Textos en español para las plantillas, si el panel permite editarlas:
 

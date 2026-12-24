@@ -12,6 +12,8 @@ El panel está en `admin.html`. Se llega desde **Mi perfil** y solo funciona con
 | Quiero | Dónde |
 | --- | --- |
 | Ver cuántas personas y publicaciones hay | Resumen |
+| Invitar a alguien | Invitaciones |
+| Preparar la ficha de otra persona | Emprendimientos |
 | Aprobar, pedir cambios, rechazar o suspender un emprendimiento | Emprendimientos |
 | Corregir una ficha o cambiar una categoría del directorio | Emprendimientos |
 | Atender un reporte | Reportes |
@@ -22,6 +24,21 @@ El panel está en `admin.html`. Se llega desde **Mi perfil** y solo funciona con
 | Cambiar límites, por ejemplo publicaciones por día | Ajustes |
 | Liberar espacio borrando imágenes sin uso | Ajustes |
 | Ver quién hizo qué y cuándo | Registro |
+
+## Sumar a alguien con una invitación
+
+Para sumar vecinos de a uno, después de conversar con ellos. El registro general sigue cerrado.
+
+1. **Prepará la ficha**, si es por un emprendimiento: **Panel > Emprendimientos > Preparar la ficha de otra persona**. Cargá lo que te contó. No se publica. Si no hay emprendimiento, salteá este paso.
+2. **Creá la invitación** en **Panel > Invitaciones**: anotá para quién es y elegí su emprendimiento.
+3. **Mandale el enlace** con el botón de WhatsApp o copiándolo. Se ve una sola vez, sirve para una sola cuenta y vence a los 7 días. Mandalo solo a esa persona: quien lo tenga lo puede usar.
+4. **La persona crea su cuenta** con su correo y una contraseña que elige ella. No se la pidas ni la elijas vos. Queda a cargo de su ficha.
+5. **La persona revisa la ficha y la autoriza.** Hasta entonces figura como **Sin autorizar** y no se puede publicar.
+6. **La aprobás** en **Panel > Emprendimientos**. Desde ahí recibe consultas en **Mensajes**.
+
+Si el enlace se perdió, creá otra invitación: la anterior deja de servir. Si la persona se arrepintió, **Anular** la invitación y **Descartar** la ficha borran lo que habías cargado.
+
+**Pediles que anoten su contraseña.** Mientras no haya un servicio de correo, quien la olvide no la puede recuperar.
 
 ## Reportes
 

@@ -9,7 +9,7 @@ const TITULOS_PERFIL = {
   "no-disponible": "Mi perfil",
 };
 const LADO_FOTO = 512;
-const MENSAJES_LISTO = { correo: "Correo confirmado. ¡Te damos la bienvenida!", contrasena: "Guardamos tu contraseña nueva" };
+const MENSAJES_LISTO = { cuenta: "Tu cuenta está lista. ¡Te damos la bienvenida!", correo: "Correo confirmado. ¡Te damos la bienvenida!", contrasena: "Guardamos tu contraseña nueva" };
 let usuario = null;
 let perfil = null;
 
@@ -25,7 +25,7 @@ async function actualizar() {
   mostrar("suspension", suspension ? Suspension(suspension) : "");
   mostrar("panel", Panel(perfil.rol.rol));
   actualizarContadores();
-  mostrar("tarjeta-perfil", TarjetaPerfil(perfil, Boolean(usuario.email_confirmed_at)));
+  mostrar("tarjeta-perfil", TarjetaPerfil(perfil));
   mostrar("foto-actual", FotoPerfil(perfil));
   mostrar("campos-perfil", CamposPerfil(perfil));
   mostrar("campos-privacidad", CamposPrivacidad(perfil.preferencias));
@@ -157,7 +157,7 @@ async function cambiarFoto(preparar, mensaje) {
     // Solo cambia la foto: lo que se estaba escribiendo en el formulario queda.
     perfil = await Cuenta.perfil();
     mostrar("foto-actual", FotoPerfil(perfil));
-    mostrar("tarjeta-perfil", TarjetaPerfil(perfil, Boolean(usuario.email_confirmed_at)));
+    mostrar("tarjeta-perfil", TarjetaPerfil(perfil));
     mostrarAviso(mensaje);
   } catch (problema) {
     error.textContent = problema.message;

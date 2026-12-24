@@ -473,6 +473,68 @@ select pg_temp.verifica((select count(*) = 1 from public.mis_conversaciones() c 
 reset role;
 select pg_temp.verifica((select estado = 'suspendido' and contactos = '[]' from public.emprendimientos where id = current_setting('prueba.negocio')), 'un emprendimiento sin responsable sale del directorio');
 
+-- Alta acompañada: Ana administra y Dani es un vecino más.
+create function pg_temp.sumarse(correo text, codigo text) returns void language sql as $$
+  insert into auth.users (id, aud, role, email, email_confirmed_at, raw_user_meta_data) values (gen_random_uuid(), 'authenticated', 'authenticated', correo, now(),
+    jsonb_build_object('registro', jsonb_build_object('nombre', 'Gala', 'apellido', 'Prueba', 'zona', 'El Mollar', 'mayor_de_edad', true, 'terminos', '2026-12-24', 'privacidad', '2026-12-24', 'invitacion', codigo)));
+$$;
+create function pg_temp.ficha(nombre text) returns jsonb language sql as $$
+  select jsonb_build_object('nombre', nombre, 'categoria', 'comercios', 'resumen', 'Una ficha para las pruebas', 'responsable', 'Gala Prueba', 'contacto', 'contacto privado', 'autorizacion', true);
+$$;
+select pg_temp.soy('d');
+set local role authenticated;
+select pg_temp.rechaza(orden, 'usar sin ser administración ' || orden) from unnest(array[
+  $$select public.crear_invitacion('Alguien')$$, $$select * from public.admin_invitaciones()$$, $$select public.anular_invitacion(gen_random_uuid())$$,
+  $$select public.preparar_emprendimiento(pg_temp.ficha('Ficha ajena'))$$, $$select public.descartar_ficha('envios-el-mollar')$$]) orden;
+select pg_temp.rechaza('select * from public.invitaciones', 'leer las invitaciones');
+select pg_temp.rechaza($$select public.invitacion_vigente('x')$$, 'consultar invitaciones desde la página');
+select pg_temp.soy('a');
+select set_config('prueba.ficha', public.preparar_emprendimiento(pg_temp.ficha('Panadería de Prueba')), true);
+select pg_temp.rechaza($$select public.revisar_emprendimiento(current_setting('prueba.ficha'), 'aprobar')$$, 'publicar una ficha que su responsable no autorizó');
+select pg_temp.rechaza($$select public.descartar_ficha('drugstore-el-mollar')$$, 'descartar un emprendimiento que no es una ficha preparada');
+select set_config('prueba.codigo_1', public.crear_invitacion('Gala', current_setting('prueba.ficha')), true);
+select set_config('prueba.codigo', public.crear_invitacion('Gala', current_setting('prueba.ficha')), true);
+select pg_temp.verifica((select count(*) = 1 from public.admin_invitaciones()), 'una invitación nueva reemplaza a la anterior del mismo emprendimiento');
+select pg_temp.verifica((select not i::text like '%' || current_setting('prueba.codigo') || '%' from public.admin_invitaciones() i), 'el código no se vuelve a mostrar');
+reset role;
+select pg_temp.rechaza($$select pg_temp.sumarse('g1@ejemplo.invalid', current_setting('prueba.codigo_1'))$$, 'usar una invitación reemplazada');
+select pg_temp.rechaza($$select pg_temp.sumarse('g1@ejemplo.invalid', '')$$, 'usar una invitación vacía');
+update public.invitaciones set vence_en = now() - interval '1 minute';
+select pg_temp.rechaza($$select pg_temp.sumarse('g1@ejemplo.invalid', current_setting('prueba.codigo'))$$, 'usar una invitación vencida');
+update public.invitaciones set vence_en = now() + interval '1 day';
+update public.roles_usuario set rol = 'usuario' where usuario_id = '00000000-0000-4000-8000-00000000000a';
+select pg_temp.verifica(public.invitacion_vigente(current_setting('prueba.codigo')) is null, 'la invitación de quien dejó la administración no vale');
+update public.roles_usuario set rol = 'administrador' where usuario_id = '00000000-0000-4000-8000-00000000000a';
+insert into public.emprendimiento_responsables values (current_setting('prueba.ficha'), '00000000-0000-4000-8000-00000000000d');
+select pg_temp.rechaza($$select pg_temp.sumarse('g1@ejemplo.invalid', current_setting('prueba.codigo'))$$, 'quedarse con un emprendimiento que ya tiene responsable');
+delete from public.emprendimiento_responsables where emprendimiento_id = current_setting('prueba.ficha');
+select pg_temp.verifica((select count(*) = 0 from auth.users where email = 'g1@ejemplo.invalid'), 'una invitación que no vale no deja una cuenta creada');
+select pg_temp.sumarse('gala@ejemplo.invalid', current_setting('prueba.codigo'));
+select pg_temp.rechaza($$select pg_temp.sumarse('g2@ejemplo.invalid', current_setting('prueba.codigo'))$$, 'usar dos veces una invitación');
+select set_config('prueba.gala', (select id::text from auth.users where email = 'gala@ejemplo.invalid'), true);
+select pg_temp.verifica((select usada_en is not null and para is null from public.invitaciones where cuenta_id = pg_temp.dato('gala')), 'al usarla se borra el nombre anotado');
+select pg_temp.verifica((select rol = 'usuario' from public.roles_usuario where usuario_id = pg_temp.dato('gala')), 'una invitación no da permisos de administración');
+select pg_temp.entrar(pg_temp.dato('gala'));
+set local role authenticated;
+select pg_temp.verifica((select count(*) = 1 from public.mis_emprendimientos() e where e ->> 'id' = current_setting('prueba.ficha')), 'el emprendimiento queda a nombre de quien fue invitado');
+select pg_temp.verifica(not public.mi_correo_comprobado(), 'el correo de una invitación figura sin comprobar');
+select pg_temp.soy('a');
+select pg_temp.verifica((select count(*) = 1 from public.admin_usuarios('Gala') u where u -> 'correo_confirmado' = 'false'), 'la administración también lo ve sin comprobar');
+select pg_temp.rechaza($$select public.revisar_emprendimiento(current_setting('prueba.ficha'), 'aprobar')$$, 'publicarla antes de que la autorice');
+select pg_temp.rechaza($$select public.descartar_ficha(current_setting('prueba.ficha'))$$, 'descartar una ficha que ya tiene responsable');
+select pg_temp.rechaza($$select public.crear_invitacion('Otra', current_setting('prueba.ficha'))$$, 'invitar a otra persona a un emprendimiento con responsable');
+select pg_temp.entrar(pg_temp.dato('gala'));
+select public.enviar_emprendimiento(pg_temp.ficha('Panadería de Gala'), current_setting('prueba.ficha'));
+select pg_temp.soy('a');
+select public.revisar_emprendimiento(current_setting('prueba.ficha'), 'aprobar');
+select pg_temp.verifica((select count(*) = 1 from public.emprendimientos_publicos() e where e ->> 'nombre' = 'Panadería de Gala' and not e::text like '%contacto privado%'), 'una vez autorizada y aprobada se publica');
+select public.descartar_ficha(public.preparar_emprendimiento(pg_temp.ficha('Ficha descartada')));
+select pg_temp.verifica((select count(*) = 0 from public.admin_emprendimientos() e where e ->> 'nombre' = 'Ficha descartada'), 'una ficha descartada no deja datos');
+select set_config('prueba.codigo', public.crear_invitacion('Sin negocio'), true);
+select public.anular_invitacion((select (i ->> 'id')::uuid from public.admin_invitaciones() i where i ->> 'para' = 'Sin negocio'));
+reset role;
+select pg_temp.rechaza($$select pg_temp.sumarse('g3@ejemplo.invalid', current_setting('prueba.codigo'))$$, 'usar una invitación anulada');
+
 -- Ninguna función nueva queda abierta por descuido
 select pg_temp.verifica((select array_agg(proname::text order by proname) = '{emprendimientos_publicos,perfiles_visibles,publicaciones_de}'
   from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('anon', oid, 'execute')), 'sin cuenta solo se pueden usar las funciones de lectura');

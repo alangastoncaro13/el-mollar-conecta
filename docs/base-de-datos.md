@@ -107,6 +107,8 @@ erDiagram
 - **Sin sobreventa.** Los lugares libres no se guardan: se calculan. Las funciones que los tocan bloquean primero la publicación, así que dos pedidos simultáneos se atienden de a uno.
 - **Vencimientos.** Se calculan con la hora de Salta al consultar. No hace falta ningún proceso automático.
 - **Emprendimientos aparte.** Lo comercial tiene sus propias tablas. Los datos internos (responsable y contacto) están en `emprendimientos_internos` y nunca salen en el directorio.
+- **Fichas preparadas.** `emprendimientos.preparada` marca las que cargó la administración por otra persona. Un disparador impide aprobarlas hasta que su responsable las autoriza.
+- **Invitaciones.** `invitaciones` guarda la huella del código, el emprendimiento, el vencimiento y qué cuenta la usó. El nombre anotado se borra al usarla.
 
 ## Quién puede hacer qué
 
@@ -127,7 +129,7 @@ Todas las tablas tienen RLS y arrancan cerradas. Hay dos formas de llegar a los 
 
 **Solo por funciones**
 
-Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, conversaciones, mensajes, reportes, configuración y registro de moderación. Nadie las lee ni las escribe directo, ni siquiera la administración desde el sitio. Cada función comprueba quién la llama:
+Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, invitaciones, conversaciones, mensajes, reportes, configuración y registro de moderación. Nadie las lee ni las escribe directo, ni siquiera la administración desde el sitio. Cada función comprueba quién la llama:
 
 | Funciones | Quién las usa |
 | --- | --- |
@@ -140,6 +142,9 @@ Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, conversac
 | `admin_publicaciones`, `moderar_publicacion` | Permiso `ocultar_publicaciones` |
 | `admin_usuarios`, `admin_antecedentes`, `suspender_cuenta`, `reactivar_cuenta` | Permiso `suspender_cuentas` |
 | `admin_emprendimientos`, `revisar_emprendimiento`, `editar_ficha`, `guardar_categoria` | Permiso `revisar_emprendimientos` |
+| `crear_invitacion`, `anular_invitacion`, `admin_invitaciones`, `preparar_emprendimiento`, `descartar_ficha` | Solo la administración |
+| `invitacion_vigente` | Solo la función del servidor, `aceptar-invitacion` |
+| `mi_correo_comprobado` | Cada persona, sobre su cuenta |
 | `asignar_rol`, `verificar_residencia`, `asignar_responsable`, comunicados, configuración, `admin_registro`, `admin_imagenes_sin_uso` | Solo la administración |
 
 El asistente de seguridad de Supabase avisa que estas funciones se ejecutan con permisos elevados (`SECURITY DEFINER`) y que hay tablas con RLS y sin políticas. Las dos cosas son a propósito: es lo que mantiene cerradas las tablas.
@@ -203,5 +208,6 @@ Están en `supabase/migrations`, se aplican en orden y una sola vez. No se edita
 | `20261224000600_imagenes` | Depósito, permisos de ejecución y eliminación de cuenta |
 | `20261224000700_datos_iniciales` | Límites, categorías y los tres emprendimientos |
 | `20261224000800_correcciones_de_seguridad` | Correcciones de la auditoría. Ver [Seguridad](SECURITY.md#correcciones-de-la-auditoría) |
+| `20261224000900_alta_acompanada` | Invitaciones y fichas preparadas. Va junto con la función `aceptar-invitacion` |
 
 En Supabase figuran con el mismo nombre y otro número, que es la hora en que se aplicaron. Todas agregan: ninguna borró datos.

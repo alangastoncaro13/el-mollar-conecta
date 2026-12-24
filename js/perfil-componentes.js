@@ -60,7 +60,7 @@ function DatosPerfil({ zona, creado_en: creado }) {
 }
 
 // Tres cosas distintas. Confirmar el correo no es verificar la residencia.
-function Identificacion({ residencia_verificada_en: verificada }, correoConfirmado) {
+function Identificacion({ residencia_verificada_en: verificada, correoComprobado: correoConfirmado }) {
   return `<ul class="identificacion">
     <li class="identificacion--si">${Icono("check")}<span>Cuenta registrada</span></li>
     <li${correoConfirmado ? ' class="identificacion--si"' : ""}>${Icono(correoConfirmado ? "check" : "clock")}<span>${correoConfirmado ? "Correo confirmado" : "Correo sin confirmar"}</span></li>
@@ -70,7 +70,7 @@ function Identificacion({ residencia_verificada_en: verificada }, correoConfirma
   </ul>`;
 }
 
-function TarjetaPerfil(perfil, correoConfirmado) {
+function TarjetaPerfil(perfil) {
   return `<article class="viaje viaje--detalle tarjeta-perfil">
     <div class="tarjeta-perfil__encabezado">
       ${FotoPerfil(perfil)}
@@ -81,7 +81,7 @@ function TarjetaPerfil(perfil, correoConfirmado) {
       </div>
     </div>
     ${perfil.presentacion ? `<p class="viaje__observaciones">${texto(perfil.presentacion)}</p>` : ""}
-    ${Identificacion(perfil, correoConfirmado)}
+    ${Identificacion(perfil)}
     <a class="boton boton--secundario" href="#editar">${Icono("pencil")}Editar mis datos</a>
   </article>`;
 }
@@ -102,14 +102,14 @@ function Suspension({ motivo, hasta }) {
     Podés mirar, pero no publicar ni escribir. Motivo: ${texto(motivo)}</span></p>`;
 }
 
-function MiEmprendimiento({ id, nombre, estado, motivo_estado: motivo, propuesta }) {
+function MiEmprendimiento({ id, nombre, estado, motivo_estado: motivo, propuesta, preparada }) {
   const clave = encodeURIComponent(id);
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h2>${texto(nombre)}</h2>${Estado(ESTADOS_FICHA[estado])}</div>
+    <div class="administrar__titulo"><h2>${texto(nombre)}</h2>${Estado(preparada ? { nombre: "Falta tu autorización", tono: "terracota" } : ESTADOS_FICHA[estado])}</div>
     ${propuesta ? "<p>Tus últimos cambios están en revisión.</p>" : ""}
     ${motivo ? `<p><strong>Mensaje de la administración:</strong> ${texto(motivo)}</p>` : ""}
     <div class="botones-viaje">
-      ${estado === "suspendido" ? "" : `<a class="boton boton--secundario" href="publicar-emprendimiento.html?id=${clave}">${Icono("pencil")}Editar</a>`}
+      ${estado === "suspendido" ? "" : `<a class="boton boton--secundario" href="publicar-emprendimiento.html?id=${clave}">${Icono("pencil")}${preparada ? "Revisar y autorizar" : "Editar"}</a>`}
       ${estado === "aprobado" ? `<a class="boton boton--secundario" href="emprendimiento.html?id=${clave}">Ver ficha</a>` : ""}
     </div>
   </li>`;

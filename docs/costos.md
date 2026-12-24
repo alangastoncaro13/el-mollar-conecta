@@ -14,6 +14,7 @@ Los valores de Supabase son los de su [página de precios](https://supabase.com/
 | Descarga por mes | 5 GB, más 5 GB desde caché | Fotos y consultas |
 | Tamaño por archivo | 50 MB | El sitio limita a 800 KB |
 | Conexiones en tiempo real | 200 | No se usan |
+| Llamadas a Edge Functions por mes | 500.000 | Dos o tres por cada invitación |
 | Proyectos activos | 2 | Este y otro |
 
 Otras condiciones: se pausa después de una semana sin actividad y no incluye copias de seguridad.

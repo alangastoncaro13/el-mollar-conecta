@@ -46,7 +46,7 @@ El proyecto avanza por etapas chicas que pide la persona responsable. En cada un
 
 ## Convenciones
 
-- HTML, CSS y JavaScript sin framework, sin npm y sin compilación. Los archivos se sirven como están.
+- HTML, CSS y JavaScript sin framework, sin npm y sin compilación. Los archivos se sirven como están. La única carpeta con npm es `pruebas/`, que no forma parte del sitio.
 - Nombres, comentarios, textos y commits en español. La interfaz usa voseo y frases cortas.
 - Scripts clásicos con `defer`, en el orden en que se necesitan. Las funciones son globales: los nombres no se pueden repetir entre scripts de una misma página.
 - Un módulo se reparte en `datos`, `logica`, `repositorio`, `componentes`, `formulario(s)` y `pagina`. Las reglas (`logica`) no tocan la página, y solo el repositorio habla con la base.
@@ -61,15 +61,17 @@ El proyecto avanza por etapas chicas que pide la persona responsable. En cada un
 - Una migración aplicada no se edita. Un cambio va en un archivo nuevo de `supabase/migrations`, se prueba en una copia local y después se aplica.
 - Tabla nueva: RLS activado y cerrada, salvo que haga falta. Función nueva: `security definer` con `set search_path = ''`, comprobación de quién la llama y permiso de ejecución explícito.
 - Cada regla nueva suma su caso en `supabase/pruebas/seguridad.sql`.
+- Lo que necesita la clave secreta va en `supabase/functions`, sin dependencias. La clave la pone Supabase: nunca se escribe.
 - Nada destructivo sobre datos reales sin autorización.
 
 ## Probar
 
 Cómo levantar el sitio y la base local está en el [README](README.md#trabajar-en-tu-computadora). Lo mínimo antes de publicar:
 
-- `node --check` en cada script cambiado;
-- `seguridad.sql` y `simultaneas.sh` en una copia local, si cambió la base;
-- recorrer en el navegador las páginas tocadas, en celular y en computadora, sin errores en la consola.
+- `npm test` en `pruebas/`: levanta una copia local con Docker y corre todo (sintaxis, `seguridad.sql`, `simultaneas.sh` y los recorridos en el navegador);
+- mirar en el navegador las páginas tocadas, en celular y en computadora.
+
+Una función nueva suma su recorrido en `pruebas/recorridos`. Las pruebas nunca apuntan al proyecto publicado.
 
 ## Identidad visual
 

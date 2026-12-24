@@ -46,6 +46,14 @@ const Cuenta = (() => {
       }));
     },
 
+    // Sin los datos de la cuenta, solo dice de qué es la invitación.
+    async usarInvitacion(codigo, cuenta) {
+      const { data, error } = await cliente.functions.invoke("aceptar-invitacion", { body: { codigo, ...cuenta } });
+      if (!error) return data;
+      const respuesta = await error.context?.json?.().catch(() => null);
+      throw new Error(respuesta?.error || mensajeDe({ message: "fetch" }));
+    },
+
     reenviarConfirmacion(correo, volver) {
       return pedir(cliente.auth.resend({
         type: "signup",
@@ -76,15 +84,16 @@ const Cuenta = (() => {
 
     // null si la cuenta todavía no completó el registro.
     async perfil() {
-      const [perfil, privados, preferencias, rol, aceptaciones] = await Promise.all([
+      const [perfil, privados, preferencias, rol, aceptaciones, correoComprobado] = await Promise.all([
         pedir(cliente.from("perfiles").select("*").maybeSingle()),
         pedir(cliente.from("datos_privados").select("*").maybeSingle()),
         pedir(cliente.from("preferencias_privacidad").select("*").maybeSingle()),
         pedir(cliente.from("roles_usuario").select("rol, permisos").maybeSingle()),
         pedir(cliente.from("aceptaciones").select("documento, version, aceptado_en")),
+        pedir(cliente.rpc("mi_correo_comprobado")),
       ]);
       if (!perfil) return null;
-      return { ...perfil, direccionFoto: await enlaceDeFoto(perfil.foto), privados, preferencias, rol, aceptaciones };
+      return { ...perfil, direccionFoto: await enlaceDeFoto(perfil.foto), privados, preferencias, rol, aceptaciones, correoComprobado };
     },
 
     completarRegistro(datos) {

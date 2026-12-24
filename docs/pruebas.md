@@ -18,6 +18,18 @@ Después de aplicar las migraciones en Supabase se compararon las dos bases: fun
 | Recorridos con una vecina, la administración y una visita | 31 de 31 |
 | 24 vistas en celular sin cuenta y 42 en computadora con administración | Sin errores ni contenido desbordado |
 
+## Pruebas integrales
+
+Quedaron en `pruebas/` y se corren con un solo comando. Usan la copia local completa de Supabase, con su servidor de cuentas, su depósito de archivos y su correo de prueba reales, no un reemplazo.
+
+| Prueba | Resultado |
+| --- | --- |
+| `seguridad.sql`, con 29 comprobaciones nuevas de las invitaciones | 211 de 211 |
+| `simultaneas.sh` | 4 de 4 |
+| Recorridos en el navegador | 18 de 18 |
+
+Los recorridos cubren viajes, ayuda, clasificados y actividades de punta a punta, fotos, mensajes, emprendimientos, reportes, suspensiones, comunicados, invitaciones, perfil, privacidad, recuperación de la contraseña desde el enlace del correo, eliminación de la cuenta y todas las vistas en celular y en computadora.
+
 ## Repetición en la auditoría
 
 El mismo día, sobre el commit `3fef818` y otra copia local creada desde cero:
@@ -82,11 +94,19 @@ El mismo día, con la migración `20261224000800`:
 
 ## Repetirlas
 
-Las dos pruebas de la base se corren en una copia local, después de cada cambio:
+Con Docker, Node 22 y `psql`, desde la carpeta `pruebas`:
 
 ```
-psql "$DB" -v ON_ERROR_STOP=1 -f supabase/pruebas/seguridad.sql
-DB="$DB" bash supabase/pruebas/simultaneas.sh
+npm install
+npx playwright install chromium
+npm test
 ```
 
-La primera deshace todo al terminar. La segunda crea cuentas de prueba, así que se niega a correr fuera de una base local.
+Cada corrida borra la copia local y la crea de nuevo. Los guiones se niegan a correr contra una base que no sea local. Para repetir un solo recorrido, con la copia ya levantada:
+
+```
+export ESTADO_LOCAL="$(npx supabase status -o json)"
+node --test recorridos/viajes.mjs
+```
+
+`seguridad.sql` deshace todo al terminar. `simultaneas.sh` y los recorridos crean cuentas de prueba.

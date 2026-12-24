@@ -2,7 +2,7 @@
 
 Plataforma digital comunitaria para los vecinos del barrio El Mollar, en Cerrillos, Salta, Argentina. Busca facilitar la colaboración entre vecinos, resolver necesidades cotidianas y dar visibilidad a los emprendimientos locales. Es gratuita y sin comisiones.
 
-El nombre es provisional y el proyecto se desarrolla por etapas. Ya funcionan con datos reales las cuentas, Viajes compartidos, Ayuda vecinal, Clasificados, Actividades, el directorio de emprendimientos, los mensajes privados, las notificaciones y el panel de administración. **Todavía no está abierto al público:** el registro de vecinos está cerrado.
+El nombre es provisional y el proyecto se desarrolla por etapas. Ya funcionan con datos reales las cuentas, Viajes compartidos, Ayuda vecinal, Clasificados, Actividades, el directorio de emprendimientos, los mensajes privados, las notificaciones y el panel de administración. **Todavía no está abierto al público:** el registro está cerrado y solo se suma quien recibe una invitación de la administración.
 
 Qué funciona hoy y qué falta: [Estado del proyecto](docs/PROJECT_STATUS.md).
 
@@ -49,7 +49,10 @@ js/demo.js                      Ejemplos inventados, solo para la demostración
 js/icons.js                     Iconos de Lucide que usa el sitio
 
 supabase/migrations/            Migraciones SQL, en orden
+supabase/functions/             Función que crea la cuenta de quien recibió una invitación
+supabase/config.jsonc           Configuración de la copia local
 supabase/pruebas/               Pruebas de permisos y de pedidos simultáneos
+pruebas/                        Pruebas integrales: un comando corre todas
 docs/                           Documentación
 CLAUDE.md                       Contexto, reglas y convenciones para desarrollar
 ```
@@ -77,6 +80,8 @@ Mirar el sitio es libre. Publicar, coordinar, contactar, reportar y guardar pide
 En `js/config.js` va solo la clave pública. La clave secreta y la `service_role` nunca se suben al repositorio.
 
 ## Emprendimientos
+
+La administración puede preparar la ficha de alguien e invitarlo: se publica cuando esa persona la autoriza. Ver la [Guía de administración](docs/administracion.md#sumar-a-alguien-con-una-invitación).
 
 Los envía su responsable desde **Sumar mi emprendimiento** y se publican cuando la administración los aprueba. Las fichas y las categorías se cambian desde el panel. `js/emprendimientos.js` es solo un respaldo para cuando la base no responde: conviene copiar ahí los cambios importantes.
 
@@ -121,19 +126,24 @@ Después abrí `http://localhost:8000`. Para mirar la portada también alcanza c
 
 **Esa copia usa la base real**, la que indica `js/config.js`. Para probar sin guardar nada, usá las páginas con `?demo`. Con `url` y `clave` vacías, el sitio funciona sin cuentas.
 
-### Base de datos local
+### Copia local completa
 
-Se necesita solo para cambiar la base. La forma habitual es la [CLI de Supabase](https://supabase.com/docs/guides/local-development), que usa Docker:
+Para cambiar la base o correr las pruebas hace falta una copia propia de Supabase. Se necesitan [Docker](https://www.docker.com), Node 22 y `psql`:
 
 ```
-supabase init
-supabase start
-supabase db reset
+cd pruebas
+npm install
+npx playwright install chromium
+npm test
 ```
 
-`supabase init` crea `supabase/config.toml` y `supabase db reset` aplica las migraciones. Con la dirección que muestra `supabase status` se corren las [pruebas](docs/pruebas.md#repetirlas). Para usar el sitio con esa base, cambiá la URL y la clave en `js/config.js`, sin subir ese cambio, y sumá esa dirección a la CSP de las páginas que pruebes.
+El primer `npm test` descarga Supabase y tarda varios minutos. Después levanta la copia, aplica las migraciones y corre las [pruebas](docs/pruebas.md#repetirlas). Para usar el sitio con esa base, sin tocar `js/config.js`:
 
-Este camino con la CLI todavía no se probó en el proyecto: las pruebas se hicieron con PostgreSQL 16 y un reemplazo de Auth y Storage.
+```
+npm run sitio
+```
+
+Queda en `http://127.0.0.1:8000`, y los correos que enviaría se leen en `http://127.0.0.1:54324`. `npx supabase stop` la apaga.
 
 ## Publicación
 

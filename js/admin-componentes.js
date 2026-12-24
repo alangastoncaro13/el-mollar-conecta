@@ -6,6 +6,7 @@ const SECCIONES_ADMIN = {
   publicaciones: { nombre: "Publicaciones", permiso: "ocultar_publicaciones" },
   usuarios: { nombre: "Usuarios", permiso: "suspender_cuentas" },
   emprendimientos: { nombre: "Emprendimientos", permiso: "revisar_emprendimientos" },
+  invitaciones: { nombre: "Invitaciones", soloAdministracion: true },
   comunicados: { nombre: "Comunicados", soloAdministracion: true },
   ajustes: { nombre: "Ajustes", soloAdministracion: true },
   registro: { nombre: "Registro", soloAdministracion: true },
@@ -72,6 +73,11 @@ const ACCIONES_REGISTRO = {
   publicar_comunicado: "Publicó un comunicado",
   retirar_comunicado: "Retiró un comunicado",
   guardar_configuracion: "Cambió un límite",
+  preparar_emprendimiento: "Preparó una ficha",
+  descartar_ficha: "Descartó una ficha preparada",
+  crear_invitacion: "Creó una invitación",
+  anular_invitacion: "Anuló una invitación",
+  usar_invitacion: "Se sumó con una invitación",
 };
 
 let numeroCampo = 0;
@@ -250,11 +256,13 @@ function CamposFichaAdmin(ficha) {
 }
 
 function TarjetaEmprendimientoAdmin(emprendimiento, administra) {
-  const { id, nombre, estado, propuesta, motivo_estado: motivo, responsable, contacto, cuentas } = emprendimiento;
+  const { id, nombre, estado, propuesta, motivo_estado: motivo, responsable, contacto, cuentas, preparada } = emprendimiento;
   const porRevisar = estado === "pendiente" || propuesta;
+  const estadoFicha = preparada ? { nombre: "Sin autorizar", tono: "arena" } : ESTADOS_EMPRENDIMIENTO[estado];
   return `<li class="tarjeta-admin">
     <div class="administrar__titulo"><h3>${estado === "aprobado" ? `<a class="enlace" href="emprendimiento.html?id=${encodeURIComponent(id)}">${texto(nombre)}</a>` : texto(nombre)}</h3>
-      ${Estado(propuesta ? { nombre: "Cambios por revisar", tono: "terracota" } : ESTADOS_EMPRENDIMIENTO[estado])}</div>
+      ${Estado(propuesta ? { nombre: "Cambios por revisar", tono: "terracota" } : estadoFicha)}</div>
+    ${preparada ? `<p>${cuentas.length ? "Ya tiene responsable. Falta que la revise y autorice la publicación." : "La preparó la administración. Falta invitar a su responsable, que la revisa y la autoriza."}</p>` : ""}
     ${motivo ? `<p><strong>Último motivo:</strong> ${texto(motivo)}</p>` : ""}
     <details class="copia"${porRevisar ? " open" : ""}><summary>${propuesta ? "Cambios pedidos" : "Datos"}</summary>${DatosFicha(emprendimiento)}</details>
     ${responsable ? `<p>Contacto privado: ${texto(responsable)}, ${texto(contacto)}</p>` : ""}
@@ -264,12 +272,47 @@ function TarjetaEmprendimientoAdmin(emprendimiento, administra) {
     <div class="medidas">
       ${porRevisar ? `<button class="boton" type="button" data-aprobar="${texto(id)}">Aprobar</button>` : ""}
       ${porRevisar && !propuesta ? Medida("negocio", "Pedir cambios", { id, decision: "pedir_cambios" }, { motivo: "¿Qué tiene que cambiar?" }) : ""}
-      ${porRevisar || estado === "cambios_solicitados" ? Medida("negocio", propuesta ? "No aplicar los cambios" : "Rechazar", { id, decision: "rechazar" }) : ""}
+      ${administra && !cuentas.length ? '<a class="boton boton--secundario" href="#invitaciones">Invitar a su responsable</a>' : ""}
+      ${administra && preparada && !cuentas.length ? Medida("descartar", "Descartar", { id }, { motivo: "", confirmar: "Sí, borrar la ficha" }) : ""}
+      ${!preparada && (porRevisar || estado === "cambios_solicitados") ? Medida("negocio", propuesta ? "No aplicar los cambios" : "Rechazar", { id, decision: "rechazar" }) : ""}
       ${["suspendido", "rechazado"].includes(estado) ? `<button class="boton boton--secundario" type="button" data-reactivar="${texto(id)}">Publicar otra vez</button>` : ""}
       ${estado === "aprobado" ? Medida("negocio", "Suspender", { id, decision: "suspender" }) : ""}
       ${Medida("ficha", "Corregir ficha", { id }, { campos: CamposFichaAdmin(emprendimiento), confirmar: "Guardar" })}
       ${administra ? Medida("responsable", "Asignar responsable", { id }, { motivo: "", campos: CampoAdmin("Cuenta", '<select name="usuario" required data-usuarios></select>'), confirmar: "Asignar" }) : ""}
     </div>
+  </li>`;
+}
+
+// Invitaciones
+
+function InvitacionNueva({ enlace, para }) {
+  const mensaje = `¡Hola! Te invito a sumarte a El Mollar Conecta, la plataforma gratuita de los vecinos. Con este enlace creás tu cuenta y elegís tu contraseña: ${enlace}\n\nEs personal, sirve una sola vez y vence en unos días.`;
+  return `<section class="tarjeta-admin" id="invitacion-nueva" role="status">
+    <h2>Invitación lista para ${texto(para)}</h2>
+    <p>Mandásela solo a esa persona. Por seguridad no la volvemos a mostrar: si se pierde, creá otra.</p>
+    ${CampoAdmin("Enlace", `<input type="text" readonly data-enlace value="${texto(enlace)}">`)}
+    <div class="medidas">
+      <button class="boton" type="button" data-copiar-enlace>Copiar enlace</button>
+      <a class="boton boton--secundario" href="https://wa.me/?text=${encodeURIComponent(mensaje)}" target="_blank" rel="noopener">${Icono("message-circle")}Mandar por WhatsApp</a>
+    </div>
+  </section>`;
+}
+
+function FormInvitar(sinResponsable) {
+  return `<form class="formulario" data-medida="invitar">
+    ${CampoAdmin("¿Para quién es?", '<input name="para" required minlength="2" maxlength="60" autocomplete="off">', { ayuda: "Solo para reconocerla en esta lista. Se borra cuando la persona se suma." })}
+    ${CampoAdmin("Emprendimiento que va a quedar a su cargo", `<select name="emprendimiento">${opciones([["", "Ninguno, solo su cuenta"], ...sinResponsable.map(({ id, nombre }) => [id, nombre])])}</select>`)}
+    <p class="error-formulario" role="alert" hidden></p>
+    <button class="boton" type="submit">Crear invitación</button>
+  </form>`;
+}
+
+function FilaInvitacion({ id, para, emprendimiento, creada_en: creada, vence_en: vence, usada_en: usada, vencida }) {
+  const estado = usada ? { nombre: "Usada", tono: "salvia" } : (vencida ? { nombre: "Vencida", tono: "marron" } : { nombre: "Sin usar", tono: "arena" });
+  return `<li class="tarjeta-admin">
+    <div class="administrar__titulo"><h3>${texto(para || "Cuenta eliminada")}</h3>${Estado(estado)}</div>
+    <p>${emprendimiento ? `${texto(emprendimiento)} · ` : ""}${usada ? `Se sumó: ${momentoLegible(usada)}` : `Creada: ${momentoLegible(creada)} · Vence: ${momentoLegible(vence)}`}</p>
+    ${usada ? "" : `<div class="medidas"><button class="boton boton--secundario" type="button" data-anular="${id}">Anular</button></div>`}
   </li>`;
 }
 

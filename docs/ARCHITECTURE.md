@@ -14,10 +14,13 @@ flowchart LR
   S --> A[Auth: cuentas]
   S --> B[PostgreSQL: funciones y RLS]
   S --> F[Storage: imágenes]
+  S --> E[Edge Function: invitaciones]
+  E --> A
 ```
 
-- **Sin servidor propio.** Son 16 páginas estáticas. No hay framework, npm ni compilación.
-- **Sin Edge Functions ni procesos programados.** Los vencimientos se calculan al consultar.
+- **Sin servidor propio.** Son 16 páginas estáticas. No hay framework, npm ni compilación. `pruebas/` usa npm, pero no forma parte del sitio.
+- **Una sola Edge Function.** `aceptar-invitacion` crea la cuenta de quien recibió una invitación, algo que la página no puede hacer con el registro cerrado. No decide nada: la invitación la valida la base.
+- **Sin procesos programados.** Los vencimientos se calculan al consultar.
 - **Sin tiempo real.** Una conversación abierta consulta cada 15 segundos.
 
 ## Capas
@@ -67,6 +70,7 @@ Casi todas las tablas están cerradas: la API pública solo permite llamar funci
 | Una tabla `publicaciones` para los cuatro módulos | Mensajes, reportes, favoritos e imágenes funcionan igual en todos | Cada módulo agrega solo lo propio |
 | Comercio separado de comunidad | Los emprendimientos tienen otras reglas y van a tener páginas propias | Tablas `emprendimientos*` aparte |
 | Listados completos filtrados en el navegador | Un barrio genera pocas publicaciones | Se leen hasta 500 por módulo. Si se supera, hay que filtrar en la base |
+| Invitar con un enlace, sin correo | No hay servicio de correo, y con quien se entrevistó se habla por WhatsApp | El correo de esas cuentas queda sin comprobar |
 | Respaldo del directorio en `emprendimientos.js` | El directorio se ve aunque la base esté pausada | Hay que copiar ahí los cambios importantes |
 
 ## Límites conocidos

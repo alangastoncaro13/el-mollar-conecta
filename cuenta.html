@@ -61,7 +61,7 @@
       <p class="cuenta__bajada">Es gratis. Tu apellido completo y tu correo no se publican.</p>
       <p class="nota" id="nota-cerrado" hidden>
         <span data-icono="info"></span>
-        <span><strong>El registro todavía no está abierto.</strong> Estamos preparando el lanzamiento. Mientras tanto, podés mirar todo el sitio sin una cuenta.</span>
+        <span><strong>El registro todavía no está abierto.</strong> Estamos preparando el lanzamiento. Mientras tanto, podés mirar todo el sitio sin una cuenta. Si te invitaron, abrí el enlace que te mandaron.</span>
       </p>
       <form class="formulario" id="form-crear">
         <div class="campos-cuenta" id="campos-crear"></div>
@@ -69,6 +69,18 @@
         <button class="boton boton--grande" type="submit">Crear mi cuenta</button>
       </form>
       <p class="cuenta__pie">¿Ya tenés cuenta? <a class="enlace" href="#ingresar">Ingresá</a></p>
+    </section>
+
+    <section data-vista="invitacion" hidden>
+      <h1>Te invitaron a sumarte</h1>
+      <p class="cuenta__bajada" id="texto-invitacion">Un momento…</p>
+      <form class="formulario" id="form-invitacion" hidden>
+        <div class="campos-cuenta" id="campos-invitacion"></div>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" type="submit">Crear mi cuenta</button>
+      </form>
+      <button class="boton boton--secundario cuenta__salir" type="button" id="salir-invitacion" hidden>Cerrar sesión y usar la invitación</button>
+      <p class="cuenta__pie"><a class="enlace" href="./">Mirar el sitio</a></p>
     </section>
 
     <section data-vista="correo" hidden>

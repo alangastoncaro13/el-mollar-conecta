@@ -15,6 +15,8 @@ function puedeVer(seccion) {
 
 const lista = (elementos, vacio) => (elementos.length ? `<ul class="lista-admin">${elementos.join("")}</ul>` : Vacio(vacio));
 const interruptor = (clave, etiqueta, marcado) => `<label class="casilla"><input type="checkbox" data-filtro="${clave}"${marcado ? " checked" : ""}><span>${etiqueta}</span></label>`;
+// La invitación recién creada. Se muestra una sola vez.
+let invitacionNueva = null;
 const filtros = { cerrados: false, medidas: false, busqueda: "" };
 
 const DIBUJOS = {
@@ -49,9 +51,21 @@ const DIBUJOS = {
   async emprendimientos() {
     const emprendimientos = await Conexion.llamar("admin_emprendimientos");
     return `<p class="campo__ayuda">Las condiciones son las mismas para todos. El directorio los muestra en orden alfabético.</p>
+      ${administra ? '<a class="boton" href="publicar-emprendimiento.html?preparar">Preparar la ficha de otra persona</a>' : ""}
       ${lista(emprendimientos.map((emprendimiento) => TarjetaEmprendimientoAdmin(emprendimiento, administra)), "No hay emprendimientos.")}
       <h2>Categorías</h2>
       <div class="medidas">${CATEGORIAS.map(FormCategoria).join("")}${FormCategoria()}</div>`;
+  },
+
+  async invitaciones() {
+    const [invitaciones, emprendimientos] = await Promise.all([Conexion.llamar("admin_invitaciones"), Conexion.llamar("admin_emprendimientos")]);
+    const nueva = invitacionNueva;
+    invitacionNueva = null;
+    return `${nueva ? InvitacionNueva(nueva) : ""}
+      <p class="campo__ayuda">Para sumar vecinos de a uno mientras el registro está cerrado. Si es por un emprendimiento, primero <a class="enlace" href="publicar-emprendimiento.html?preparar">prepará su ficha</a>. La persona crea su cuenta con su correo y su contraseña, revisa la ficha y la autoriza. Después la aprobás.</p>
+      ${FormInvitar(emprendimientos.filter(({ cuentas }) => !cuentas.length))}
+      <h2>Anteriores</h2>
+      ${lista(invitaciones.map(FilaInvitacion), "Todavía no invitaste a nadie.")}`;
   },
 
   async comunicados() {
@@ -113,6 +127,14 @@ const MEDIDAS = {
     });
   },
   responsable: ({ id, usuario }) => Conexion.llamar("asignar_responsable", { p_emprendimiento: id, p_usuario: usuario }),
+  async descartar({ id }) {
+    const portada = await Conexion.llamar("descartar_ficha", { p_id: id });
+    await Imagenes.borrar(portada ? [portada] : []);
+  },
+  async invitar({ para, emprendimiento }) {
+    const codigo = await Conexion.llamar("crear_invitacion", { p_para: para, p_emprendimiento: emprendimiento || null });
+    invitacionNueva = { para, enlace: new URL(`cuenta.html#invitacion=${codigo}`, location.href).href };
+  },
   async categoria({ id, nombre, icono, color, activa }) {
     const clave = id || nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
     if (!id && buscarCategoria(clave)) throw new Error("Ya hay una categoría con ese nombre.");
@@ -171,6 +193,7 @@ contenidoAdmin.addEventListener("submit", (evento) => {
 const BOTONES = {
   "[data-tomar]": ({ tomar }) => Conexion.llamar("atender_reporte", { p_id: tomar, p_estado: "en_revision" }),
   "[data-aprobar]": ({ aprobar }) => Conexion.llamar("revisar_emprendimiento", { p_id: aprobar, p_decision: "aprobar" }),
+  "[data-anular]": ({ anular }) => Conexion.llamar("anular_invitacion", { p_id: anular }),
   "[data-reactivar]": ({ reactivar }) => Conexion.llamar("revisar_emprendimiento", { p_id: reactivar, p_decision: "reactivar" }),
   "[data-quitar-responsable]": ({ quitarResponsable, id }) => Conexion.llamar("asignar_responsable", { p_emprendimiento: id, p_usuario: quitarResponsable, p_asignar: false }),
   "[data-limpiar-imagenes]": async () => Conexion.pedir(Conexion.cliente.storage.from(DEPOSITO_IMAGENES).remove(await Conexion.llamar("admin_imagenes_sin_uso"))),
@@ -185,6 +208,11 @@ contenidoAdmin.addEventListener("click", ({ target }) => {
       await mostrarSeccion();
       mostrarAviso("Listo, quedó guardado");
     });
+  }
+  if (target.closest("[data-copiar-enlace]")) {
+    const campo = contenidoAdmin.querySelector("[data-enlace]");
+    campo.select();
+    navigator.clipboard.writeText(campo.value).then(() => mostrarAviso("Enlace copiado"), () => mostrarAviso("No se pudo copiar. Mantené apretado el enlace"));
   }
   const historial = target.closest("[data-antecedentes]");
   if (historial) {
