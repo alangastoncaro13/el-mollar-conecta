@@ -7,8 +7,8 @@
 // Con url o clave vacías, el sitio funciona sin cuentas.
 
 const SUPABASE = {
-  url: "",
-  clave: "",
+  url: "https://izitkcaqguolexbjskbm.supabase.co",
+  clave: "sb_publishable_XyNXQadW2YDK2qVot2poAQ_4ELaXzFH",
 };
 
 // false: el registro avisa que está en prueba. Pasalo a true cuando los correos
