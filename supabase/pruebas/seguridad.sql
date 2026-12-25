@@ -602,6 +602,51 @@ select pg_temp.entrar(pg_temp.dato('gala'));
 select pg_temp.verifica((select count(*) = 1 from public.publicaciones_de('viajes') v where v ->> 'id' = current_setting('prueba.vencido')), 'quien publicó sí ve lo suyo aunque haya vencido');
 reset role;
 
+-- Consultas a la administración
+select pg_temp.entrar(pg_temp.dato('gala'));
+set local role authenticated;
+select pg_temp.rechaza($$select * from public.consultas$$, 'leer la tabla de consultas');
+select pg_temp.rechaza($$select public.consultar_administracion('uso', 'corta')$$, 'enviar una consulta vacía');
+select pg_temp.rechaza($$select public.consultar_administracion('inventado', 'Una consulta de prueba')$$, 'enviar una consulta con otro tema');
+select public.consultar_administracion('uso', 'Consulta de Gala: ¿cómo cambio mi foto?');
+select pg_temp.rechaza($$select public.admin_consultas()$$, 'leer consultas ajenas sin ser administración');
+select pg_temp.rechaza($$select public.responder_consulta(1, 'Hola')$$, 'responder consultas sin ser administración');
+reset role;
+insert into public.suspensiones (usuario_id, motivo) values (pg_temp.dato('gala'), 'Prueba de consultas');
+set local role authenticated;
+select pg_temp.rechaza($$select public.publicar('ayuda', pg_temp.ayuda('Sin permiso'))$$, 'publicar con la cuenta suspendida');
+select public.consultar_administracion('cuenta', 'Pido que revisen la suspensión.');
+select pg_temp.verifica((select count(*) = 2 from public.mis_consultas()), 'una cuenta suspendida puede pedir una revisión');
+do $$ begin for i in 1..3 loop perform public.consultar_administracion('uso', 'Otra consulta de prueba'); end loop; end $$;
+select pg_temp.rechaza($$select public.consultar_administracion('uso', 'Una consulta de más')$$, 'pasar el límite diario de consultas');
+reset role;
+delete from public.suspensiones where usuario_id = pg_temp.dato('gala');
+select pg_temp.soy('a');
+set local role authenticated;
+select pg_temp.verifica((select count(*) = 0 from public.mis_consultas()), 'cada persona ve solo sus consultas');
+select set_config('prueba.consulta', (select c ->> 'id' from public.admin_consultas() c where c ->> 'texto' like 'Consulta de Gala%'), true);
+select pg_temp.verifica((public.admin_resumen() #>> '{metricas,consultas_pendientes}')::integer = 5, 'el resumen cuenta las consultas sin responder');
+select public.responder_consulta(current_setting('prueba.consulta')::bigint, 'Desde Mi perfil, en Configuración.');
+select pg_temp.rechaza($$select public.responder_consulta(current_setting('prueba.consulta')::bigint, 'Otra vez')$$, 'responder dos veces la misma consulta');
+select pg_temp.entrar(pg_temp.dato('gala'));
+select pg_temp.verifica((select count(*) = 1 from public.mis_consultas() c where c ->> 'respuesta' like 'Desde Mi perfil%'), 'quien consultó ve la respuesta');
+reset role;
+select pg_temp.verifica((select count(*) = 1 from public.notificaciones where usuario_id = pg_temp.dato('gala') and enlace = 'contacto.html#consultas'), 'se le avisa a quien consultó');
+select set_config('request.jwt.claims', '', true), set_config('request.jwt.claim.sub', '', true);
+set local role anon;
+select pg_temp.rechaza($$select public.consultar_administracion('uso', 'Una consulta sin cuenta')$$, 'enviar consultas sin cuenta');
+reset role;
+
+-- Una conversación se borra recién cuando se va la última persona
+insert into public.conversaciones (id, asunto) values ('00000000-0000-4000-8000-0000000000c1', 'Prueba');
+insert into public.participantes (conversacion_id, usuario_id) values
+  ('00000000-0000-4000-8000-0000000000c1', '00000000-0000-4000-8000-00000000000a'), ('00000000-0000-4000-8000-0000000000c1', pg_temp.dato('gala'));
+insert into public.mensajes (conversacion_id, autor_id, texto) values ('00000000-0000-4000-8000-0000000000c1', pg_temp.dato('gala'), 'Hola');
+delete from public.participantes where conversacion_id = '00000000-0000-4000-8000-0000000000c1' and usuario_id <> pg_temp.dato('gala');
+select pg_temp.verifica(exists (select 1 from public.conversaciones where id = '00000000-0000-4000-8000-0000000000c1'), 'una conversación con alguien no se borra');
+delete from auth.users where id = pg_temp.dato('gala');
+select pg_temp.verifica(not exists (select 1 from public.conversaciones where id = '00000000-0000-4000-8000-0000000000c1'), 'al eliminarse la última cuenta no queda la conversación vacía');
+
 -- Ninguna función nueva queda abierta por descuido
 select pg_temp.verifica((select array_agg(proname::text order by proname) = '{emprendimientos_publicos,explorar,perfiles_visibles,publicaciones_de}'
   from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('anon', oid, 'execute')), 'sin cuenta solo se pueden usar las funciones de lectura');
