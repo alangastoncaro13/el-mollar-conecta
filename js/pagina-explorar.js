@@ -31,7 +31,7 @@ function ResultadoEmprendimiento(emprendimiento) {
     enlace: enlaceFicha(emprendimiento),
     icono: emprendimiento.icono || categoria.icono,
     color: categoria.color,
-    foto: emprendimiento.portada && direccionFoto({ src: emprendimiento.portada }, LADO_MINIATURA, LADO_MINIATURA),
+    foto: emprendimiento.portada && !emprendimiento.portadaIlustrativa && direccionFoto({ src: emprendimiento.portada }, LADO_MINIATURA, LADO_MINIATURA),
     tipo: texto(categoria.nombre),
     titulo: emprendimiento.nombre,
     dato: texto(emprendimiento.resumen),

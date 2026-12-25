@@ -9,7 +9,7 @@
 // cambiar cualquier archivo del sitio; si no, las pruebas avisan.
 
 // <lista>
-const VERSION = "0cfccf8079a3";
+const VERSION = "314c82fce6f2";
 const ARCHIVOS = {
   "actividades.html": "3167ed659c26",
   "admin.html": "1ac98ab3bd9e",
@@ -30,7 +30,7 @@ const ARCHIVOS = {
   "css/explorar.css": "445f900d283a",
   "css/fuentes.css": "7b0a9bfaf542",
   "css/panel.css": "e691d2d57204",
-  "css/styles.css": "ce414d24253a",
+  "css/styles.css": "82eaec11f15f",
   "css/variables.css": "d1e7c64f21c6",
   "css/viajes.css": "41280131300f",
   "cuenta.html": "92b3da043e31",
@@ -83,7 +83,7 @@ const ARCHIVOS = {
   "js/pagina-documento.js": "4933c043c127",
   "js/pagina-emprendimiento.js": "6f79d37fab22",
   "js/pagina-emprendimientos.js": "ac2b8749cb11",
-  "js/pagina-explorar.js": "24b7c49d7bbf",
+  "js/pagina-explorar.js": "10a6333855f2",
   "js/pagina-mensajes.js": "164c8196f93a",
   "js/pagina-notificaciones.js": "1352f7b35673",
   "js/pagina-publicaciones.js": "e454b523158d",
