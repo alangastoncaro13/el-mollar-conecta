@@ -33,7 +33,7 @@ flowchart LR
 | Piezas comunes | `comun.js`, `comunidad.js`, `components.js`, `icons.js` | Fechas de Salta, escape de texto, controles, encabezado y menú |
 | Módulos | `viajes-*`, `ayuda-*`, `clasificados-*`, `actividades-*` | Ver abajo |
 | Directorio | `directorio.js`, `componentes-directorio.js`, `emprendimientos.js`, `pagina-emprendimiento*.js`, `pagina-publicar.js` | Búsqueda, fichas y solicitudes de alta |
-| Navegación | `pagina-explorar.js`, `pagina-actividad.js`, `data.js` | Buscar en todo, solicitudes propias y recibidas, menú |
+| Navegación | `resultados.js`, `pagina-explorar.js`, `pagina-actividad.js`, `data.js` | Buscar en todo, solicitudes propias y recibidas, menú |
 | Aplicación | `aplicacion.js`, `sw.js`, `manifest.webmanifest` | Instalación, versiones nuevas y falta de conexión |
 | Paneles | `admin-*`, `perfil-*`, `pagina-mensajes.js`, `pagina-notificaciones.js`, `pagina-publicaciones.js` | Administración y espacio personal |
 

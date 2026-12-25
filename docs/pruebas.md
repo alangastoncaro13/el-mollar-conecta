@@ -129,6 +129,20 @@ El mismo día, con la migración `20261224000800`:
 | Persistencia | Cerrar sesión, volver a entrar y encontrar todo | Bien |
 | Eliminar la cuenta | Borra lo publicado y avisa a quienes participaban | Bien |
 
+## Versión candidata para el piloto
+
+25 de diciembre de 2026, con la migración `20261225000100_consultas`, en la copia local:
+
+| Prueba | Resultado |
+| --- | --- |
+| `seguridad.sql`, con 16 comprobaciones nuevas | 273 de 273 |
+| `simultaneas.sh` | 4 de 4 |
+| Recorridos en el navegador, con dos nuevos de consultas | 27 de 27 |
+| 38 vistas sin cuenta, en celular y en computadora | Sin errores ni contenido desbordado |
+| Base publicada comparada con la copia local | Funciones, permisos y restricciones idénticos |
+
+Las consultas a la administración se probaron con varias cuentas solo en la copia local.
+
 ## Lo que falta probar con cuentas reales
 
 - El registro de un vecino con su correo, porque todavía no hay un servicio de envío.

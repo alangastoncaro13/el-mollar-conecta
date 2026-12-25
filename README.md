@@ -9,7 +9,7 @@ Qué funciona hoy y qué falta: [Estado del proyecto](docs/PROJECT_STATUS.md).
 ## Estructura
 
 ```
-index.html                      Pantalla principal, buscador y comunicados
+index.html                      Pantalla principal: buscador, comunicados y lo último
 explorar.html                   Buscador de publicaciones y emprendimientos, y todas las categorías
 mi-actividad.html               Solicitudes enviadas y recibidas, y participaciones
 emprendimientos.html            Directorio con buscador y filtros
@@ -27,6 +27,8 @@ cuenta.html                     Ingreso, registro y recuperación de contraseña
 perfil.html                     Mi perfil, panel personal, privacidad y seguridad
 terminos.html                   Términos y condiciones
 privacidad.html                 Política de privacidad
+guia.html                       Guía breve de uso
+contacto.html                   Consultas a la administración y sus respuestas
 instalar.html                   Cómo instalarla en Android, iPhone y computadora
 sin-conexion.html, 404.html     Avisos de falta de conexión y de página inexistente
 
@@ -50,6 +52,7 @@ js/viajes-*.js                  datos, logica, repositorio, componentes, formula
 js/ayuda-*.js                   Mismas partes que en los viajes
 js/clasificados-*.js            Mismas partes que en los viajes
 js/actividades-*.js             Mismas partes que en los viajes
+js/resultados.js                Tarjeta de una publicación, en el inicio y en Explorar
 js/directorio.js                Búsqueda y filtros del directorio
 js/emprendimientos.js           Respaldo del directorio, si la base no responde
 js/pagina-*.js                  Arman las demás páginas

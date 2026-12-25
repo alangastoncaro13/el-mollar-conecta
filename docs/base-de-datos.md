@@ -131,7 +131,7 @@ Todas las tablas tienen RLS y arrancan cerradas. Hay dos formas de llegar a los 
 
 **Solo por funciones**
 
-Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, invitaciones, conversaciones, mensajes, reportes, configuración y registro de moderación. Nadie las lee ni las escribe directo, ni siquiera la administración desde el sitio. Cada función comprueba quién la llama:
+Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, invitaciones, conversaciones, mensajes, reportes, consultas, configuración y registro de moderación. Nadie las lee ni las escribe directo, ni siquiera la administración desde el sitio. Cada función comprueba quién la llama:
 
 | Funciones | Quién las usa |
 | --- | --- |
@@ -140,6 +140,8 @@ Publicaciones y sus detalles, solicitudes, imágenes, emprendimientos, invitacio
 | `resolver_solicitud`, `cambiar_estado`, `cambiar_precio`, `archivar_publicacion`, `eliminar_publicacion`, `comunicar_novedad`, `suspender_fecha`, `definir_punto_encuentro`, `quitar_participante` | Solo quien publicó |
 | `cancelar_solicitud` | Solo quien la envió |
 | `mis_publicaciones`, `mis_emprendimientos`, `mis_conversaciones`, `mensajes_de`, `mis_movimientos`, `pendientes` | Cada persona, sobre lo suyo |
+| `consultar_administracion`, `mis_consultas` | Cada persona, sobre lo suyo. También con la cuenta suspendida, hasta 5 por día |
+| `admin_consultas`, `responder_consulta` | Solo la administración |
 | `admin_reportes`, `atender_reporte`, `revisar_conversacion` | Permiso `ver_reportes` |
 | `admin_publicaciones`, `moderar_publicacion` | Permiso `ocultar_publicaciones` |
 | `admin_usuarios`, `admin_antecedentes`, `suspender_cuenta`, `reactivar_cuenta` | Permiso `suspender_cuentas` |
@@ -212,5 +214,7 @@ Están en `supabase/migrations`, se aplican en orden y una sola vez. No se edita
 | `20261224000800_correcciones_de_seguridad` | Correcciones de la auditoría. Ver [Seguridad](SECURITY.md#correcciones-de-la-auditoría) |
 | `20261224000900_alta_acompanada` | Invitaciones y fichas preparadas. Va junto con la función `aceptar-invitacion` |
 | `20261224001000_direcciones_web` | Publicaciones, novedades y perfiles sin direcciones web |
+| `20261224001100_navegacion` | Explorar, Mi actividad y quitar a un participante |
+| `20261225000100_consultas` | Consultas a la administración. Una conversación se borra cuando se va la última persona |
 
 En Supabase figuran con el mismo nombre y otro número, que es la hora en que se aplicaron. Todas agregan: ninguna borró datos.

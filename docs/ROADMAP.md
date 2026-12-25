@@ -15,6 +15,7 @@ Etapas, prioridades y pendientes. Ninguna etapa empieza sin autorización. El es
 | Correcciones de seguridad | Hallazgos de la auditoría corregidos y registro cerrado |
 | Pruebas integrales | Todos los módulos, de punta a punta, con un solo comando |
 | Alta acompañada | Invitaciones de a una y fichas preparadas por la administración |
+| Versión candidata para el piloto | Lo último en el inicio, resultados agrupados, contacto con la administración, guía de uso y borradores de normas |
 | Preparación para el lanzamiento | Explorar, buscador, Mi actividad, aplicación instalable, rendimiento, vista previa al compartir y prueba piloto técnica |
 
 ## Siguiente recomendada: primeras altas

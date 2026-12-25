@@ -61,6 +61,7 @@ Aplicadas el 24 de diciembre de 2026 con la migración `20261224000800_correccio
 | Registro | Cerrado en Supabase y en la página |
 | Direcciones web | No se admiten en las publicaciones, las novedades de una actividad ni los datos visibles del perfil. Sí en la ficha de un emprendimiento, que se revisa antes de publicarse, y en los mensajes privados. Migración `20261224001000_direcciones_web` |
 | Páginas | La CSP permite conectarse solo a este proyecto de Supabase, y ahora también la tienen los términos y la privacidad |
+| Consultas a la administración | La tabla está cerrada: cada persona ve solo las suyas y responde solo la administración. Migración `20261225000100_consultas` |
 | Quitar a un participante | Quien publicó puede sacar a alguien ya aceptado. La persona recibe un aviso. Migración `20261224001100_navegacion` |
 | Código de terceros | supabase-js y las tipografías se sirven desde el sitio. La CSP ya no permite ningún script de otro origen |
 
@@ -90,4 +91,4 @@ Si aparece una falla sin corregir, **no se detalla acá**: el repositorio es pú
 
 ## Encontraste un problema
 
-No lo publiques en un issue: el repositorio es público. Avisale en privado a la administración. Falta definir un correo de contacto.
+No lo publiques en un issue: el repositorio es público. Avisale en privado a la administración. Se puede hacer desde la página Contacto. Falta definir un correo.

@@ -17,6 +17,7 @@ El panel está en `admin.html`. Se llega desde **Mi perfil** y solo funciona con
 | Aprobar, pedir cambios, rechazar o suspender un emprendimiento | Emprendimientos |
 | Corregir una ficha o cambiar una categoría del directorio | Emprendimientos |
 | Atender un reporte | Reportes |
+| Responder una consulta | Consultas |
 | Ocultar una publicación, volver a mostrarla o pedir cambios | Publicaciones, o desde el reporte |
 | Suspender o reactivar una cuenta | Usuarios |
 | Sumar a alguien a la moderación | Usuarios > Cambiar rol |
@@ -50,6 +51,10 @@ Los ocho motivos son información engañosa, spam, contenido inapropiado, posibl
 
 Si el reporte es sobre una conversación, los mensajes no se ven de entrada. Hay que escribir para qué se necesitan, y eso queda registrado. Nadie puede atender un reporte que envió o que es sobre lo suyo.
 
+## Consultas
+
+Son las que llegan desde la página [Contacto](https://alangastoncaro13.github.io/el-mollar-conecta/contacto.html). Las ve solo la administración, no la moderación. La respuesta la lee solo esa persona, con una notificación, y no se puede cambiar después de enviarla. Una cuenta suspendida también puede escribir, para pedir que se revise la medida.
+
 ## Comunicados
 
 Llevan fecha de publicación y de vencimiento, y se muestran y se ocultan solos. Aparecen siempre firmados por la administración de El Mollar Conecta, con la aclaración de que no son avisos oficiales del barrio ni de una autoridad. Si repetís un aviso de otra fuente, por ejemplo un corte de servicio, decí de dónde salió.
@@ -79,6 +84,6 @@ Hoy está cerrado: Supabase no acepta cuentas nuevas y la página lo avisa. Quie
 
 1. configurar un servicio de correo, como explica [Cuentas y seguridad](cuentas-y-seguridad.md);
 2. que un profesional revise los términos y la política de privacidad;
-3. publicar un correo de contacto;
+3. publicar un correo de contacto, en `CORREO_CONTACTO` de `js/config.js` y en los términos y la privacidad;
 4. activar **Allow new users to sign up** en Supabase, en **Authentication > Sign In / Providers**;
 5. cambiar `REGISTRO_ABIERTO` a `true` en `js/config.js`.
