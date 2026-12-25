@@ -128,7 +128,7 @@ alEnviar("form-eliminar", async (datos) => {
   await Cuenta.eliminar(usuario.id, usuario.email, datos.get("actual"));
   document.getElementById("motivo-no-disponible").textContent = "Borramos tu cuenta, tu perfil, tus datos privados y todo lo que publicaste.";
   document.querySelector('[data-vista="no-disponible"] h1').textContent = "Eliminamos tu cuenta";
-  mostrar("encabezado", Encabezado());
+  mostrarNavegacion();
   mostrarSeccion("no-disponible", true);
 });
 

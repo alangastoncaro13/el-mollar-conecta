@@ -66,7 +66,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: var(--tono, var(--color-arena));
+  background: var(--tono, var(--color-suave));
   color: var(--tono-icono, var(--color-texto));
 }
 
@@ -164,7 +164,7 @@
 .mensaje--propio {
   justify-self: end;
   border-radius: 1rem 1rem 0.25rem;
-  background: color-mix(in srgb, var(--color-principal) 22%, var(--color-superficie));
+  background: var(--color-suave);
 }
 
 .escribir-mensaje {
@@ -210,7 +210,7 @@
   place-items: center;
   min-height: 2.75rem;
   padding: 0 1rem;
-  border-radius: 2rem;
+  border-radius: var(--radio-control);
   background: var(--color-superficie);
   font-weight: 500;
   white-space: nowrap;
@@ -245,7 +245,6 @@
 }
 
 .metrica strong {
-  font-family: var(--fuente-titulos);
   font-size: 2rem;
   line-height: 1.2;
 }
@@ -255,7 +254,7 @@
 }
 
 a.metrica:hover {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .medidas {
@@ -308,13 +307,22 @@ a.metrica:hover {
 .antecedente {
   display: grid;
   padding: 0.625rem 0;
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px solid var(--color-suave);
   overflow-wrap: anywhere;
 }
 
 .ficha-admin__imagen {
   max-width: 12rem;
   border-radius: 0.75rem;
+}
+
+.tarjeta-admin h2 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.campo__ayuda + .boton {
+  margin-top: 0.75rem;
 }
 
 .tarjeta-admin del {

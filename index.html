@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>El Mollar Conecta | Vecinos de Cerrillos, Salta</title>
   <meta name="description" content="Viajes compartidos, ayuda vecinal, clasificados, actividades y emprendimientos de los vecinos de El Mollar, Cerrillos, Salta. Gratis y sin comisiones.">
-  <meta name="theme-color" content="#fdfaf5">
+  <meta name="theme-color" content="#f7f7f2">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
@@ -24,7 +24,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="El Mollar Conecta. Tu barrio, más conectado.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://izitkcaqguolexbjskbm.supabase.co" crossorigin>
   <link rel="stylesheet" href="css/fuentes.css">
   <link rel="stylesheet" href="css/variables.css">
@@ -61,36 +60,24 @@
 
   <main>
     <section class="bienvenida">
-      <!-- Foto ilustrativa. Para usar una propia: guardala en assets/fotos, poné su
-           ruta en src, borrá srcset y sizes, y actualizá el crédito de abajo. -->
-      <img class="bienvenida__foto" alt="" width="1600" height="1067" fetchpriority="high"
-        src="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=1200"
-        srcset="https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=750 750w,
-                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=1200 1200w,
-                https://images.unsplash.com/photo-1747063855736-6275499bf699?auto=format&amp;fit=crop&amp;q=60&amp;w=2000 2000w"
-        sizes="max(100vw, 40rem)">
-      <p class="bienvenida__credito">Foto ilustrativa: <a href="https://unsplash.com/photos/-ZDjf8Dg1po">thomas henke, Unsplash</a></p>
-      <div class="bienvenida__contenido">
-        <h1>Tu barrio,<br>más conectado.</h1>
-        <p>Encontrá soluciones, compartí recursos y conectá con tus vecinos.</p>
-        <form class="buscador" id="buscador-inicio" role="search">
-          <span id="buscador-icono"></span>
-          <label class="solo-lector" for="buscar">Buscar en todo el sitio</label>
-          <input id="buscar" name="buscar" type="search" maxlength="80" placeholder="¿Qué necesitás hoy?" autocomplete="off" enterkeyhint="search">
-          <button class="buscador__boton" type="submit">Buscar</button>
-        </form>
-      </div>
+      <h1>Tu barrio, más conectado.</h1>
+      <!-- Imagen ilustrativa. Para usar una foto propia: guardala en assets/fotos,
+           poné su ruta en src y srcset, y sacá la aclaración si es del barrio. -->
+      <figure class="bienvenida__foto">
+        <img alt="" width="1200" height="649" fetchpriority="high" src="assets/fotos/barrio.webp"
+          srcset="assets/fotos/barrio-700.webp 700w, assets/fotos/barrio.webp 1200w" sizes="(min-width: 45rem) 50vw, 100vw">
+        <figcaption>Imagen ilustrativa</figcaption>
+      </figure>
+      <form class="buscador" id="buscador-inicio" role="search">
+        <button class="buscador__boton" type="submit" aria-label="Buscar"><span id="buscador-icono"></span></button>
+        <label class="solo-lector" for="buscar">Buscar en todo el sitio</label>
+        <input id="buscar" name="buscar" type="search" maxlength="80" placeholder="¿Qué necesitás hoy?" autocomplete="off" enterkeyhint="search">
+      </form>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-herramientas">
-      <div class="titulo-seccion">
-        <span id="herramientas-icono"></span>
-        <div>
-          <h2 id="titulo-herramientas">Herramientas comunitarias</h2>
-          <p>Gratuitas y sin comisiones.</p>
-        </div>
-      </div>
-      <ul class="cuadricula-herramientas" id="herramientas"></ul>
+      <h2 class="solo-lector" id="titulo-herramientas">Herramientas comunitarias</h2>
+      <ul class="cuadricula-herramientas cuadricula-herramientas--inicio" id="herramientas"></ul>
     </section>
 
     <section class="seccion" id="comunicados-inicio" aria-labelledby="titulo-comunicados" hidden>
@@ -107,7 +94,6 @@
         <span id="ultimo-icono"></span>
         <div>
           <h2 id="titulo-ultimo">Lo último en el barrio</h2>
-          <p>Lo que publicaron tus vecinos.</p>
         </div>
         <a class="ver-todos" href="explorar.html">Ver todo <span id="ver-ultimo-icono"></span></a>
       </div>
@@ -119,7 +105,7 @@
         <span id="emprendimientos-icono"></span>
         <div>
           <h2 id="titulo-emprendimientos">Emprendimientos locales</h2>
-          <p>Actividad comercial propia, independiente de la plataforma.</p>
+          <p id="aclaracion-fotos" hidden>Algunas imágenes son ilustrativas.</p>
         </div>
         <a class="ver-todos" href="emprendimientos.html">
           Ver todos <span id="ver-todos-icono"></span>

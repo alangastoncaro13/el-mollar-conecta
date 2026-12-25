@@ -1,6 +1,9 @@
 // Consultas del directorio. Los datos vienen de la base; los de
 // js/emprendimientos.js quedan como respaldo para cuando no responde.
 
+// Imágenes de ejemplo, mientras el emprendimiento no suba una foto propia.
+const ILUSTRACIONES = Object.fromEntries(EMPRENDIMIENTOS.filter(({ portadaIlustrativa }) => portadaIlustrativa).map(({ id, portada }) => [id, portada]));
+
 const Directorio = {
   // Reemplaza las listas por las de la base. Nunca falla: sin conexión, el sitio
   // sigue mostrando el respaldo.
@@ -20,7 +23,7 @@ const Directorio = {
 
   // De los nombres de la base a los de la página. Lo vacío se quita.
   aEmprendimiento({ proxima_apertura: proximaApertura, recibe_consultas: recibeConsultas, portada, ...datos }) {
-    const emprendimiento = { ...datos, proximaApertura, recibeConsultas, portada: portada && fotoGuardada(portada).src };
+    const emprendimiento = { ...datos, proximaApertura, recibeConsultas, portada: portada ? fotoGuardada(portada).src : ILUSTRACIONES[datos.id] || null, portadaIlustrativa: !portada && datos.id in ILUSTRACIONES };
     return Object.fromEntries(Object.entries(emprendimiento).filter(([, valor]) => valor !== null));
   },
 };

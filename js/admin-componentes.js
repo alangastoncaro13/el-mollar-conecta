@@ -125,7 +125,7 @@ function TarjetaReporte(reporte, puede) {
   const abierto = ["pendiente", "en_revision"].includes(estado);
   const enlace = publicacion ? enlacePublicacion(modulo, publicacion) : (emprendimiento && `emprendimiento.html?id=${encodeURIComponent(emprendimiento)}`);
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3>${MOTIVOS_REPORTE[motivo]}</h3>${Estado(ESTADOS_REPORTE[estado])}</div>
+    <div class="administrar__titulo"><h2>${MOTIVOS_REPORTE[motivo]}</h2>${Estado(ESTADOS_REPORTE[estado])}</div>
     <p>${COSAS_REPORTADAS[sobre]}${reportado ? ` de <strong>${texto(reportado)}</strong>` : ""}. Lo reportó ${texto(autor || "una cuenta eliminada")} · ${momentoLegible(fecha)}</p>
     ${detalle ? `<p class="viaje__observaciones">${texto(detalle)}</p>` : ""}
     ${copia ? `<details class="copia"><summary>Lo que decía al reportarlo</summary><p>${texto(copia)}</p></details>` : ""}
@@ -151,7 +151,7 @@ function MensajesRevisados(mensajes) {
 
 function TarjetaConsulta({ id, tema, texto: consulta, respuesta, autor, suspendida, respondida_por: respondio, creado_en: fecha }) {
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3>${TEMAS_CONSULTA[tema]}</h3>${suspendida ? Estado({ nombre: "Cuenta suspendida", tono: "terracota" }) : ""}</div>
+    <div class="administrar__titulo"><h2>${TEMAS_CONSULTA[tema]}</h2>${suspendida ? Estado({ nombre: "Cuenta suspendida", tono: "terracota" }) : ""}</div>
     <p>De <strong>${texto(autor)}</strong> · ${momentoLegible(fecha)}</p>
     <p class="viaje__observaciones">${texto(consulta)}</p>
     ${respuesta ? `<p><strong>Respuesta${respondio ? ` de ${texto(respondio)}` : ""}:</strong> ${texto(respuesta)}</p>`
@@ -171,7 +171,7 @@ function MedidasPublicacion({ id, oculta, cambios_pedidos: cambios }) {
 function FilaPublicacionAdmin(publicacion) {
   const { id, modulo, titulo, nombre, creado_en: fecha, oculta, motivo_oculta: motivo, cambios_pedidos: cambios, reportes } = publicacion;
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3><a class="enlace" href="${enlacePublicacion(modulo, id)}">${texto(titulo)}</a></h3>
+    <div class="administrar__titulo"><h2><a class="enlace" href="${enlacePublicacion(modulo, id)}">${texto(titulo)}</a></h2>
       ${oculta ? Estado({ nombre: "Oculta", tono: "terracota" }) : (cambios ? Estado({ nombre: "Esperando cambios", tono: "arena" }) : "")}</div>
     <p>${NOMBRES_MODULO[modulo]} de ${texto(nombre)} · ${momentoLegible(fecha)}${reportes ? ` · ${plural(reportes, "reporte", "reportes")}` : ""}</p>
     ${motivo || cambios ? `<p><strong>Motivo:</strong> ${texto(motivo || cambios)}</p>` : ""}
@@ -199,7 +199,7 @@ function TarjetaUsuario(usuario, { administra, propio }) {
   const { id, nombre, zona, creado_en: fecha, correo_confirmado: correo, verificada, rol, suspension, reportes } = usuario;
   const puede = id !== propio && (administra || rol === "usuario");
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3>${texto(nombre)}${id === propio ? " (vos)" : ""}</h3>
+    <div class="administrar__titulo"><h2>${texto(nombre)}${id === propio ? " (vos)" : ""}</h2>
       ${suspension ? Estado({ nombre: "Suspendida", tono: "terracota" }) : Estado({ nombre: ROLES_ADMIN[rol], tono: rol === "usuario" ? "salvia" : "oliva" })}</div>
     <p>${texto(zona)} · Se sumó: ${momentoLegible(fecha)} · Correo ${correo ? "confirmado" : "sin confirmar"} · Residencia ${verificada ? "verificada" : "sin verificar"}${reportes ? ` · ${plural(reportes, "reporte recibido", "reportes recibidos")}` : ""}</p>
     ${suspension ? `<p><strong>Suspendida ${suspension.hasta ? `hasta: ${momentoLegible(suspension.hasta)}` : "sin fecha de fin"}.</strong> Motivo: ${texto(suspension.motivo)}</p>` : ""}
@@ -271,7 +271,7 @@ function TarjetaEmprendimientoAdmin(emprendimiento, administra) {
   const porRevisar = estado === "pendiente" || propuesta;
   const estadoFicha = preparada ? { nombre: "Sin autorizar", tono: "arena" } : ESTADOS_EMPRENDIMIENTO[estado];
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3>${estado === "aprobado" ? `<a class="enlace" href="emprendimiento.html?id=${encodeURIComponent(id)}">${texto(nombre)}</a>` : texto(nombre)}</h3>
+    <div class="administrar__titulo"><h2>${estado === "aprobado" ? `<a class="enlace" href="emprendimiento.html?id=${encodeURIComponent(id)}">${texto(nombre)}</a>` : texto(nombre)}</h2>
       ${Estado(propuesta ? { nombre: "Cambios por revisar", tono: "terracota" } : estadoFicha)}</div>
     ${preparada ? `<p>${cuentas.length ? "Ya tiene responsable. Falta que la revise y autorice la publicación." : "La preparó la administración. Falta invitar a su responsable, que la revisa y la autoriza."}</p>` : ""}
     ${motivo ? `<p><strong>Último motivo:</strong> ${texto(motivo)}</p>` : ""}
@@ -321,7 +321,7 @@ function FormInvitar(sinResponsable) {
 function FilaInvitacion({ id, para, emprendimiento, creada_en: creada, vence_en: vence, usada_en: usada, vencida }) {
   const estado = usada ? { nombre: "Usada", tono: "salvia" } : (vencida ? { nombre: "Vencida", tono: "marron" } : { nombre: "Sin usar", tono: "arena" });
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3>${texto(para || "Cuenta eliminada")}</h3>${Estado(estado)}</div>
+    <div class="administrar__titulo"><h2>${texto(para || "Cuenta eliminada")}</h2>${Estado(estado)}</div>
     <p>${emprendimiento ? `${texto(emprendimiento)} · ` : ""}${usada ? `Se sumó: ${momentoLegible(usada)}` : `Creada: ${momentoLegible(creada)} · Vence: ${momentoLegible(vence)}`}</p>
     ${usada ? "" : `<div class="medidas"><button class="boton boton--secundario" type="button" data-anular="${id}">Anular</button></div>`}
   </li>`;
@@ -352,7 +352,7 @@ function ComunicadoAdmin({ id, tipo, titulo, cuerpo, publica_en: publica, vence_
   const [nombre, tono] = [[retirado, "Retirado", "marron"], [new Date(vence) <= ahora, "Vencido", "marron"], [new Date(publica) > ahora, "Programado", "arena"], [true, "Publicado", "salvia"]]
     .find(([corresponde]) => corresponde).slice(1);
   return `<li class="tarjeta-admin">
-    <div class="administrar__titulo"><h3>${texto(titulo)}</h3>${Estado({ nombre, tono })}</div>
+    <div class="administrar__titulo"><h2>${texto(titulo)}</h2>${Estado({ nombre, tono })}</div>
     <p>${TIPOS_COMUNICADO[tipo]} · Desde: ${momentoLegible(publica)} · Hasta: ${momentoLegible(vence)}</p>
     <p class="comunicado__cuerpo">${texto(cuerpo)}</p>
     ${["Publicado", "Programado"].includes(nombre) ? `<div class="medidas">${Medida("retirar", "Retirar", { id })}</div>` : ""}

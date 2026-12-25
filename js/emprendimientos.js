@@ -61,6 +61,8 @@ const EMPRENDIMIENTOS = [
       "Capacitaciones",
     ],
     icono: "leaf",
+    portada: "assets/fotos/cultivo.webp",
+    portadaIlustrativa: true,
     proximaApertura: true,
   },
   {
@@ -81,6 +83,8 @@ const EMPRENDIMIENTOS = [
       "Distribución para comercios y emprendimientos",
       "Recorridos programados hacia Salta capital y Cerrillos",
     ],
+    portada: "assets/fotos/paquete.webp",
+    portadaIlustrativa: true,
     proximaApertura: true,
   },
 ];

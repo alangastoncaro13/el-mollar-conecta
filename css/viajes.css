@@ -30,9 +30,9 @@ html {
 .foto-viajes img {
   display: block;
   width: 100%;
-  height: clamp(11rem, 32vw, 21rem);
+  height: clamp(10rem, 26vw, 17rem);
   border-radius: var(--radio);
-  background: var(--color-arena);
+  background: var(--color-suave);
   object-fit: cover;
 }
 
@@ -42,7 +42,7 @@ html {
   left: 0.75rem;
   padding: 0.25rem 0.625rem;
   border-radius: 1rem;
-  background: rgb(48 39 31 / 78%);
+  background: rgb(38 61 50 / 78%);
   color: #fff;
   font-size: 0.75rem;
 }
@@ -55,9 +55,8 @@ html {
 
 .lema-viajes__titulo {
   color: var(--color-principal-oscuro);
-  font-family: var(--fuente-titulos);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 600;
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
@@ -94,12 +93,12 @@ html {
 }
 
 .inicio-viajes__boton--secundario {
-  background: color-mix(in srgb, var(--color-arena) 65%, var(--color-superficie));
+  background: color-mix(in srgb, var(--color-suave) 65%, var(--color-superficie));
   color: var(--color-principal-oscuro);
 }
 
 .inicio-viajes__boton--secundario:hover {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 /* Filtros */
@@ -140,8 +139,8 @@ html {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 0.375rem;
   padding: 0.25rem;
-  border-radius: 2rem;
-  background: var(--color-arena);
+  border-radius: var(--radio-control);
+  background: var(--color-suave);
 }
 
 .segmentos label {
@@ -162,7 +161,7 @@ html {
   display: grid;
   place-items: center;
   min-height: 2.75rem;
-  border-radius: 2rem;
+  border-radius: var(--radio-control);
 }
 
 .segmentos input:checked + span {
@@ -237,7 +236,7 @@ html {
   gap: 0.75rem;
   width: 100%;
   padding-bottom: 0.875rem;
-  border-bottom: 1px solid var(--color-arena);
+  border-bottom: 1px solid var(--color-suave);
 }
 
 .viaje__recorrido > .icono {
@@ -253,7 +252,6 @@ html {
 .viaje__recorrido h1,
 .viaje__recorrido h3 {
   margin: 0;
-  font-family: var(--fuente-titulos);
   font-size: 1.3125rem;
   font-weight: 600;
   line-height: 1.25;
@@ -313,12 +311,12 @@ html {
   margin-top: auto;
   border-color: transparent;
   border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--color-principal) 18%, var(--color-superficie));
+  background: var(--color-suave);
   color: var(--color-principal-oscuro);
 }
 
 .viaje__accion:hover {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 /* Coordinación */
@@ -366,7 +364,7 @@ html {
   justify-content: space-between;
   gap: 0.625rem;
   padding: 0.875rem 0;
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px solid var(--color-suave);
 }
 
 .respuesta {
@@ -448,7 +446,7 @@ html {
   gap: 0.875rem;
   margin-top: 2rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--color-arena);
+  border: 1px solid var(--color-suave);
   border-radius: var(--radio);
 }
 

@@ -1,12 +1,14 @@
 // Arma la pantalla principal con los datos (data.js) y los componentes (components.js).
 
-mostrar("herramientas", HERRAMIENTAS.map(TarjetaHerramienta).join(""));
+mostrar("herramientas", HERRAMIENTAS.map(AccesoHerramienta).join(""));
 function mostrarEmprendimientos() {
-  mostrar("emprendimientos", filtrarEmprendimientos().map((emprendimiento) => {
+  const emprendimientos = filtrarEmprendimientos();
+  document.getElementById("aclaracion-fotos").hidden = !emprendimientos.some(({ portadaIlustrativa }) => portadaIlustrativa);
+  mostrar("emprendimientos", emprendimientos.map((emprendimiento) => {
     const categoria = buscarCategoria(emprendimiento.categoria);
     return TarjetaEmprendimiento({
       nombre: emprendimiento.nombre,
-      detalle: `${emprendimiento.proximaApertura ? "Próxima apertura. " : ""}${emprendimiento.lema || emprendimiento.resumen}`,
+      detalle: emprendimiento.proximaApertura && "Próxima apertura",
       icono: emprendimiento.icono || categoria.icono,
       color: categoria.color,
       foto: emprendimiento.portada,
@@ -25,9 +27,8 @@ document.getElementById("buscador-inicio").addEventListener("submit", (evento) =
 });
 mostrar("instalar-icono", Icono("smartphone"));
 mostrar("ver-instalar-icono", Icono("chevron-right"));
-mostrar("pie", `Iniciativa comunitaria independiente. No es la administración del barrio ni un organismo oficial.${EN_PRUEBA ? " En prueba con un grupo reducido de vecinos." : ""}<br>
+mostrar("pie", `Gratis y sin comisiones. Iniciativa comunitaria independiente. No es la administración del barrio ni un organismo oficial.${EN_PRUEBA ? " En prueba con un grupo reducido de vecinos." : ""}<br>
   <a class="enlace" href="guia.html">Cómo se usa</a> <a class="enlace" href="contacto.html">Contacto</a> <a class="enlace" href="terminos.html">Términos</a> <a class="enlace" href="privacidad.html">Privacidad</a>`);
-mostrar("herramientas-icono", Icono("users"));
 mostrar("emprendimientos-icono", Icono("store"));
 mostrar("ver-todos-icono", Icono("chevron-right"));
 

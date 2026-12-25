@@ -6,60 +6,51 @@
 // pegalo en la lista y cambiá sus datos. El diseño se acomoda solo.
 //
 // icono:  un nombre que exista en js/icons.js
-// color:  oliva, verde, salvia, arena, terracota o marron (css/variables.css)
 // enlace: la dirección de la página. Con null se muestra como "Pronto".
 
 const HERRAMIENTAS = [
   {
     nombre: "Viajes compartidos",
-    detalle: "Coordiná traslados dentro y fuera del barrio",
     icono: "car-front",
-    color: "oliva",
     enlace: "viajes.html",
   },
   {
     nombre: "Ayuda vecinal",
-    detalle: "Mandados, préstamos, donaciones y más",
-    icono: "handshake",
-    color: "verde",
+    icono: "users",
     enlace: "ayuda.html",
   },
   {
-    nombre: "Comercios y emprendimientos",
-    detalle: "Productos y servicios del barrio",
+    nombre: "Emprendimientos",
     icono: "store",
-    color: "terracota",
     enlace: "emprendimientos.html",
   },
   {
     nombre: "Clasificados",
-    detalle: "Compra, venta e intercambios",
     icono: "tag",
-    color: "salvia",
     enlace: "clasificados.html",
   },
   {
-    nombre: "Actividades y experiencias",
-    detalle: "Encuentros, talleres y grupos",
+    nombre: "Actividades",
     icono: "calendar",
-    color: "marron",
     enlace: "actividades.html",
   },
 ];
 
-// destacado: true lo muestra como botón principal.
+// lateral: true solo en el menú de computadora. En celulares están en el encabezado.
 const NAVEGACION = [
   { nombre: "Inicio", icono: "house", enlace: "./" },
-  { nombre: "Explorar", icono: "layout-grid", enlace: "explorar.html" },
-  { nombre: "Publicar", icono: "plus", enlace: "publicaciones.html#publicar", destacado: true },
+  { nombre: "Explorar", icono: "search", enlace: "explorar.html" },
+  { nombre: "Publicar", icono: "square-plus", enlace: "publicaciones.html#publicar" },
   { nombre: "Actividad", icono: "list-checks", enlace: "mi-actividad.html", contador: "actividad" },
-  { nombre: "Mensajes", icono: "message-circle", enlace: "mensajes.html", contador: "mensajes" },
+  { nombre: "Mensajes", icono: "message-circle", enlace: "mensajes.html", contador: "mensajes", lateral: true },
+  { nombre: "Notificaciones", icono: "bell", enlace: "notificaciones.html", contador: "notificaciones", lateral: true },
+  { nombre: "Perfil", icono: "user", enlace: "perfil.html" },
 ];
 
 // Módulos con publicaciones de vecinos. detalle: la vista de una publicación.
 const MODULOS = {
   viajes: { nombre: "Viaje", varios: "Viajes", icono: "car-front", color: "oliva", pagina: "viajes.html", detalle: "publicacion" },
-  ayuda: { nombre: "Ayuda vecinal", varios: "Ayuda vecinal", icono: "handshake", color: "verde", pagina: "ayuda.html", detalle: "publicacion" },
+  ayuda: { nombre: "Ayuda vecinal", varios: "Ayuda vecinal", icono: "users", color: "verde", pagina: "ayuda.html", detalle: "publicacion" },
   clasificados: { nombre: "Clasificado", varios: "Clasificados", icono: "tag", color: "salvia", pagina: "clasificados.html", detalle: "publicacion" },
   actividades: { nombre: "Actividad", varios: "Actividades", icono: "calendar", color: "marron", pagina: "actividades.html", detalle: "actividad" },
 };

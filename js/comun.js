@@ -4,8 +4,11 @@ function mostrar(id, html) {
   document.getElementById(id).innerHTML = html;
 }
 
-mostrar("encabezado", Encabezado());
-mostrar("navegacion", NAVEGACION.map((item) => ItemNavegacion(item, document.body.dataset.pagina)).join(""));
+function mostrarNavegacion() {
+  mostrar("encabezado", Encabezado());
+  mostrar("navegacion", NAVEGACION.map(ItemNavegacion).join(""));
+}
+mostrarNavegacion();
 
 // Mensaje breve que se cierra solo.
 const aviso = document.getElementById("aviso");

@@ -14,7 +14,6 @@
 
 .portada-clasificados p {
   margin-top: 0.25rem;
-  font-family: var(--fuente-titulos);
   font-size: clamp(1.1875rem, 2.4vw, 1.5rem);
 }
 
@@ -33,14 +32,14 @@
   min-height: 2.75rem;
   padding: 0.25rem 0.75rem;
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-arena) 65%, var(--color-superficie));
+  background: color-mix(in srgb, var(--color-suave) 65%, var(--color-superficie));
   color: var(--color-principal-oscuro);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .accesos-clasificados a:hover {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .accesos-clasificados .icono {
@@ -82,7 +81,7 @@
   height: 3.5rem;
   padding: 0 1.25rem 0 3.25rem;
   border: 1px solid var(--color-texto-suave);
-  border-radius: 2rem;
+  border-radius: var(--radio-control);
   background: var(--color-superficie);
   color: inherit;
   font: inherit;
@@ -119,7 +118,7 @@
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0 1rem;
-  border-radius: 2rem;
+  border-radius: var(--radio-control);
   background: var(--color-superficie);
   box-shadow: var(--sombra);
   font-size: 0.875rem;
@@ -176,7 +175,7 @@
 }
 
 .mas-filtros[open] summary {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .mas-filtros__campos {
@@ -263,7 +262,7 @@
 .clasificado__foto {
   position: relative;
   aspect-ratio: 1;
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .clasificado__foto img,
@@ -304,7 +303,7 @@
   bottom: 0;
   left: 0;
   padding: 0.25rem;
-  background: rgb(48 39 31 / 78%);
+  background: rgb(38 61 50 / 78%);
   color: #fff;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -457,7 +456,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: var(--radio);
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .galeria figcaption {
@@ -466,7 +465,7 @@
   left: 0.75rem;
   padding: 0.25rem 0.625rem;
   border-radius: 1rem;
-  background: rgb(48 39 31 / 78%);
+  background: rgb(38 61 50 / 78%);
   color: #fff;
   font-size: 0.75rem;
 }
@@ -557,7 +556,7 @@
 }
 
 .caracteristicas > div + div {
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px solid var(--color-suave);
 }
 
 .caracteristicas dt {
@@ -608,7 +607,7 @@
   display: grid;
   gap: 0.75rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px solid var(--color-suave);
 }
 
 .eliminar summary {

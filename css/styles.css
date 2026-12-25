@@ -55,19 +55,23 @@ button {
 
 h1,
 h2 {
-  font-family: var(--fuente-titulos);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  line-height: 1.06;
+  font-size: clamp(2.125rem, 4.4vw, 3.25rem);
+  line-height: 1.12;
 }
 
 h2 {
-  font-size: clamp(1.125rem, 2.6vw, 2rem);
+  font-size: clamp(1.1875rem, 2.2vw, 1.625rem);
   line-height: 1.2;
+}
+
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .enlace {
@@ -81,7 +85,12 @@ h2 {
 .pagina > .enlace,
 [data-vista] > .enlace,
 [data-con-cuenta] > .enlace,
-.categoria-explorar > h3 .enlace {
+.categoria-explorar > h3 h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.enlace {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -112,9 +121,18 @@ h2 {
   gap: 0.75rem;
 }
 
+/* Entran solas en la fila, sean tres o más. */
 .cuadricula-emprendimientos {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(6.125rem, 1fr));
+  gap: 0.625rem;
+}
+
+/* Dos columnas: si queda una tarjeta sola al final, ocupa todo el ancho. */
+@media (max-width: 44.99rem) {
+  .cuadricula-herramientas > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 45rem) {
@@ -122,62 +140,34 @@ h2 {
     --margen: 1.5rem;
   }
 
-  .cuadricula-emprendimientos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Hasta dos columnas: si queda una tarjeta sola al final, ocupa todo el ancho. */
-@media (max-width: 59.99rem) {
-  .cuadricula-herramientas > :last-child:nth-child(odd),
-  .cuadricula-emprendimientos > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .cuadricula-herramientas > :last-child:nth-child(odd) .herramienta {
-    flex-direction: row;
-    align-items: center;
-  }
-}
-
-/* Filas de tres. Si en la última quedan dos o una, se reparten el ancho. */
-@media (min-width: 60rem) {
   .cuadricula-herramientas {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
   }
 
+  .cuadricula-herramientas--inicio {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+
   .cuadricula-emprendimientos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .cuadricula-herramientas > :nth-child(n) {
-    grid-column: span 2;
-  }
-
-  .cuadricula-herramientas > :nth-last-child(2):nth-child(3n + 1),
-  .cuadricula-herramientas > :last-child:nth-child(3n + 2) {
-    grid-column: span 3;
-  }
-
-  .cuadricula-herramientas > :last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
   }
 }
 
-/* Computadora: la navegación inferior pasa al encabezado. */
+/* Computadora: el encabezado y la navegación pasan a un menú lateral. */
 @media (min-width: 68rem) {
   :root {
     --margen: 2rem;
-    --alto-encabezado: 5rem;
+    --alto-encabezado: 0rem;
   }
 
   body {
     padding-bottom: 3.5rem;
+    padding-left: var(--ancho-lateral);
   }
 
   .seccion + .seccion {
-    margin-top: 2.75rem;
+    margin-top: 2.5rem;
   }
 }
 

@@ -26,39 +26,45 @@ function Contador(clave) {
   return clave ? `<span class="contador" data-contador="${clave}" hidden></span>` : "";
 }
 
-function BotonIcono({ nombre, icono, enlace, destacado, contador, actual }) {
+function BotonIcono({ nombre, icono, enlace, contador }) {
   return Accion({
     nombre,
     enlace,
-    clase: `boton-icono${destacado ? " boton-icono--destacado" : ""}`,
+    clase: "boton-icono",
     contenido: `${Icono(icono)}${Contador(contador)}`,
-    atributos: `title="${texto(nombre)}" aria-label="${texto(nombre)}${enlace ? "" : " (próximamente)"}"${actual ? ' aria-current="page"' : ""}`,
+    atributos: `title="${texto(nombre)}" aria-label="${texto(nombre)}"${document.body.dataset.pagina === nombre ? ' aria-current="page"' : ""}`,
   });
 }
 
 function Encabezado() {
   return `
     <a class="marca" href="./">
-      <img src="assets/logo.svg" alt="" width="64" height="32">
-      <span class="marca__nombre">El Mollar <span>Conecta</span></span>
+      <img src="assets/logo.svg" alt="" width="118" height="88">
+      <span class="marca__nombre">El Mollar <span>Conecta</span><span class="marca__lugar">Cerrillos · Salta</span></span>
     </a>
-    <p class="ubicacion">${Icono("map-pin")}<span>El Mollar, Cerrillos<br>Salta, Argentina</span></p>
-    <div class="encabezado__acciones">
-      ${BotonIcono({ nombre: "Notificaciones", icono: "bell", enlace: "notificaciones.html", contador: "notificaciones" })}
-      ${BotonIcono({ nombre: hayIngreso() ? "Mi perfil" : "Ingresar", icono: "user", enlace: "perfil.html", destacado: true, actual: document.body.dataset.pagina === "Perfil" })}
-    </div>`;
+    <div class="encabezado__acciones">${NAVEGACION.filter(({ lateral }) => lateral).map(BotonIcono).join("")}</div>`;
 }
 
-function ItemNavegacion({ nombre, icono, enlace, destacado, contador }, actual) {
+function ItemNavegacion({ nombre, icono, enlace, contador, lateral }) {
+  return `<li${lateral ? ' class="navegacion__lateral"' : ""}>${Accion({
+    nombre,
+    enlace,
+    clase: "navegacion__item",
+    contenido: `
+      <span class="navegacion__icono">${Icono(icono)}${Contador(contador)}</span>
+      <span>${nombre === "Perfil" && !hayIngreso() ? "Ingresar" : texto(nombre)}</span>
+      ${enlace ? "" : ESTADO_PENDIENTE}`,
+    atributos: nombre === document.body.dataset.pagina ? 'aria-current="page"' : "",
+  })}</li>`;
+}
+
+// Las herramientas del inicio: solo icono y nombre.
+function AccesoHerramienta({ nombre, icono, enlace }) {
   return `<li>${Accion({
     nombre,
     enlace,
-    clase: `navegacion__item${destacado ? " navegacion__item--destacado" : ""}`,
-    contenido: `
-      <span class="navegacion__icono">${Icono(icono)}${Contador(contador)}</span>
-      <span>${texto(nombre)}</span>
-      ${enlace ? "" : ESTADO_PENDIENTE}`,
-    atributos: nombre === actual ? 'aria-current="page"' : "",
+    clase: "acceso",
+    contenido: `<span class="acceso__icono">${Icono(icono)}</span><span>${texto(nombre)}</span>${enlace ? "" : ESTADO_PENDIENTE}`,
   })}</li>`;
 }
 
@@ -77,22 +83,22 @@ function TarjetaHerramienta({ nombre, detalle, icono, color, enlace }) {
   })}</li>`;
 }
 
+// Sin foto usa el color y el icono de la categoría.
 function TarjetaEmprendimiento({ nombre, detalle, icono, color, foto, enlace }) {
-  const imagen = foto
-    ? `<img class="emprendimiento__foto" src="${texto(foto)}" alt="" loading="lazy">`
-    : "";
-
   return `<li>${Accion({
     nombre,
     enlace,
-    clase: `emprendimiento tono-${color}${foto ? " emprendimiento--con-foto" : ""}`,
+    clase: "emprendimiento",
     contenido: `
-      ${imagen}
-      <span class="emprendimiento__icono">${Icono(icono)}</span>
-      <span class="emprendimiento__texto">
-        <span class="emprendimiento__nombre">${texto(nombre)}</span>
-        <span class="emprendimiento__detalle">${texto(detalle)}</span>
-      </span>
-      ${enlace ? `<span class="emprendimiento__flecha">${Icono("chevron-right")}</span>` : ESTADO_PENDIENTE}`,
+      ${foto
+        ? `<img class="emprendimiento__foto" src="${texto(foto)}" alt="" loading="lazy">`
+        : `<span class="emprendimiento__foto tono-${color}">${Icono(icono)}</span>`}
+      <span class="emprendimiento__pie">
+        <span>
+          <span class="emprendimiento__nombre">${texto(nombre)}</span>
+          ${detalle ? `<span class="emprendimiento__detalle">${texto(detalle)}</span>` : ""}
+        </span>
+        <span class="emprendimiento__flecha">${Icono("chevron-right")}</span>
+      </span>`,
   })}</li>`;
 }

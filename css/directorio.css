@@ -24,7 +24,7 @@
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 1px solid var(--color-principal);
-  border-radius: 2rem;
+  border-radius: var(--radio-control);
   background: var(--color-principal);
   color: #fff;
   font-size: 0.9375rem;
@@ -47,7 +47,7 @@
 }
 
 .boton--secundario:hover {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .boton--terracota {
@@ -57,7 +57,7 @@
 }
 
 .boton--terracota:hover {
-  background: var(--color-arena);
+  background: var(--color-suave);
 }
 
 .boton--grande {
@@ -68,8 +68,8 @@
 }
 
 .boton:disabled {
-  border-color: var(--color-arena);
-  background: var(--color-arena);
+  border-color: var(--color-suave);
+  background: var(--color-suave);
   color: var(--color-texto-suave);
   cursor: not-allowed;
 }
@@ -100,7 +100,6 @@
 .presentacion__bajada {
   margin: 0.875rem 0 1.5rem;
   color: var(--color-principal-oscuro);
-  font-family: var(--fuente-titulos);
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   line-height: 1.35;
   text-wrap: balance;
@@ -242,7 +241,7 @@
 .portada__aclaracion {
   top: 0.875rem;
   right: 0.875rem;
-  background: rgb(48 39 31 / 78%);
+  background: rgb(38 61 50 / 78%);
   color: #fff;
 }
 
@@ -309,7 +308,7 @@
   gap: 0.625rem;
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px solid var(--color-suave);
 }
 
 .sin-resultados {
@@ -345,7 +344,7 @@
 .ficha__bloque {
   margin-top: 1.75rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-arena);
+  border-top: 1px solid var(--color-suave);
 }
 
 .ficha__bloque h2 {
@@ -383,7 +382,7 @@
   margin-top: 1.25rem;
   padding: 1rem;
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-principal) 18%, var(--color-superficie));
+  background: var(--color-suave);
 }
 
 /* Formulario */

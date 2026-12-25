@@ -2,37 +2,39 @@
 
 :root {
   /* Marca */
-  --color-principal: #606b42;
-  --color-principal-oscuro: #34452e;
-  --color-arena: #d8c5a9;
-  --color-acento: #b58c79;
+  --color-principal: #52745b;
+  --color-principal-oscuro: #2f5040;
+  --color-suave: #e3e9dc;
+  --color-acento: #a9bd9f;
 
   /* Neutros */
-  --color-fondo: #f5efe5;
-  --color-superficie: #fdfaf5;
-  --color-texto: #30271f;
-  --color-texto-suave: #655a4e;
+  --color-fondo: #f7f7f2;
+  --color-superficie: #ffffff;
+  --color-borde: #e1e5da;
+  --color-texto: #263d32;
+  --color-texto-suave: #56675d;
 
   /* Tipografía */
-  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --fuente-titulos: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --fuente: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Formas */
-  --radio: 1.25rem;
-  --sombra: 0 2px 10px rgb(48 39 31 / 8%);
-  --sombra-elevada: 0 4px 18px rgb(48 39 31 / 18%);
+  /* Formas. La sombra dibuja también el borde fino de las tarjetas. */
+  --radio: 1.125rem;
+  --radio-control: 0.875rem;
+  --sombra: 0 0 0 1px var(--color-borde), 0 1px 3px rgb(38 61 50 / 4%);
+  --sombra-elevada: 0 0 0 1px var(--color-acento), 0 4px 14px rgb(38 61 50 / 8%);
 
   /* Medidas */
   --margen: 1rem;
-  --ancho-maximo: 76rem;
-  --alto-encabezado: 4.25rem;
-  --alto-navegacion: 4.75rem;
+  --ancho-maximo: 72rem;
+  --ancho-lateral: 15.5rem;
+  --alto-encabezado: 4.75rem;
+  --alto-navegacion: 4.5rem;
 }
 
-/* Tonos para diferenciar categorías: fondo y color del icono. */
-.tono-oliva     { --tono: #606b42; --tono-icono: #ffffff; }
-.tono-verde     { --tono: #34452e; --tono-icono: #ffffff; }
-.tono-salvia    { --tono: #c3c8a9; --tono-icono: #34452e; }
-.tono-arena     { --tono: #d8c5a9; --tono-icono: #30271f; }
-.tono-terracota { --tono: #b58c79; --tono-icono: #30271f; }
-.tono-marron    { --tono: #6e5746; --tono-icono: #ffffff; }
+/* Tonos para diferenciar categorías y estados: fondo claro y color del icono. */
+.tono-oliva     { --tono: #e3e9dc; --tono-icono: #38583f; }
+.tono-verde     { --tono: #d9e7de; --tono-icono: #263d32; }
+.tono-salvia    { --tono: #ebf1e2; --tono-icono: #4a6339; }
+.tono-arena     { --tono: #f1ecdf; --tono-icono: #64543a; }
+.tono-terracota { --tono: #f6e8e0; --tono-icono: #864630; }
+.tono-marron    { --tono: #ebe5dc; --tono-icono: #5a4738; }
