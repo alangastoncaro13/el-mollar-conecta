@@ -143,6 +143,16 @@ El mismo día, con la migración `20261224000800`:
 
 Las consultas a la administración se probaron con varias cuentas solo en la copia local.
 
+## Identidad visual definitiva
+
+25 de diciembre de 2026, en la copia local. La base no cambió.
+
+| Prueba | Resultado |
+| --- | --- |
+| Recorridos en el navegador | 27 de 27 |
+| axe-core en 40 pantallas, a 360, 820 y 1100 píxeles, con cuenta y sin cuenta | Sin fallas, incluido el contraste |
+| Contenido desbordado en esas mismas vistas | Ninguno |
+
 ## Lo que falta probar con cuentas reales
 
 - El registro de un vecino con su correo, porque todavía no hay un servicio de envío.

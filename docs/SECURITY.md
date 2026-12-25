@@ -63,7 +63,7 @@ Aplicadas el 24 de diciembre de 2026 con la migración `20261224000800_correccio
 | Páginas | La CSP permite conectarse solo a este proyecto de Supabase, y ahora también la tienen los términos y la privacidad |
 | Consultas a la administración | La tabla está cerrada: cada persona ve solo las suyas y responde solo la administración. Migración `20261225000100_consultas` |
 | Quitar a un participante | Quien publicó puede sacar a alguien ya aceptado. La persona recibe un aviso. Migración `20261224001100_navegacion` |
-| Código de terceros | supabase-js y las tipografías se sirven desde el sitio. La CSP ya no permite ningún script de otro origen |
+| Código de terceros | supabase-js y la tipografía se sirven desde el sitio. La CSP ya no permite ningún script de otro origen |
 
 ## Pendientes
 

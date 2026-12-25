@@ -35,7 +35,7 @@ sin-conexion.html, 404.html     Avisos de falta de conexión y de página inexis
 manifest.webmanifest            Nombre, iconos y colores de la aplicación instalada
 sw.js                           Guarda los archivos públicos del sitio y muestra el aviso sin conexión
 sitemap.xml                     Páginas públicas, para los buscadores
-assets/                         Logo, iconos, tipografías e imagen para compartir
+assets/                         Logo, iconos, tipografía, fotos ilustrativas e imagen para compartir
 
 css/                            variables, base, componentes y uno por módulo
 
@@ -121,9 +121,9 @@ Abrí `js/data.js`, copiá un bloque de la lista y cambiá sus datos. Con `enlac
 
 La foto de un emprendimiento la sube su responsable. Las del sitio van en `assets/fotos`, y la de la portada se cambia en `index.html`, donde un comentario explica cómo.
 
-Para la portada alcanza con una foto apaisada de unos 1600 píxeles de ancho, en WebP o JPG, de menos de 200 KB. En el celular se ve la parte derecha. La imagen que aparece al compartir el sitio por WhatsApp es `assets/compartir.jpg`, de 1200 por 630.
+Para la portada alcanza con una foto apaisada de unos 1600 píxeles de ancho, en WebP o JPG, de menos de 200 KB. La imagen que aparece al compartir el sitio por WhatsApp es `assets/compartir.jpg`, de 1200 por 630.
 
-La portada actual es ilustrativa y no muestra el barrio: es una [foto de thomas henke](https://unsplash.com/photos/-ZDjf8Dg1po), de uso gratuito según la [licencia de Unsplash](https://unsplash.com/license).
+La portada y las imágenes de Envíos El Mollar y Soluciones Tecnológicas (`barrio`, `paquete` y `cultivo`) son **generadas con inteligencia artificial**. Salen de los diseños que aportó la persona responsable. No muestran el barrio ni trabajos reales, y el sitio lo aclara. Cuando un emprendimiento sube una foto propia, reemplaza a la ilustrativa.
 
 La foto de Viajes compartidos también es ilustrativa: es de [Alfred Schrock](https://unsplash.com/photos/UiKWDzkMV_o), con la misma licencia. Se cambia en `viajes.html`.
 
@@ -176,4 +176,4 @@ Actualiza en `sw.js` la lista de archivos que guarda la aplicación. Sin eso, qu
 
 ## Recursos externos
 
-Tipografías [Inter](https://rsms.me/inter/) y [Source Serif 4](https://github.com/adobe-fonts/source-serif) (licencia OFL), fotos ilustrativas desde Unsplash e iconos de [Lucide](https://lucide.dev) (licencia ISC). [supabase-js](https://github.com/supabase/supabase-js) (licencia MIT) está en `js/externo`, en la versión 2.121.0. Las tipografías y supabase-js se sirven desde este mismo sitio: al abrirlo, lo único que viene de afuera son las fotos de Unsplash y los datos de Supabase.
+Tipografía [Manrope](https://github.com/sharanda/manrope) (licencia OFL), fotos ilustrativas desde Unsplash e iconos de [Lucide](https://lucide.dev) (licencia ISC). [supabase-js](https://github.com/supabase/supabase-js) (licencia MIT) está en `js/externo`, en la versión 2.121.0. La tipografía y supabase-js se sirven desde este mismo sitio: al abrirlo, lo único que viene de afuera son las fotos de Unsplash y los datos de Supabase.

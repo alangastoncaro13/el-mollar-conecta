@@ -30,7 +30,7 @@ El proyecto avanza por etapas chicas que pide la persona responsable. En cada un
 
 ## Restricciones
 
-- No reconstruir lo que ya funciona, ni rediseñar, ni sumar dependencias o funciones que no se pidieron.
+- No reconstruir lo que ya funciona, ni cambiar la identidad visual, ni sumar dependencias o funciones que no se pidieron.
 - No sobrescribir trabajo pendiente ni borrar archivos sin justificación.
 - No contratar ni activar servicios pagos. Hoy el costo es cero.
 - No subir claves privadas, contraseñas, copias de la base ni datos personales. El repositorio es público. En `js/config.js` va solo la clave publicable.
@@ -78,7 +78,7 @@ Una función nueva suma su recorrido en `pruebas/recorridos`. Las pruebas nunca 
 
 ## Identidad visual
 
-Rústica, residencial y moderna. No se rediseña. Verde oliva `#606b42`, verde oscuro `#34452e`, crema `#f5efe5`, arena `#d8c5a9`, terracota `#b58c79` y marrón `#30271f`. Source Serif 4 para títulos, Inter para el resto. Tarjetas redondeadas e iconos de Lucide. Una foto ilustrativa nunca se presenta como si fuera del barrio.
+Definitiva desde el 25 de diciembre de 2026, en [docs/DISENO.md](docs/DISENO.md). Luminosa, minimalista y cercana: fondo `#f7f7f2`, tarjetas `#ffffff`, verde suave `#e3e9dc`, verde principal `#52745b` y texto `#263d32`. Manrope para todo. Menú lateral en computadoras y barra inferior en celulares. Las herramientas comunitarias van siempre antes que los emprendimientos. Una foto ilustrativa o generada nunca se presenta como si fuera del barrio o de un trabajo real.
 
 ## Documentación
 
@@ -95,5 +95,6 @@ Cada tema tiene un solo lugar. Actualizalo en la misma etapa en que cambia:
 | `docs/cuentas-y-seguridad.md` | Cuentas, roles y configuración de Supabase |
 | `docs/administracion.md` | Uso del panel |
 | `docs/pruebas.md` | Qué se probó y con qué resultado |
+| `docs/DISENO.md` | Identidad visual: colores, tipografía, navegación, componentes e imágenes |
 | `docs/costos.md` | Límites del plan gratuito y costos posibles |
 | `docs/piloto.md` | Cómo hacer la prueba piloto |
