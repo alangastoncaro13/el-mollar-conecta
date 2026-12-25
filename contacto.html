@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Limita de dónde puede cargar y a dónde puede enviar datos esta página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: https://images.unsplash.com https://izitkcaqguolexbjskbm.supabase.co; connect-src https://izitkcaqguolexbjskbm.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Contacto | El Mollar Conecta</title>
+  <meta name="description" content="Escribile a la administración de El Mollar Conecta, una iniciativa independiente de vecinos de El Mollar, Cerrillos, Salta.">
+  <meta name="theme-color" content="#fdfaf5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://alangastoncaro13.github.io/el-mollar-conecta/contacto.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="El Mollar Conecta">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://alangastoncaro13.github.io/el-mollar-conecta/contacto.html">
+  <meta property="og:title" content="Contacto">
+  <meta property="og:description" content="Escribile a la administración de El Mollar Conecta, una iniciativa independiente de vecinos de El Mollar, Cerrillos, Salta.">
+  <meta property="og:image" content="https://alangastoncaro13.github.io/el-mollar-conecta/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El Mollar Conecta. Tu barrio, más conectado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://izitkcaqguolexbjskbm.supabase.co" crossorigin>
+  <link rel="stylesheet" href="css/fuentes.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/directorio.css">
+  <link rel="stylesheet" href="css/viajes.css">
+  <link rel="stylesheet" href="css/clasificados.css">
+  <link rel="stylesheet" href="css/cuenta.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <script src="js/externo/supabase-2.121.0.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/conexion.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/emprendimientos.js" defer></script>
+  <script src="js/directorio.js" defer></script>
+  <script src="js/componentes-directorio.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/acceso.js" defer></script>
+  <script src="js/comunidad.js" defer></script>
+  <script src="js/publicaciones.js" defer></script>
+  <script src="js/coordinacion.js" defer></script>
+  <script src="js/pagina-contacto.js" defer></script>
+  <script src="js/aplicacion.js" defer></script>
+</head>
+<body>
+  <header class="encabezado" id="encabezado"></header>
+
+  <nav class="navegacion" aria-label="Principal">
+    <ul id="navegacion"></ul>
+  </nav>
+
+  <main class="pagina pagina--cuenta">
+    <a class="volver" href="./"><span data-icono="arrow-left"></span>Inicio</a>
+    <h1>Contacto</h1>
+    <p class="cuenta__bajada">Escribile a quienes administran El Mollar Conecta. La respuesta te llega acá mismo, con una notificación.</p>
+    <p class="nota"><span data-icono="info"></span><span><strong>Es una iniciativa comunitaria independiente.</strong> No es la administración del barrio, la municipalidad ni otro organismo oficial. No atiende emergencias: si hay peligro, llamá al 911.</span></p>
+    <p id="correo-contacto" hidden></p>
+
+    <div data-con-cuenta="escribirle a la administración">
+      <form class="formulario" id="form-consulta">
+        <div class="campo">
+          <label for="consulta-tema">Tema</label>
+          <select id="consulta-tema" name="tema"></select>
+        </div>
+        <div class="campo">
+          <label for="consulta-texto">Consulta</label>
+          <p class="campo__ayuda" id="consulta-ayuda">La lee solo la administración. No escribas contraseñas ni datos bancarios.</p>
+          <textarea id="consulta-texto" name="texto" rows="5" required minlength="10" maxlength="1000" aria-describedby="consulta-ayuda"></textarea>
+        </div>
+        <p class="error-formulario" role="alert" hidden></p>
+        <button class="boton boton--grande" type="submit">Enviar</button>
+      </form>
+      <section class="seccion-panel" id="consultas" aria-labelledby="titulo-consultas">
+        <h2 id="titulo-consultas">Mis consultas</h2>
+        <ul class="lista-admin" id="lista-consultas"></ul>
+      </section>
+    </div>
+
+    <section class="seccion-panel" aria-labelledby="titulo-antes">
+      <h2 id="titulo-antes">Antes de escribir</h2>
+      <ul class="principios">
+        <li>Para saber cómo se hace algo, mirá la <a class="enlace" href="guia.html">guía de uso</a>.</li>
+        <li>Si el problema es una publicación, una persona o una conversación, usá <strong>Reportar</strong> ahí mismo: la administración recibe el contexto.</li>
+        <li>Para coordinar con un vecino o un emprendimiento, escribile desde su publicación o su ficha.</li>
+      </ul>
+    </section>
+
+    <noscript>Para escribir una consulta, activá JavaScript en tu navegador.</noscript>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+</body>
+</html>

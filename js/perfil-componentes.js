@@ -27,6 +27,13 @@ const PANEL_PERFIL = [
       { nombre: "Privacidad y seguridad", icono: "shield", enlace: "#privacidad" },
     ],
   },
+  {
+    titulo: "Ayuda",
+    accesos: [
+      { nombre: "Cómo se usa", icono: "info", enlace: "guia.html" },
+      { nombre: "Escribirle a la administración", icono: "message-circle", enlace: "contacto.html" },
+    ],
+  },
 ];
 const PANEL_ADMINISTRACION = { titulo: "Administración", accesos: [{ nombre: "Panel de administración", icono: "shield", enlace: "admin.html" }] };
 
@@ -99,7 +106,8 @@ function Panel(rol) {
 
 function Suspension({ motivo, hasta }) {
   return `<p class="nota">${Icono("lock")}<span><strong>Tu cuenta está suspendida ${hasta ? `hasta: ${momentoLegible(hasta)}` : "sin fecha de fin"}.</strong>
-    Podés mirar, pero no publicar ni escribir. Motivo: ${texto(motivo)}</span></p>`;
+    Podés mirar, pero no publicar ni escribir a otros vecinos. Motivo: ${texto(motivo)}<br>
+    <a class="enlace" href="contacto.html#cuenta">Pedir que lo revisen</a></span></p>`;
 }
 
 function MiEmprendimiento({ id, nombre, estado, motivo_estado: motivo, propuesta, preparada }) {

@@ -10,7 +10,7 @@ const VISTAS = [
   "actividades.html#calendario", "actividades.html?demo#calendario", "actividades.html#condiciones", "emprendimientos.html",
   "emprendimiento.html?id=drugstore-el-mollar", "publicar-emprendimiento.html", "publicaciones.html#publicar", "cuenta.html", "cuenta.html#crear",
   "cuenta.html#recuperar", "publicar-emprendimiento.html?preparar", "terminos.html", "privacidad.html", "mensajes.html", "notificaciones.html", "admin.html",
-  "explorar.html", "explorar.html?buscar=drugstore", "explorar.html?en=emprendimientos", "mi-actividad.html", "instalar.html", "sin-conexion.html",
+  "explorar.html", "explorar.html?buscar=drugstore", "explorar.html?en=emprendimientos", "explorar.html?buscar=zzz", "mi-actividad.html", "guia.html", "contacto.html", "instalar.html", "sin-conexion.html",
 ];
 
 for (const [nombre, tamano] of Object.entries({ celular: CELULAR, computadora: COMPUTADORA })) {

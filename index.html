@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/explorar.css">
   <script src="js/externo/supabase-2.121.0.js" defer></script>
   <script src="js/icons.js" defer></script>
   <script src="js/data.js" defer></script>
@@ -43,6 +44,11 @@
   <script src="js/comun.js" defer></script>
   <script src="js/comunidad.js" defer></script>
   <script src="js/publicaciones.js" defer></script>
+  <script src="js/ayuda-datos.js" defer></script>
+  <script src="js/clasificados-datos.js" defer></script>
+  <script src="js/clasificados-logica.js" defer></script>
+  <script src="js/actividades-datos.js" defer></script>
+  <script src="js/resultados.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/aplicacion.js" defer></script>
 </head>
@@ -94,6 +100,18 @@
         <a class="ver-todos" href="notificaciones.html#comunicados">Ver todos <span id="ver-comunicados-icono"></span></a>
       </div>
       <ul class="comunicados" id="comunicados"></ul>
+    </section>
+
+    <section class="seccion" id="ultimo" aria-labelledby="titulo-ultimo" hidden>
+      <div class="titulo-seccion">
+        <span id="ultimo-icono"></span>
+        <div>
+          <h2 id="titulo-ultimo">Lo último en el barrio</h2>
+          <p>Lo que publicaron tus vecinos.</p>
+        </div>
+        <a class="ver-todos" href="explorar.html">Ver todo <span id="ver-ultimo-icono"></span></a>
+      </div>
+      <ul class="resultados" id="lista-ultimo"></ul>
     </section>
 
     <section class="seccion" aria-labelledby="titulo-emprendimientos">

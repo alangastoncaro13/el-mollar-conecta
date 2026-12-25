@@ -17,7 +17,7 @@ const lista = (elementos, vacio) => (elementos.length ? `<ul class="lista-admin"
 const interruptor = (clave, etiqueta, marcado) => `<label class="casilla"><input type="checkbox" data-filtro="${clave}"${marcado ? " checked" : ""}><span>${etiqueta}</span></label>`;
 // La invitación recién creada. Se muestra una sola vez.
 let invitacionNueva = null;
-const filtros = { cerrados: false, medidas: false, busqueda: "" };
+const filtros = { cerrados: false, respondidas: false, medidas: false, busqueda: "" };
 
 const DIBUJOS = {
   async resumen() {
@@ -30,6 +30,12 @@ const DIBUJOS = {
     const reportes = await Conexion.llamar("admin_reportes", { p_cerrados: filtros.cerrados });
     return interruptor("cerrados", "Ver los cerrados", filtros.cerrados)
       + lista(reportes.map((reporte) => TarjetaReporte(reporte, puede)), filtros.cerrados ? "No hay reportes cerrados." : "No hay reportes por atender.");
+  },
+
+  async consultas() {
+    const consultas = await Conexion.llamar("admin_consultas", { p_respondidas: filtros.respondidas });
+    return interruptor("respondidas", "Ver las respondidas", filtros.respondidas)
+      + lista(consultas.map(TarjetaConsulta), filtros.respondidas ? "Todavía no respondiste ninguna." : "No hay consultas sin responder.");
   },
 
   async publicaciones() {
@@ -109,6 +115,7 @@ const DIBUJOS = {
 const MEDIDAS = {
   resolver: ({ id, motivo }) => Conexion.llamar("atender_reporte", { p_id: id, p_estado: "resuelto", p_resolucion: motivo }),
   desestimar: ({ id, motivo }) => Conexion.llamar("atender_reporte", { p_id: id, p_estado: "desestimado", p_resolucion: motivo }),
+  consulta: ({ id, motivo }) => Conexion.llamar("responder_consulta", { p_id: id, p_respuesta: motivo }),
   ocultar: ({ id, motivo }) => Conexion.llamar("moderar_publicacion", { p_id: id, p_accion: "ocultar", p_motivo: motivo }),
   restaurar: ({ id, motivo }) => Conexion.llamar("moderar_publicacion", { p_id: id, p_accion: "restaurar", p_motivo: motivo }),
   pedir_cambios: ({ id, motivo }) => Conexion.llamar("moderar_publicacion", { p_id: id, p_accion: "pedir_cambios", p_motivo: motivo }),

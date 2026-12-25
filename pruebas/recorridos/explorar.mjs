@@ -13,9 +13,10 @@ test("Buscar desde el inicio, filtrar, abrir y compartir la búsqueda", async ()
   await visita.fill("#buscar", "VIOLETAS");
   await visita.press("#buscar", "Enter");
   await visita.waitForURL(/explorar\.html\?buscar=VIOLETAS/);
-  await visita.waitForSelector("#resultados .resultado");
-  assert.equal(await visita.locator("#resultados .resultado").count(), 2, "encuentra en los dos módulos, sin importar mayúsculas ni plural");
-  assert.match(await visita.innerText("#resultados"), /Sillón <b>violeta<\/b>/, "lo escrito se muestra como texto");
+  await visita.waitForSelector("#resultados-agrupados .resultado");
+  assert.deepEqual(await visita.locator("#resultados-agrupados h3[id]").allInnerTexts(), ["Ayuda vecinal", "Clasificados"], "agrupa por módulo, sin importar mayúsculas ni plural");
+  assert.equal(await visita.locator("#resultados-agrupados .resultado").count(), 2);
+  assert.match(await visita.innerText("#resultados-agrupados"), /Sillón <b>violeta<\/b>/, "lo escrito se muestra como texto");
 
   await visita.click("#secciones-explorar label:has([value=ayuda])");
   await visita.waitForFunction(() => document.querySelectorAll("#resultados .resultado").length === 1);
@@ -41,7 +42,15 @@ test("Resultados de a 20", async () => {
   const autoras = [await persona("Nilda"), await persona("Nora"), await persona("Noel")];
   for (let i = 0; i < 23; i += 1) como(autoras[i % 3], `select public.publicar('clasificados', '{"tipo": "regalo", "categoria": "hogar", "titulo": "Maceta turquesa ${i}", "descripcion": "De barro", "zona": "El Mollar", "estado_producto": "usado"}')`);
   const visita = await dispositivo();
+  await visita.ir("");
+  assert.equal(await visita.locator("#lista-ultimo .resultado").count(), 4, "el inicio muestra lo último");
   await visita.ir("explorar.html?buscar=turquesa");
+  assert.equal(await visita.locator("#resultados-agrupados .resultado").count(), 4);
+  assert.match(await visita.innerText("#resultados-agrupados"), /Más de 20/);
+  await visita.click("[data-ver-modulo=clasificados]");
+  await visita.waitForSelector("#resultados .resultado");
+  assert.match(visita.url(), /buscar=turquesa&en=clasificados/);
+  assert.equal(await visita.locator("#resultados-agrupados .resultado").count(), 0);
   assert.equal(await visita.locator("#resultados .resultado").count(), 20);
   await visita.click("#ver-mas-resultados");
   await visita.waitForFunction(() => document.querySelectorAll("#resultados .resultado").length === 23);

@@ -4,6 +4,7 @@ const SECCIONES_ADMIN = {
   resumen: { nombre: "Resumen" },
   reportes: { nombre: "Reportes", permiso: "ver_reportes" },
   publicaciones: { nombre: "Publicaciones", permiso: "ocultar_publicaciones" },
+  consultas: { nombre: "Consultas", soloAdministracion: true },
   usuarios: { nombre: "Usuarios", permiso: "suspender_cuentas" },
   emprendimientos: { nombre: "Emprendimientos", permiso: "revisar_emprendimientos" },
   invitaciones: { nombre: "Invitaciones", soloAdministracion: true },
@@ -23,6 +24,7 @@ const METRICAS = {
   emprendimientos: ["Emprendimientos", "Aprobados"],
   solicitudes_pendientes: ["Emprendimientos por revisar", "", "emprendimientos"],
   reportes_pendientes: ["Reportes abiertos", "", "reportes"],
+  consultas_pendientes: ["Consultas sin responder", "", "consultas"],
 };
 
 const PERMISOS_MODERACION = {
@@ -78,6 +80,7 @@ const ACCIONES_REGISTRO = {
   crear_invitacion: "Creó una invitación",
   anular_invitacion: "Anuló una invitación",
   usar_invitacion: "Se sumó con una invitación",
+  responder_consulta: "Respondió una consulta",
 };
 
 let numeroCampo = 0;
@@ -142,6 +145,18 @@ function TarjetaReporte(reporte, puede) {
 function MensajesRevisados(mensajes) {
   return `<ol class="mensajes mensajes--revision">${mensajes.map(({ nombre, reportado, texto: contenido, creado_en: fecha }) => `<li class="mensaje${reportado ? "" : " mensaje--propio"}">
     <strong>${texto(nombre || "Cuenta eliminada")}${reportado ? " (reportado)" : ""}</strong><p>${texto(contenido)}</p><small>${momentoLegible(fecha)}</small></li>`).join("")}</ol>`;
+}
+
+// Consultas
+
+function TarjetaConsulta({ id, tema, texto: consulta, respuesta, autor, suspendida, respondida_por: respondio, creado_en: fecha }) {
+  return `<li class="tarjeta-admin">
+    <div class="administrar__titulo"><h3>${TEMAS_CONSULTA[tema]}</h3>${suspendida ? Estado({ nombre: "Cuenta suspendida", tono: "terracota" }) : ""}</div>
+    <p>De <strong>${texto(autor)}</strong> · ${momentoLegible(fecha)}</p>
+    <p class="viaje__observaciones">${texto(consulta)}</p>
+    ${respuesta ? `<p><strong>Respuesta${respondio ? ` de ${texto(respondio)}` : ""}:</strong> ${texto(respuesta)}</p>`
+    : `<div class="medidas">${Medida("consulta", "Responder", { id }, { motivo: "Respuesta", ayuda: "La lee solo esta persona, firmada por la administración.", confirmar: "Enviar respuesta" })}</div>`}
+  </li>`;
 }
 
 // Publicaciones

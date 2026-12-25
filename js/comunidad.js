@@ -176,6 +176,15 @@ function mostrarPorPartes(lista) {
   });
 }
 
+// Motivos para escribirle a la administración (contacto.html y el panel).
+const TEMAS_CONSULTA = {
+  uso: "Cómo usar el sitio",
+  error: "Algo no funciona",
+  sugerencia: "Sugerencia",
+  cuenta: "Mi cuenta o una medida de moderación",
+  datos: "Mis datos personales",
+};
+
 const TIPOS_COMUNICADO = {
   servicios: "Corte de servicio",
   circulacion: "Circulación",

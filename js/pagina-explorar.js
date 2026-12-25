@@ -5,10 +5,10 @@
 // guarda lo elegido: explorar.html?buscar=bici&en=clasificados
 
 const POR_PAGINA = 20;
+const POR_GRUPO = 4;
 const EMPRENDIMIENTOS_A_LA_VISTA = 6;
 const SECCION_EMPRENDIMIENTOS = { varios: "Emprendimientos", icono: "store", pagina: "emprendimientos.html" };
 const SECCIONES = { ...MODULOS, emprendimientos: SECCION_EMPRENDIMIENTOS };
-const CATEGORIAS_POR_MODULO = { ayuda: CATEGORIAS_AYUDA, clasificados: CATEGORIAS_CLASIFICADOS, actividades: CATEGORIAS_ACTIVIDADES };
 const formularioExplorar = document.getElementById("form-explorar");
 const secciones = document.getElementById("secciones-explorar");
 const verMas = document.getElementById("ver-mas-resultados");
@@ -24,50 +24,6 @@ mostrar("opciones-explorar", [["", { varios: "Todo", icono: "layout-grid" }], ..
 formularioExplorar.elements.buscar.value = parametros.get("buscar") || "";
 const enPedido = Object.hasOwn(SECCIONES, parametros.get("en")) ? parametros.get("en") : "";
 secciones.querySelector(`[value="${enPedido}"]`).checked = true;
-
-function categoriaDe({ modulo, categoria }) {
-  return CATEGORIAS_POR_MODULO[modulo]?.find(({ id }) => id === categoria);
-}
-
-// tipo: qué es. dato: lo que más importa de cada una.
-const RESUMENES = {
-  viajes: ({ tipo, fecha, hora, dias }) => ({
-    tipo: tipo === "ofrece" ? "Ofrecen viaje" : "Necesitan traslado",
-    dato: dias.length ? `Varios días, ${horaCorta(hora)} h` : `${fechaLegible(fecha)}, ${horaCorta(hora)} h`,
-  }),
-  ayuda: ({ tipo, resumen }) => ({ tipo: tipo === "ofrece" ? "Ofrecen ayuda" : "Necesitan ayuda", dato: texto(resumen) }),
-  clasificados: (ficha) => ({ tipo: TIPOS_CLASIFICADO[ficha.tipo].nombre, dato: `<strong>${precioLegible(ficha)}</strong>` }),
-  actividades: ({ tipo, fecha, hora, resumen }) => ({
-    tipo: MODALIDADES[tipo].nombre,
-    dato: fecha ? `${fechaLegible(fecha)}, ${horaCorta(hora)} h` : texto(resumen),
-  }),
-};
-
-function Resultado({ enlace, icono, color, foto, tipo, titulo, dato, pie = "" }) {
-  return `<li class="resultado">
-    ${foto ? `<img class="resultado__foto" src="${texto(foto)}" alt="" width="96" height="96" loading="lazy">` : `<span class="resultado__foto tono-${color}">${Icono(icono)}</span>`}
-    <div class="resultado__datos">
-      <p class="resultado__tipo">${tipo}</p>
-      <h3><a href="${texto(enlace)}">${texto(titulo)}</a></h3>
-      <p class="resultado__dato">${dato}</p>
-      ${pie ? `<small>${pie}</small>` : ""}
-    </div>
-  </li>`;
-}
-
-function ResultadoPublicacion(ficha) {
-  const modulo = MODULOS[ficha.modulo];
-  const categoria = categoriaDe(ficha);
-  return Resultado({
-    ...RESUMENES[ficha.modulo](ficha),
-    enlace: enlacePublicacion(ficha.modulo, ficha.id),
-    icono: categoria?.icono || modulo.icono,
-    color: modulo.color,
-    foto: ficha.foto && direccionFoto(fotoGuardada(ficha.foto), LADO_MINIATURA, LADO_MINIATURA),
-    titulo: ficha.titulo,
-    pie: [categoria?.nombre, ficha.zona && texto(ficha.zona), ficha.propia ? "Tu publicación" : publicadaLegible(ficha.publicada)].filter(Boolean).join(" · "),
-  });
-}
 
 function ResultadoEmprendimiento(emprendimiento) {
   const categoria = buscarCategoria(emprendimiento.categoria);
@@ -118,6 +74,23 @@ function SinPublicaciones(busqueda, emprendimientos) {
   return `<li class="sin-resultados"><p>No encontramos publicaciones con “${texto(busqueda)}”.${emprendimientos ? " Mirá los emprendimientos de abajo." : " Probá con otra palabra o mirá las categorías."}</p></li>`;
 }
 
+// Al buscar en todo, los resultados van agrupados: unos pocos de cada módulo y
+// el acceso al resto.
+function GrupoResultados(modulo, { fichas, hayMas }) {
+  const { varios, icono } = MODULOS[modulo];
+  const cantidad = hayMas ? `Más de ${POR_PAGINA}` : plural(fichas.length, "resultado", "resultados");
+  return `<section class="grupo-resultados" aria-labelledby="grupo-${modulo}">
+    <div class="resumen-viajes"><h3 id="grupo-${modulo}">${Icono(icono)}${varios}</h3><p>${cantidad}</p></div>
+    <ul class="resultados">${fichas.slice(0, POR_GRUPO).map(ResultadoPublicacion).join("")}</ul>
+    ${fichas.length > POR_GRUPO ? `<button class="boton boton--secundario" type="button" data-ver-modulo="${modulo}">Ver todos en ${varios}</button>` : ""}
+  </section>`;
+}
+
+async function buscarPorGrupo(busqueda) {
+  const grupos = await Promise.all(Object.keys(MODULOS).map(async (modulo) => [modulo, await buscarPublicaciones(busqueda, modulo)]));
+  return grupos.filter(([, { fichas }]) => fichas.length);
+}
+
 async function explorar() {
   const busqueda = formularioExplorar.elements.buscar.value.trim();
   const en = secciones.querySelector(":checked").value;
@@ -135,15 +108,32 @@ async function explorar() {
   if (en === "emprendimientos") return;
 
   mostradas = 0;
-  document.getElementById("resultados").setAttribute("aria-busy", "true");
-  const { fichas, hayMas } = await buscarPublicaciones(busqueda, en);
+  const lista = document.getElementById("resultados");
+  const porGrupo = document.getElementById("resultados-agrupados");
+  lista.setAttribute("aria-busy", "true");
+  const agrupar = Boolean(busqueda) && !en;
+  const grupos = agrupar ? await buscarPorGrupo(busqueda) : [];
+  const { fichas, hayMas } = agrupar ? { fichas: [], hayMas: false } : await buscarPublicaciones(busqueda, en);
   if (pedido !== pedidoActual) return; // Se escribió algo más mientras tanto.
   mostradas = fichas.length;
-  mostrar("resultados", fichas.map(ResultadoPublicacion).join("") || SinPublicaciones(busqueda, emprendimientos));
-  document.getElementById("resultados").removeAttribute("aria-busy");
-  document.getElementById("cantidad-explorar").textContent = hayMas ? `Más de ${POR_PAGINA}` : plural(mostradas, "publicación", "publicaciones");
+  porGrupo.innerHTML = grupos.map(([modulo, resultados]) => GrupoResultados(modulo, resultados)).join("");
+  lista.innerHTML = fichas.map(ResultadoPublicacion).join("") || (grupos.length ? "" : SinPublicaciones(busqueda, emprendimientos));
+  lista.removeAttribute("aria-busy");
+  const total = grupos.reduce((suma, [, resultados]) => suma + resultados.fichas.length, mostradas);
+  const masDe = hayMas || grupos.some(([, resultados]) => resultados.hayMas);
+  document.getElementById("cantidad-explorar").textContent = `${masDe ? "Más de " : ""}${plural(total, "publicación", "publicaciones")}`;
   verMas.hidden = !hayMas;
 }
+
+document.getElementById("resultados-agrupados").addEventListener("click", ({ target }) => {
+  const boton = target.closest("[data-ver-modulo]");
+  if (!boton) return;
+  const opcion = secciones.querySelector(`[value="${boton.dataset.verModulo}"]`);
+  opcion.checked = true;
+  opcion.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+  intentar(explorar);
+});
 
 verMas.addEventListener("click", () => ocuparVerMas(async () => {
   const pedido = pedidoActual;
