@@ -9,7 +9,7 @@
 // cambiar cualquier archivo del sitio; si no, las pruebas avisan.
 
 // <lista>
-const VERSION = "314c82fce6f2";
+const VERSION = "9a8765c53d42";
 const ARCHIVOS = {
   "actividades.html": "3167ed659c26",
   "admin.html": "1ac98ab3bd9e",
@@ -26,7 +26,7 @@ const ARCHIVOS = {
   "css/clasificados.css": "2e8dc9cc1811",
   "css/components.css": "9d4c85f7809e",
   "css/cuenta.css": "0168ee3c8cd1",
-  "css/directorio.css": "938aead88d5a",
+  "css/directorio.css": "25ad6dc86e16",
   "css/explorar.css": "445f900d283a",
   "css/fuentes.css": "7b0a9bfaf542",
   "css/panel.css": "e691d2d57204",
@@ -74,7 +74,7 @@ const ARCHIVOS = {
   "js/cuenta-servicio.js": "1e2e16a50d66",
   "js/data.js": "f064b2ca5d6f",
   "js/directorio.js": "29cb5f71630d",
-  "js/emprendimientos.js": "e523cbca7851",
+  "js/emprendimientos.js": "8c94fffdec6a",
   "js/externo/supabase-2.121.0.js": "4ec3b7e87b1e",
   "js/icons.js": "e26875de4294",
   "js/main.js": "64319ffe0947",

@@ -36,8 +36,7 @@ El proyecto avanza por etapas chicas que pide la persona responsable. En cada un
 - No subir claves privadas, contraseñas, copias de la base ni datos personales. El repositorio es público. En `js/config.js` va solo la clave publicable.
 - No detallar fallas de seguridad sin corregir en archivos, commits ni issues.
 - No usar la cuenta real de la persona responsable para probar, ni crear cuentas falsas en el proyecto publicado.
-- No tocar otros repositorios ni otros proyectos de Supabase. La página de Drugstore El Mollar es externa: solo se enlaza.
-- No desarrollar todavía las páginas de Envíos El Mollar ni de Soluciones Tecnológicas. Cada una va a tener su propio repositorio.
+- No tocar otros repositorios ni otros proyectos de Supabase. Las páginas de Drugstore El Mollar, Envíos El Mollar y Soluciones Tecnológicas son externas: solo se enlazan. No comparten datos ni cuentas con este sitio.
 - No publicar otras páginas bajo `alangastoncaro13.github.io`: podrían leer la sesión de este sitio.
 - No inventar emprendimientos, reseñas ni publicaciones. Los ejemplos van solo en `js/demo.js` y se ven con `?demo`.
 - No presentar a nadie como verificado por tener el correo confirmado, ni un comunicado como aviso oficial.

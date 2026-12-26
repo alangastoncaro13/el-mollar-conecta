@@ -61,9 +61,9 @@ const EMPRENDIMIENTOS = [
       "Capacitaciones",
     ],
     icono: "leaf",
+    web: "https://soluciones-tecnologicas.alangastoncaro13.workers.dev/",
     portada: "assets/fotos/cultivo.webp",
     portadaIlustrativa: true,
-    proximaApertura: true,
   },
   {
     id: "envios-el-mollar",
@@ -83,8 +83,8 @@ const EMPRENDIMIENTOS = [
       "Distribución para comercios y emprendimientos",
       "Recorridos programados hacia Salta capital y Cerrillos",
     ],
+    web: "https://envios-el-mollar.alangastoncaro13.workers.dev/",
     portada: "assets/fotos/paquete.webp",
     portadaIlustrativa: true,
-    proximaApertura: true,
   },
 ];

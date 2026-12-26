@@ -177,3 +177,14 @@ node --test recorridos/viajes.mjs
 ```
 
 `seguridad.sql` deshace todo al terminar. `simultaneas.sh` y los recorridos crean cuentas de prueba.
+
+## Páginas comerciales vinculadas
+
+26 de diciembre de 2026, con la migración `20261226000100_paginas_y_claves`, en la copia local:
+
+| Prueba | Resultado |
+| --- | --- |
+| `seguridad.sql` y `simultaneas.sh` | 273 de 273 y 4 de 4 |
+| Recorridos en el navegador | 27 de 27 |
+| 15 páginas públicas en 320, 390 y 1280 píxeles, con axe | Sin fallas de accesibilidad. Se corrigió un desborde del directorio en 320 |
+| Enlaces a Envíos El Mollar y Soluciones Tecnológicas | Responden, y sus paneles piden ingreso |

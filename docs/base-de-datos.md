@@ -188,7 +188,7 @@ La página muestra todo lo que escriben las personas como texto, nunca como cód
 
 ## Páginas comerciales independientes
 
-Una página comercial futura puede usar las mismas cuentas si se conecta a este proyecto de Supabase con la misma clave pública. Reglas para cuando se haga:
+Envíos El Mollar y Soluciones Tecnológicas no usan esta base: cada una tiene la suya, en Cloudflare, y no comparten datos ni cuentas. Si alguna página futura usara las cuentas de este proyecto, estas son las reglas:
 
 - **Otro esquema para lo comercial.** Productos, pedidos, presupuestos y clientes van en un esquema aparte, por ejemplo `comercio`, con el identificador del emprendimiento en cada tabla. No se mezclan con las tablas de la comunidad.
 - **Permisos por emprendimiento.** Las políticas miran `emprendimiento_responsables`: quien administra un negocio ve solo lo de ese negocio. La administración de El Mollar Conecta no ve pedidos ni clientes por tener ese rol.
@@ -216,5 +216,6 @@ Están en `supabase/migrations`, se aplican en orden y una sola vez. No se edita
 | `20261224001000_direcciones_web` | Publicaciones, novedades y perfiles sin direcciones web |
 | `20261224001100_navegacion` | Explorar, Mi actividad y quitar a un participante |
 | `20261225000100_consultas` | Consultas a la administración. Una conversación se borra cuando se va la última persona |
+| `20261226000100_paginas_y_claves` | Enlaces a las páginas de Envíos El Mollar y Soluciones Tecnológicas, e índices de tres claves foráneas |
 
 En Supabase figuran con el mismo nombre y otro número, que es la hora en que se aplicaron. Todas agregan: ninguna borró datos.

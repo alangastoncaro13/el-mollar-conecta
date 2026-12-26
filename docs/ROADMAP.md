@@ -18,6 +18,7 @@ Etapas, prioridades y pendientes. Ninguna etapa empieza sin autorización. El es
 | Preparación para el lanzamiento | Explorar, buscador, Mi actividad, aplicación instalable, rendimiento, vista previa al compartir y prueba piloto técnica |
 | Versión candidata para el piloto | Lo último en el inicio, resultados agrupados, contacto con la administración, guía de uso y borradores de normas |
 | Identidad visual definitiva | Diseño nuevo en todas las pantallas, menú lateral y logo de hojas |
+| Páginas comerciales | Envíos El Mollar y Soluciones Tecnológicas publicadas por separado y enlazadas desde el directorio |
 
 ## Siguiente recomendada: primeras altas
 
@@ -45,9 +46,9 @@ Etapas, prioridades y pendientes. Ninguna etapa empieza sin autorización. El es
 - [ ] Una rutina de copias de seguridad.
 - [ ] Prueba en teléfonos reales, con fotos y recuperación de contraseña.
 
-## Más adelante, en otros repositorios
+## En otros repositorios
 
-Páginas de Envíos El Mollar y Soluciones Tecnológicas. No se publican bajo `alangastoncaro13.github.io`. Las reglas están en [Base de datos](base-de-datos.md#páginas-comerciales-independientes).
+Envíos El Mollar y Soluciones Tecnológicas siguen su propio desarrollo. No comparten datos ni cuentas con este sitio, y no se publican bajo `alangastoncaro13.github.io`.
 
 ## Fuera de alcance
 
